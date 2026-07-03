@@ -1,6 +1,8 @@
 import HodgePilot.Tier8
 import HodgePilot.Morphisms
 import HodgePilot.Filtration
+import HodgePilot.ZHodge
+import HodgePilot.CategoryInstance
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -27,3 +29,8 @@ standard three (propext, Classical.choice, Quot.sound) — no `sorryAx`. -/
 #print axioms HodgePilot.QHodgeStructure.filtration_inf_conj_eq_bot
 #print axioms HodgePilot.QHodgeStructure.filtration_sup_conj_eq_top
 #print axioms HodgePilot.QHodgeStructure.isCompl_filtration_conj
+#print axioms HodgePilot.sigmaZ_sigmaZ
+#print axioms HodgePilot.sigmaZEquiv
+#print axioms HodgePilot.zTate
+#print axioms HodgePilot.HodgeStructCat.category
+#print axioms HodgePilot.HodgeStructCat.hom_ext

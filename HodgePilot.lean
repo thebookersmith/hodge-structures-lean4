@@ -10,3 +10,5 @@ import HodgePilot.Tier8
 import HodgePilot.Internal
 import HodgePilot.Morphisms
 import HodgePilot.Filtration
+import HodgePilot.ZHodge
+import HodgePilot.CategoryInstance
