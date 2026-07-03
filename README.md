@@ -216,7 +216,7 @@ manager); it will install the correct Lean toolchain automatically from
 `lean-toolchain`.
 
 ```sh
-git clone <this-repo-url>
+git clone https://github.com/thebookersmith/pure-hodge-structures-lean4.git
 cd hodge_pilot
 lake build
 ```
