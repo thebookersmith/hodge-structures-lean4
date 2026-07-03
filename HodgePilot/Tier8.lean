@@ -1,4 +1,5 @@
 import HodgePilot.Tier7
+import HodgePilot.Internal
 
 /-! Tier 8 (alive-gate, second half): a WEIGHT-ONE rational Hodge structure on
 `V = ℚ²` — the Hodge structure of an elliptic curve, with
@@ -94,50 +95,6 @@ theorem span_w_top : (ℂ ∙ w1) ⊔ (ℂ ∙ w2) = ⊤ := by
   rw [Fin.forall_fin_two]
   exact ⟨bc0_mem, bc1_mem⟩
 
-set_option linter.unusedSimpArgs false in
-/-- An internal direct sum concentrated at TWO indices. Reusable helper: the
-two-piece pattern for weight-`n` structures. -/
-theorem isInternal_pair {ι : Type*} [DecidableEq ι]
-    {M : Type*} [AddCommGroup M] [Module ℂ M] {i₀ i₁ : ι} (hne : i₀ ≠ i₁)
-    {A B : Submodule ℂ M} (hdisj : Disjoint A B) (hsup : A ⊔ B = ⊤) :
-    DirectSum.IsInternal
-      (fun i : ι => if i = i₀ then A else if i = i₁ then B else ⊥) := by
-  rw [DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top]
-  constructor
-  · intro i
-    by_cases h0 : i = i₀
-    · subst h0
-      have hrest :
-          (⨆ (j : ι) (_ : j ≠ i),
-            (if j = i then A else if j = i₁ then B else ⊥)) ≤ B := by
-        refine iSup₂_le fun j hj => ?_
-        by_cases h1 : j = i₁
-        · simp [h1, Ne.symm hne]
-        · simp [hj, h1]
-      simp only [if_pos rfl]
-      exact hdisj.mono_right hrest
-    · by_cases h1 : i = i₁
-      · subst h1
-        have hrest :
-            (⨆ (j : ι) (_ : j ≠ i),
-              (if j = i₀ then A else if j = i then B else ⊥)) ≤ A := by
-          refine iSup₂_le fun j hj => ?_
-          by_cases h0' : j = i₀
-          · simp [h0']
-          · simp [hj, h0']
-        simp only [if_neg h0, if_pos rfl]
-        exact hdisj.symm.mono_right hrest
-      · simp [h0, h1]
-  · refine eq_top_iff.mpr ?_
-    rw [← hsup]
-    refine sup_le ?_ ?_
-    · have := le_iSup
-        (fun i : ι => if i = i₀ then A else if i = i₁ then B else ⊥) i₀
-      simpa using this
-    · have := le_iSup
-        (fun i : ι => if i = i₀ then A else if i = i₁ then B else ⊥) i₁
-      simpa [hne.symm] using this
-
 theorem map_span_w1 : (ℂ ∙ w1).map (sigmaQ V2) = ℂ ∙ w2 := by
   rw [Submodule.map_span, Set.image_singleton, sigmaQ_w1]
 
@@ -156,8 +113,14 @@ def weightOne : QHodgeStructure 1 V2 where
     have h10 : pq ≠ ((1 : ℤ), (0 : ℤ)) := by rintro rfl; exact hpq (by norm_num)
     have h01 : pq ≠ ((0 : ℤ), (1 : ℤ)) := by rintro rfl; exact hpq (by norm_num)
     simp [h10, h01]
-  isInternal :=
-    isInternal_pair (by simp) disjoint_w1_w2 span_w_top
+  isInternal := by
+    apply isInternal_of_isCompl_of_eq_bot
+      (i₀ := ((1 : ℤ), (0 : ℤ))) (i₁ := ((0 : ℤ), (1 : ℤ)))
+    · simp
+    · intro i h0 h1
+      rw [if_neg h0, if_neg h1]
+    · rw [if_pos rfl, if_neg (by decide), if_pos rfl]
+      exact ⟨disjoint_w1_w2, codisjoint_iff.mpr span_w_top⟩
   conj_symm := by
     intro p q
     by_cases h10 : (p, q) = ((1 : ℤ), (0 : ℤ))

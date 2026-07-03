@@ -1,4 +1,5 @@
 import HodgePilot.Tier6
+import HodgePilot.Internal
 
 /-! Tier 7 (the TRUE alive-gate per the audit): construct an actual
 `QHodgeStructure` — the Tate structure `ℚ(m)` — discharging `isInternal` and
@@ -23,30 +24,6 @@ variable (V : Type*) [AddCommGroup V] [Module ℚ V]
     (⊥ : Submodule ℂ (ℂ ⊗[ℚ] V)).map (sigmaQ V) = ⊥ :=
   Submodule.map_bot _
 
-/-- An internal direct sum concentrated at a single index: the family which is
-`⊤` at `i₀` and `⊥` elsewhere. -/
-theorem isInternal_single {ι : Type*} [DecidableEq ι]
-    {M : Type*} [AddCommGroup M] [Module ℂ M] (i₀ : ι) :
-    DirectSum.IsInternal
-      (fun i : ι => if i = i₀ then (⊤ : Submodule ℂ M) else ⊥) := by
-  rw [DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top]
-  constructor
-  · intro i
-    by_cases h : i = i₀
-    · subst h
-      have hrest :
-          (⨆ (j : ι) (_ : j ≠ i),
-            (if j = i then (⊤ : Submodule ℂ M) else ⊥)) = ⊥ := by
-        refine iSup_eq_bot.mpr fun j => iSup_eq_bot.mpr fun hj => ?_
-        simp [hj]
-      rw [hrest]
-      exact disjoint_bot_right
-    · simp [h]
-  · refine eq_top_iff.mpr ?_
-    have hle := le_iSup
-      (fun i : ι => if i = i₀ then (⊤ : Submodule ℂ M) else ⊥) i₀
-    simpa using hle
-
 /-- The Tate Hodge structure `ℚ(m)`: pure of weight `-2m`, one-dimensional,
 concentrated in bidegree `(-m, -m)`. -/
 def tate (m : ℤ) : QHodgeStructure (-(2 * m)) ℚ where
@@ -57,7 +34,7 @@ def tate (m : ℤ) : QHodgeStructure (-(2 * m)) ℚ where
       rintro rfl
       exact hpq (by omega)
     simp [hne]
-  isInternal := isInternal_single (-m, -m)
+  isInternal := isInternal_of_eq_bot (fun i hi => if_neg hi) (if_pos rfl)
   conj_symm := by
     intro p q
     by_cases h : (p, q) = ((-m : ℤ), (-m : ℤ))
