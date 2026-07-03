@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Pure Hodge Structures in Lean 4"
+type: software
+authors:
+  - family-names: Booker
+    email: bookers7@gmail.com
+license: Apache-2.0
+date-released: "2026-07-03"
+abstract: >-
+  A Lean 4 / Mathlib formalization of pure rational Hodge structures,
+  including a semilinear conjugation operator on complexified vector
+  spaces, the QHodgeStructure record (a (p,q)-indexed internal direct-sum
+  decomposition with conjugation symmetry), Tate structures, a weight-one
+  example, morphisms and the category of Hodge structures, integral Hodge
+  structures, and the Hodge filtration with the two classical structure
+  theorems: the decomposition-filtration equivalence H^{p,q} = F^p meet
+  conj(F^q) and Deligne's opposedness (IsCompl) condition. To our
+  knowledge, based on a search conducted 2026-07-01, this is the first
+  formalization of pure Hodge structures in any proof assistant. Developed
+  through human-AI collaboration: substantial portions of the Lean code
+  were written by Claude (Anthropic) under human direction, with every
+  declaration checked by the Lean kernel and axiom-audited via
+  `#print axioms`. See the repository README for the full AI-disclosure
+  statement.
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - Hodge theory
+  - Hodge structures
+  - algebraic geometry
+  - interactive theorem proving
