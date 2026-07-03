@@ -160,6 +160,35 @@ make the filtration an equivalent presentation of the Hodge structure:
   separately as `filtration_inf_conj_eq_bot` (`n < p + q`) and
   `filtration_sup_conj_eq_top` (`p + q ≤ n + 1`).
 
+Morphisms are automatically filtered: `HodgeHom.maps_filtration` shows the
+complexification of any morphism carries `F^p` into `F^p`.
+
+### Opposed filtrations: the converse (`HodgePilot/Opposed.lean`)
+
+The converse construction completes the equivalence.
+`OpposedFiltration n V` packages a decreasing, exhaustive filtration on
+`ℂ ⊗[ℚ] V` that is `n`-opposed to its conjugate, and
+
+- **Theorem 3: filtration ⇒ decomposition**
+  (`OpposedFiltration.toQHodgeStructure`). An opposed filtration determines
+  a pure Hodge structure of weight `n` with pieces
+  `H^{p,q} = F^p ⊓ σ(F^q)`. The proof is element-free lattice theory:
+  independence of the pieces is two applications of the modular law plus
+  opposedness (`inf_step`), and spanning is a descending induction along
+  the one-step splitting `F^p = H^{p,n-p} ⊔ F^{p+1}`
+  (`F_eq_piece_sup_succ`).
+- **The round trip** (`toOpposedFiltration_toQHodgeStructure`). Every
+  `QHodgeStructure` yields an `OpposedFiltration`
+  (`QHodgeStructure.toOpposedFiltration`, with exhaustiveness derived from
+  finite-dimensionality), and passing to the filtration and back recovers
+  the Hodge structure on the nose. The decomposition and opposed-filtration
+  presentations of a pure Hodge structure carry the same data.
+
+### The forgetful functor (`HodgePilot/Forget.lean`)
+
+`HodgeStructCat.toModuleCat : HodgeStructCat n ⥤ ModuleCat ℚ` forgets the
+Hodge structure; it is faithful (`Functor.Faithful`).
+
 ### Integral Hodge structures (`HodgePilot/ZHodge.lean`)
 
 The integral variant: `sigmaZ`, conjugation on `ℂ ⊗[ℤ] V` for an abelian
@@ -221,7 +250,10 @@ HodgePilot/
   Morphisms.lean          -- HodgeHom: morphisms of Hodge structures
   Filtration.lean         -- the Hodge filtration F^p; Theorems 1 (H^{p,q} =
                              F^p ∩ σ(F^q)) and 2 (opposedness, IsCompl)
+  Opposed.lean            -- OpposedFiltration; Theorem 3 (filtration ⇒
+                             decomposition) and the round trip
   CategoryInstance.lean   -- HodgeStructCat and its Category instance
+  Forget.lean             -- the faithful forgetful functor to ModuleCat ℚ
   ZHodge.lean             -- ZHodgeStructure (integral coefficients) and ℤ(m)
   Tier4.lean              -- axiom audit (#print axioms) over all of the above
 ```
@@ -237,9 +269,10 @@ Rough order of priority:
 1. **Polarizations.** Formalize a polarization of a pure Hodge structure
    (a suitably compatible bilinear form) and the Hodge-Riemann bilinear
    relations, at least in the cases needed for the weight-1 example.
-2. **A filtration-first constructor.** Package Theorems 1 and 2 into a
-   constructor producing a `QHodgeStructure` from an `n`-opposed filtration,
-   completing the equivalence of presentations in both directions.
+2. **The filtration-side round trip.** Show
+   `Φ.toQHodgeStructure.filtration = Φ.F` (the remaining composite of the
+   equivalence; the decomposition-side round trip is proved in
+   `Opposed.lean`).
 3. **Tensor and Hom operations.** Tensor product and internal Hom of pure
    Hodge structures (weight addition/subtraction), and duals.
 4. **Weight-1 ↔ complex tori / abelian varieties.** Connect the weight-1
