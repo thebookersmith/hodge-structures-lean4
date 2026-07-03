@@ -12,3 +12,5 @@ import HodgePilot.Morphisms
 import HodgePilot.Filtration
 import HodgePilot.ZHodge
 import HodgePilot.CategoryInstance
+import HodgePilot.Opposed
+import HodgePilot.Forget

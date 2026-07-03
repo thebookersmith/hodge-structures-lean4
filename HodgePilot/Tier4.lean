@@ -3,6 +3,8 @@ import HodgePilot.Morphisms
 import HodgePilot.Filtration
 import HodgePilot.ZHodge
 import HodgePilot.CategoryInstance
+import HodgePilot.Opposed
+import HodgePilot.Forget
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -34,3 +36,12 @@ standard three (propext, Classical.choice, Quot.sound) — no `sorryAx`. -/
 #print axioms HodgePilot.zTate
 #print axioms HodgePilot.HodgeStructCat.category
 #print axioms HodgePilot.HodgeStructCat.hom_ext
+#print axioms HodgePilot.HodgeHom.maps_filtration
+#print axioms HodgePilot.OpposedFiltration.inf_step
+#print axioms HodgePilot.OpposedFiltration.F_eq_piece_sup_succ
+#print axioms HodgePilot.OpposedFiltration.iSupIndep_piece
+#print axioms HodgePilot.OpposedFiltration.iSup_piece_eq_top
+#print axioms HodgePilot.OpposedFiltration.toQHodgeStructure
+#print axioms HodgePilot.QHodgeStructure.toOpposedFiltration
+#print axioms HodgePilot.QHodgeStructure.toOpposedFiltration_toQHodgeStructure
+#print axioms HodgePilot.HodgeStructCat.toModuleCat

@@ -1,5 +1,6 @@
 import HodgePilot.Tier6
 import HodgePilot.Internal
+import HodgePilot.Morphisms
 
 /-! # The Hodge filtration
 
@@ -144,5 +145,16 @@ theorem QHodgeStructure.isCompl_filtration_conj (h : QHodgeStructure n V)
     IsCompl (h.filtration p) ((h.filtration q).map (sigmaQ V)) :=
   ⟨disjoint_iff.mpr (h.filtration_inf_conj_eq_bot (by omega)),
     codisjoint_iff.mpr (h.filtration_sup_conj_eq_top (by omega))⟩
+
+/-- Morphisms of Hodge structures are automatically filtered: the
+complexification of a `HodgeHom` carries `F^p` into `F^p`. -/
+theorem HodgeHom.maps_filtration {W : Type*} [AddCommGroup W] [Module ℚ W]
+    [Module.Finite ℚ W] {hV : QHodgeStructure n V} {hW : QHodgeStructure n W}
+    (f : HodgeHom hV hW) (p : ℤ) :
+    (hV.filtration p).map (f.toLinearMap.baseChange ℂ) ≤ hW.filtration p := by
+  rw [show hV.filtration p = ⨆ (pq : ℤ × ℤ) (_ : p ≤ pq.1), hV.H pq from rfl]
+  simp_rw [Submodule.map_iSup]
+  exact iSup₂_le fun pq hpq => (f.maps_pieces pq).trans
+    ((hW.H_le_filtration pq).trans (hW.filtration_antitone hpq))
 
 end HodgePilot
