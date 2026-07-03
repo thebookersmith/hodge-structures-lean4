@@ -44,4 +44,6 @@ standard three (propext, Classical.choice, Quot.sound) — no `sorryAx`. -/
 #print axioms HodgePilot.OpposedFiltration.toQHodgeStructure
 #print axioms HodgePilot.QHodgeStructure.toOpposedFiltration
 #print axioms HodgePilot.QHodgeStructure.toOpposedFiltration_toQHodgeStructure
+#print axioms HodgePilot.OpposedFiltration.filtration_toQHodgeStructure
+#print axioms HodgePilot.OpposedFiltration.toQHodgeStructure_toOpposedFiltration
 #print axioms HodgePilot.HodgeStructCat.toModuleCat

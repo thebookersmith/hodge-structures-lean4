@@ -268,4 +268,82 @@ theorem QHodgeStructure.toOpposedFiltration_toQHodgeStructure
       OpposedFiltration.piece_of_ne _ (p, q) hpq]
     exact (h.supported (p, q) hpq).symm
 
+/-! ### The filtration-side round trip -/
+
+namespace OpposedFiltration
+
+variable (Φ : OpposedFiltration n V)
+
+/-- Two opposed filtrations with the same underlying filtration are equal
+(the remaining fields are propositional). -/
+theorem ext_F {Φ₁ Φ₂ : OpposedFiltration n V} (hF : Φ₁.F = Φ₂.F) :
+    Φ₁ = Φ₂ := by
+  cases Φ₁
+  cases Φ₂
+  cases hF
+  rfl
+
+theorem filtration_le_F (p : ℤ) :
+    Φ.toQHodgeStructure.filtration p ≤ Φ.F p := by
+  rw [show Φ.toQHodgeStructure.filtration p
+      = ⨆ (pq : ℤ × ℤ) (_ : p ≤ pq.1), Φ.piece pq from rfl]
+  refine iSup₂_le ?_
+  rintro ⟨a, b⟩ hpa
+  by_cases hn : a + b = n
+  · exact (Φ.piece_le_F a b hn).trans (Φ.antitone hpa)
+  · rw [Φ.piece_of_ne (a, b) hn]
+    exact bot_le
+
+theorem F_le_filtration (p : ℤ) :
+    Φ.F p ≤ Φ.toQHodgeStructure.filtration p := by
+  rw [show Φ.toQHodgeStructure.filtration p
+      = ⨆ (pq : ℤ × ℤ) (_ : p ≤ pq.1), Φ.piece pq from rfl]
+  obtain ⟨b, hb⟩ := Φ.exhaustive_bot
+  have key : ∀ k : ℕ, Φ.F (b - k) ≤
+      ⨆ (pq : ℤ × ℤ) (_ : b - (k : ℤ) ≤ pq.1), Φ.piece pq := by
+    intro k
+    induction k with
+    | zero =>
+        have h0 : b - ((0 : ℕ) : ℤ) = b := by norm_num
+        rw [h0, hb]
+        exact bot_le
+    | succ k ih =>
+        have hcast : ((k + 1 : ℕ) : ℤ) = (k : ℤ) + 1 := by push_cast; ring
+        rw [hcast]
+        have hstep := Φ.F_eq_piece_sup_succ (b - ((k : ℤ) + 1))
+        have harg : b - ((k : ℤ) + 1) + 1 = b - (k : ℤ) := by ring
+        rw [harg] at hstep
+        rw [hstep]
+        refine sup_le ?_ (ih.trans (iSup₂_le fun pq hpq =>
+          le_iSup₂ (f := fun pq' (_ : b - ((k : ℤ) + 1) ≤ pq'.1) => Φ.piece pq')
+            pq (by omega)))
+        rw [(Φ.piece_of_eq (b - ((k : ℤ) + 1)) (n - (b - ((k : ℤ) + 1)))
+          (by omega)).symm]
+        exact le_iSup₂
+          (f := fun pq' (_ : b - ((k : ℤ) + 1) ≤ pq'.1) => Φ.piece pq')
+          (b - ((k : ℤ) + 1), n - (b - ((k : ℤ) + 1))) le_rfl
+  by_cases hpb : p ≤ b
+  · have hk := key (b - p).toNat
+    rw [show b - (((b - p).toNat : ℕ) : ℤ) = p from by omega] at hk
+    exact hk
+  · refine le_trans (Φ.antitone (by omega : b ≤ p)) ?_
+    rw [hb]
+    exact bot_le
+
+/-- The filtration of the Hodge structure built from an opposed filtration
+is the original filtration. -/
+theorem filtration_toQHodgeStructure (p : ℤ) :
+    Φ.toQHodgeStructure.filtration p = Φ.F p :=
+  le_antisymm (Φ.filtration_le_F p) (Φ.F_le_filtration p)
+
+/-- **The filtration-side round trip**: the two constructions are mutually
+inverse. Together with `toOpposedFiltration_toQHodgeStructure`, the
+decomposition and opposed-filtration presentations of a pure Hodge structure
+are equivalent in the strongest sense. -/
+theorem toQHodgeStructure_toOpposedFiltration :
+    Φ.toQHodgeStructure.toOpposedFiltration = Φ :=
+  ext_F (funext fun p => Φ.filtration_toQHodgeStructure p)
+
+end OpposedFiltration
+
 end HodgePilot

@@ -177,12 +177,15 @@ The converse construction completes the equivalence.
   opposedness (`inf_step`), and spanning is a descending induction along
   the one-step splitting `F^p = H^{p,n-p} ⊔ F^{p+1}`
   (`F_eq_piece_sup_succ`).
-- **The round trip** (`toOpposedFiltration_toQHodgeStructure`). Every
-  `QHodgeStructure` yields an `OpposedFiltration`
-  (`QHodgeStructure.toOpposedFiltration`, with exhaustiveness derived from
-  finite-dimensionality), and passing to the filtration and back recovers
-  the Hodge structure on the nose. The decomposition and opposed-filtration
-  presentations of a pure Hodge structure carry the same data.
+- **The round trips** (`toOpposedFiltration_toQHodgeStructure` and
+  `toQHodgeStructure_toOpposedFiltration`). Every `QHodgeStructure` yields
+  an `OpposedFiltration` (`QHodgeStructure.toOpposedFiltration`, with
+  exhaustiveness derived from finite-dimensionality), and the two
+  constructions are **mutually inverse on the nose** — in particular
+  `filtration_toQHodgeStructure` identifies the filtration of the
+  constructed Hodge structure with the original filtration. The
+  decomposition and opposed-filtration presentations of a pure Hodge
+  structure are equivalent in the strongest sense.
 
 ### The forgetful functor (`HodgePilot/Forget.lean`)
 
@@ -269,16 +272,12 @@ Rough order of priority:
 1. **Polarizations.** Formalize a polarization of a pure Hodge structure
    (a suitably compatible bilinear form) and the Hodge-Riemann bilinear
    relations, at least in the cases needed for the weight-1 example.
-2. **The filtration-side round trip.** Show
-   `Φ.toQHodgeStructure.filtration = Φ.F` (the remaining composite of the
-   equivalence; the decomposition-side round trip is proved in
-   `Opposed.lean`).
-3. **Tensor and Hom operations.** Tensor product and internal Hom of pure
+2. **Tensor and Hom operations.** Tensor product and internal Hom of pure
    Hodge structures (weight addition/subtraction), and duals.
-4. **Weight-1 ↔ complex tori / abelian varieties.** Connect the weight-1
+3. **Weight-1 ↔ complex tori / abelian varieties.** Connect the weight-1
    theory to complex structures on real/rational vector spaces (cf. the
    in-review Mathlib `ComplexStructure` work).
-5. **Upstreaming.** Propose the `Internal.lean` helpers — in particular
+4. **Upstreaming.** Propose the `Internal.lean` helpers — in particular
    `biSup_inf_biSup_le_of_iSupIndep` — for Mathlib, per its AI policy.
 
 Contributions and issues on any of the above are welcome.
