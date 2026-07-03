@@ -67,4 +67,52 @@ theorem isInternal_of_isCompl_of_eq_bot {A : ι → Submodule R M} {i₀ i₁ : 
     rw [← codisjoint_iff.mp hcompl.codisjoint]
     exact sup_le (le_iSup A i₀) (le_iSup A i₁)
 
+omit [DecidableEq ι] in
+/-- For an **independent** family of submodules, the spans of two subfamilies
+intersect inside the span of the common subfamily:
+`(⨆ i ∈ P, A i) ⊓ (⨆ i ∈ Q, A i) ≤ ⨆ i ∈ P ∩ Q, A i`.
+
+Mathlib has this only for *disjoint* index sets
+(`iSupIndep.disjoint_biSup_biSup`) or in distributive lattices
+(`biSup_inter_of_pairwise_disjoint`, which needs `Frame`); submodule lattices
+are merely modular, so independence has to do the work: every element has a
+unique `DFinsupp` decomposition, and a decomposition supported in `P` that
+equals one supported in `Q` is supported in both. -/
+theorem biSup_inf_biSup_le_of_iSupIndep {A : ι → Submodule R M}
+    (hA : iSupIndep A) (P Q : ι → Prop) :
+    (⨆ (i) (_ : P i), A i) ⊓ (⨆ (i) (_ : Q i), A i) ≤
+      ⨆ (i) (_ : P i ∧ Q i), A i := by
+  classical
+  intro x hx
+  obtain ⟨hxP, hxQ⟩ := Submodule.mem_inf.mp hx
+  rw [Submodule.mem_biSup_iff_exists_dfinsupp] at hxP hxQ
+  obtain ⟨f, hf⟩ := hxP
+  obtain ⟨g, hg⟩ := hxQ
+  have hfg : f.filter P = g.filter Q :=
+    (iSupIndep_iff_dfinsupp_lsum_injective A).mp hA (hf.trans hg.symm)
+  rw [Submodule.mem_biSup_iff_exists_dfinsupp]
+  refine ⟨f.filter P, ?_⟩
+  have hkey : (f.filter P).filter (fun i => P i ∧ Q i) = f.filter P := by
+    ext i
+    by_cases hPQ : P i ∧ Q i
+    · simp [DFinsupp.filter_apply, hPQ]
+    · rcases not_and_or.mp hPQ with hP | hQ
+      · simp [DFinsupp.filter_apply, hP]
+      · rw [hfg]
+        simp [DFinsupp.filter_apply, hQ]
+  rw [hkey]
+  exact hf
+
+omit [DecidableEq ι] in
+/-- Equality form of `biSup_inf_biSup_le_of_iSupIndep`: for an independent
+family, `(⨆ i ∈ P, A i) ⊓ (⨆ i ∈ Q, A i) = ⨆ i ∈ P ∩ Q, A i`. -/
+theorem biSup_inf_biSup_of_iSupIndep {A : ι → Submodule R M}
+    (hA : iSupIndep A) (P Q : ι → Prop) :
+    (⨆ (i) (_ : P i), A i) ⊓ (⨆ (i) (_ : Q i), A i) =
+      ⨆ (i) (_ : P i ∧ Q i), A i :=
+  le_antisymm (biSup_inf_biSup_le_of_iSupIndep hA P Q)
+    (le_inf
+      (iSup₂_le fun i hi => le_iSup₂ (f := fun i (_ : P i) => A i) i hi.1)
+      (iSup₂_le fun i hi => le_iSup₂ (f := fun i (_ : Q i) => A i) i hi.2))
+
 end HodgePilot

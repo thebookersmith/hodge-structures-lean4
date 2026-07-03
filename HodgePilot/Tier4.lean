@@ -19,3 +19,11 @@ standard three (propext, Classical.choice, Quot.sound) — no `sorryAx`. -/
 #print axioms HodgePilot.HodgeHom.comp_assoc
 #print axioms HodgePilot.QHodgeStructure.filtration_antitone
 #print axioms HodgePilot.QHodgeStructure.H_le_filtration_inf_conj
+#print axioms HodgePilot.biSup_inf_biSup_le_of_iSupIndep
+#print axioms HodgePilot.biSup_inf_biSup_of_iSupIndep
+#print axioms HodgePilot.QHodgeStructure.map_filtration_sigmaQ
+#print axioms HodgePilot.QHodgeStructure.filtration_inf_conj_le
+#print axioms HodgePilot.QHodgeStructure.H_eq_filtration_inf_conj
+#print axioms HodgePilot.QHodgeStructure.filtration_inf_conj_eq_bot
+#print axioms HodgePilot.QHodgeStructure.filtration_sup_conj_eq_top
+#print axioms HodgePilot.QHodgeStructure.isCompl_filtration_conj
