@@ -227,9 +227,16 @@ lake build
 
 The first build fetches and compiles Mathlib and its dependencies (aesop,
 batteries, Qq, ProofWidgets4, etc.), which takes a while unless Mathlib's
-prebuilt `.olean` cache is available; CI uses
-[`leanprover/lean-action`](https://github.com/leanprover/lean-action) with
-its Mathlib cache support to avoid rebuilding Mathlib from source.
+prebuilt `.olean` cache is available (`lake exe cache get` fetches it); CI
+uses [`leanprover/lean-action`](https://github.com/leanprover/lean-action)
+with its Mathlib cache support to avoid rebuilding Mathlib from source.
+
+**Windows note:** clone to a short path (e.g. `C:\projects\`). Mathlib's
+build tree contains very long file names, and a deep clone directory can
+exceed the legacy 260-character `MAX_PATH` limit, which surfaces as
+`cache`/build errors like "The system cannot find the path specified".
+Alternatively enable Windows long paths (`git config core.longpaths true`
+plus the `LongPathsEnabled` registry setting).
 
 ## Repository layout
 
