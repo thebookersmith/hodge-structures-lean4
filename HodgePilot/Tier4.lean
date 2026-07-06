@@ -8,6 +8,7 @@ import HodgePilot.Forget
 import HodgePilot.Polarization
 import HodgePilot.Tensor
 import HodgePilot.Dual
+import HodgePilot.Rigidity
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -84,3 +85,24 @@ standard three (propext, Classical.choice, Quot.sound) — no `sorryAx`. -/
 #print axioms HodgePilot.QHodgeStructure.dual
 #print axioms HodgePilot.QHodgeStructure.weightCast
 #print axioms HodgePilot.QHodgeStructure.hom
+#print axioms DirectSum.IsInternal.proj
+#print axioms DirectSum.IsInternal.sum_coe_proj
+#print axioms iSupIndep.eq_of_le_of_iSup_eq_top
+#print axioms HodgePilot.QHodgeStructure.twist
+#print axioms HodgePilot.hodgeUnit
+#print axioms HodgePilot.baseChange_contractLeft_tensorEquiv
+#print axioms HodgePilot.dualEquiv_baseChange_eval
+#print axioms HodgePilot.endoOfTensor_injective
+#print axioms HodgePilot.endoOfTensor_coev_eq_id
+#print axioms HodgePilot.map_baseChange_contractLeft_summand
+#print axioms HodgePilot.QHodgeStructure.evalHom
+#print axioms HodgePilot.HodgeHom.map_H_eq
+#print axioms HodgePilot.HodgeHom.inverse
+#print axioms HodgePilot.QHodgeStructure.doubleDualHom
+#print axioms HodgePilot.QHodgeStructure.doubleDualHom_bijective
+#print axioms HodgePilot.QHodgeStructure.doubleDualIso
+#print axioms HodgePilot.exists_endoOfTensor_eq_proj
+#print axioms HodgePilot.coev_one_mem
+#print axioms HodgePilot.QHodgeStructure.coevalHom
+#print axioms HodgePilot.evalHom_assoc_coevalHom
+#print axioms HodgePilot.evalHom_assoc_coevalHom'
