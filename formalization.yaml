@@ -1,0 +1,167 @@
+# formalization.yaml (v0.3) — see https://github.com/mathlib-initiative/formalization.yaml
+
+version: "v0.3"
+
+project:
+  name: "Pure Hodge Structures in Lean 4"
+  authors: ["Booker Smith (github.com/thebookersmith)"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Théorie de Hodge, II"
+    authors: ["Pierre Deligne"]
+    id: "https://doi.org/10.1007/BF02684692"
+    type: "journal article (Publ. Math. IHÉS 40 (1971), 5–57); §1.2 is the source for weights, bigradings, and n-opposed filtrations"
+    license: ""
+    author_contacted: "no"
+    prior_work: ""
+  - title: "Hodge Theory and Complex Algebraic Geometry, I"
+    authors: ["Claire Voisin"]
+    id: "https://doi.org/10.1017/CBO9780511615344"
+    type: "textbook (polarizations / Hodge–Riemann bilinear relations)"
+    license: ""
+    author_contacted: "no"
+    prior_work: ""
+
+status:
+  scope: >
+    Pure rational Hodge structures of arbitrary weight n on finite-dimensional
+    Q-vector spaces, defined via internal bigraded decompositions of the
+    complexification with semilinear conjugation symmetry. Proved: the
+    decomposition <-> n-opposed-filtration equivalence in both directions with
+    both round trips (Deligne, Hodge II, 1.2.5); morphisms and a category with
+    a faithful forgetful functor to ModuleCat Q; integral (Z-)Hodge structures
+    and Tate twists; polarizations (Hodge-Riemann orthogonality and
+    positivity) with both example structures polarized; tensor products
+    (weight n x weight m -> weight n+m). Not yet formalized: duals/internal
+    Hom, variations of Hodge structure, any cohomological realization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+  - declaration: "HodgePilot.QHodgeStructure.H_eq_filtration_inf_conj"
+    file: "HodgePilot/Filtration.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.QHodgeStructure.isCompl_filtration_conj"
+    file: "HodgePilot/Filtration.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.OpposedFiltration.toQHodgeStructure"
+    file: "HodgePilot/Opposed.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.QHodgeStructure.toOpposedFiltration_toQHodgeStructure"
+    file: "HodgePilot/Opposed.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.tatePolarization"
+    file: "HodgePilot/Polarization.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.weightOnePolarization"
+    file: "HodgePilot/Polarization.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.QHodgeStructure.tensor"
+    file: "HodgePilot/Tensor.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5", "claude-opus-4-8", "claude-sonnet-5", "claude-haiku-4-5"]
+      framework: "Claude Code"
+      tool_setup: >
+        Memo-driven pipeline: for each module, a design memo is produced first
+        (mathematical decisions plus Mathlib API signatures grep-verified
+        against the pinned checkout), a single cheaper-model agent drafts the
+        Lean file from the memo without building, and the lead model compiles,
+        repairs, and integrates in the main session. Local lake builds with
+        the Mathlib olean cache on Windows; CI via leanprover/lean-action.
+        Axiom audit: every listed declaration is checked by #print axioms in
+        HodgePilot/Tier4.lean, which is built in CI.
+      cost:
+        wall_time: "~5 days (2026-07-01 to 2026-07-06), part-time"
+        spend_usd: "subscription-based usage (no separate API spend)"
+        hardware: "consumer Windows laptop; hosted models only"
+      prompting_notes: >
+        Design memos contain worked signatures, proof plans with fallbacks,
+        and repo-specific conventions; draft agents are instructed to
+        grep-verify every Mathlib identifier before use and to produce
+        sorry-free drafts, with remaining errors repaired at compile time.
+  spend_usd: "subscription-based usage"
+  notes: >
+    Human role (Booker Smith): project direction, scope and design decisions,
+    review of memos and drafts, all community interaction. AI role (Claude,
+    Anthropic): mathematical design work, Lean drafting and repair, literature
+    and API research. The division of labor is documented per-module in design
+    memos. This file was drafted with AI assistance and reviewed by the human
+    author.
+
+fidelity:
+  divergences: >
+    Bigradings are indexed by Z x Z with a support predicate (p + q = n)
+    rather than restricted index types; filtrations are Z-indexed submodule
+    chains, exhaustive/separated by finite-dimensionality rather than by
+    convention. The polarization coefficient i^(p-q) is implemented as a
+    total function via the exponent mod 4 (Iexp), validated against zpow by
+    a dedicated lemma (Iexp_eq_zpow). Finite dimensionality
+    ([Module.Finite Q V]) is assumed throughout, matching the classical
+    setting. Weight-1 example is an elliptic-curve-type structure specified
+    directly rather than derived from a curve.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >
+    Kernel-checked; 52 declarations axiom-audited in CI (standard three
+    axioms only, no sorryAx); builds verified from clean clones on Windows
+    and Linux CI. No external review yet; community review invited via the
+    Lean Zulip threads (#Project announcements and #maths, "Pure Hodge
+    structures in Lean 4"). A Challenge.lean / comparator setup is planned.
+
+alignment:
+  namespace: "HodgePilot"
+  statements:
+    - source: "Deligne, Hodge II §1.2: pure Hodge structure of weight n (bigrading with conjugation symmetry)"
+      lean: "HodgePilot.QHodgeStructure"
+      module: "HodgePilot/Tier6.lean"
+      status: "proved"
+      note: "definition; internality via DirectSum.IsInternal"
+    - source: "Deligne, Hodge II 1.2.5: bigradings correspond to n-opposed filtrations"
+      lean: "HodgePilot.QHodgeStructure.H_eq_filtration_inf_conj, HodgePilot.OpposedFiltration.toQHodgeStructure"
+      module: "HodgePilot/Filtration.lean, HodgePilot/Opposed.lean"
+      status: "proved"
+      note: "both directions, with both round trips (constructions mutually inverse)"
+    - source: "Tate structure Q(m)"
+      lean: "HodgePilot.tate"
+      module: "HodgePilot/Tier7.lean"
+      status: "proved"
+    - source: "Hodge-Riemann bilinear relations (polarization of a weight-n structure)"
+      lean: "HodgePilot.Polarization"
+      module: "HodgePilot/Polarization.lean"
+      status: "proved"
+      note: "orthogonality + positivity; Q(m) and the weight-1 example both polarized"
+    - source: "tensor product of pure Hodge structures"
+      lean: "HodgePilot.QHodgeStructure.tensor"
+      module: "HodgePilot/Tensor.lean"
+      status: "proved"
+      note: "includes general regrouping lemmas for internal direct sums (upstream candidates)"
+
+acknowledgements: >
+  Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
+  Simone Melchiorre Chiarello's complexification-toward-Hodge-theory proposal
+  and Joel Riou's pointer to Deligne's n-opposed filtrations. or4nge19's
+  independent in-progress work on abstract n-opposed filtrations
+  (mathlib4 fork) is acknowledged; it was found during due diligence and not
+  used as a basis. The formalization.yaml format follows
+  mathlib-initiative/formalization.yaml (v0.3).
