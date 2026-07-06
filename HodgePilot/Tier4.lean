@@ -6,6 +6,7 @@ import HodgePilot.CategoryInstance
 import HodgePilot.Opposed
 import HodgePilot.Forget
 import HodgePilot.Polarization
+import HodgePilot.Tensor
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -51,3 +52,15 @@ standard three (propext, Classical.choice, Quot.sound) — no `sorryAx`. -/
 #print axioms HodgePilot.Iexp_eq_zpow
 #print axioms HodgePilot.tatePolarization
 #print axioms HodgePilot.weightOnePolarization
+#print axioms HodgePilot.iSupIndep_biSup_fiber
+#print axioms HodgePilot.biSup_fiber_eq_iSup
+#print axioms DirectSum.IsInternal.mapEquiv
+#print axioms DirectSum.IsInternal.regroup
+#print axioms HodgePilot.tensorEquiv
+#print axioms HodgePilot.sigmaQR_tensorEquiv
+#print axioms HodgePilot.isInternal_tensor_family
+#print axioms HodgePilot.isInternal_tensorPiece
+#print axioms HodgePilot.tensorPiece_supported
+#print axioms HodgePilot.map_sigma_summand
+#print axioms HodgePilot.tensorPiece_conj_symm
+#print axioms HodgePilot.QHodgeStructure.tensor
