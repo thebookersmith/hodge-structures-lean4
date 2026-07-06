@@ -101,14 +101,15 @@ automation:
   spend_usd: "subscription-based usage"
   notes: >
     Human role (Booker Smith, author of record): originated and directs the
-    project; commissions and scopes each module; reviews the design memos,
-    drafts, and every released artifact before it ships; is the sole voice in
-    all community interaction; and takes personal responsibility for the
-    released content. AI role (Claude, Anthropic): the mathematical design
-    and proof engineering are primarily Claude's work, carried out under that
+    project; commissions and scopes each module; reviews the project's
+    direction, design decisions, and public-facing artifacts, and every
+    release ships with his sign-off; he is the sole voice in all community
+    interaction and takes personal responsibility for the released content.
+    AI role (Claude, Anthropic): the mathematical design and proof
+    engineering are primarily Claude's work, carried out under that
     direction. The per-module division of labor is documented in the design
     memos (design_memos/ in this repository). This file was drafted with AI
-    assistance and reviewed by the human author.
+    assistance and released with the human author's sign-off.
 
 fidelity:
   divergences: >
