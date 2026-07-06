@@ -14,3 +14,4 @@ import HodgePilot.ZHodge
 import HodgePilot.CategoryInstance
 import HodgePilot.Opposed
 import HodgePilot.Forget
+import HodgePilot.Polarization

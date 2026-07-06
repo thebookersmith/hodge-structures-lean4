@@ -192,6 +192,20 @@ The converse construction completes the equivalence.
 `HodgeStructCat.toModuleCat : HodgeStructCat n ⥤ ModuleCat ℚ` forgets the
 Hodge structure; it is faithful (`Functor.Faithful`).
 
+### Polarizations (`HodgePilot/Polarization.lean`)
+
+A `Polarization` of a weight-`n` pure Hodge structure: a `(-1)^n`-symmetric
+rational bilinear form whose complexification (`LinearMap.BilinForm.baseChange`)
+satisfies the Hodge–Riemann bilinear relations — orthogonality of `H^{p,q}`
+against every piece other than `H^{q,p}`, and reality + positivity of the
+Hermitian value `i^{p-q}·B_ℂ(x, σx)` on each piece. The coefficient `i^{p-q}`
+is the total function `Iexp` built from the 4-periodicity of `Complex.I`
+(validated against the integer power once, in `Iexp_eq_zpow`, and never needed
+again). Both examples are polarized sorry-free: `tatePolarization` (the form
+`B(x,y) = x·y` on `ℚ(m)`) and `weightOnePolarization` (the standard symplectic
+form `[[0,1],[-1,0]]` on the weight-one structure, with positivity
+`2·normSq a` on both pieces).
+
 ### Integral Hodge structures (`HodgePilot/ZHodge.lean`)
 
 The integral variant: `sigmaZ`, conjugation on `ℂ ⊗[ℤ] V` for an abelian
@@ -205,9 +219,10 @@ Everything described above compiles against the Mathlib revision pinned in
 `lake-manifest.json`, is imported by the root `HodgePilot.lean` module, and
 is checked by `HodgePilot/Tier4.lean`'s axiom audit (see
 [AI disclosure](#ai-disclosure)). This is a pilot: the definitions are
-usable, the examples are nontrivial, and the two filtration structure
-theorems are proved, but the library does not yet cover polarizations or
-tensor/Hom operations on Hodge structures. See [Roadmap](#roadmap).
+usable, the examples are nontrivial (and polarized), and the filtration
+structure theorems are proved in both directions, but the library does not
+yet cover tensor/Hom operations on Hodge structures or the Hodge–Riemann
+relations beyond the definition and examples. See [Roadmap](#roadmap).
 
 ## Building
 
@@ -265,6 +280,8 @@ HodgePilot/
   CategoryInstance.lean   -- HodgeStructCat and its Category instance
   Forget.lean             -- the faithful forgetful functor to ModuleCat ℚ
   ZHodge.lean             -- ZHodgeStructure (integral coefficients) and ℤ(m)
+  Polarization.lean       -- polarizations (Hodge–Riemann relations); both
+                             examples polarized
   Tier4.lean              -- axiom audit (#print axioms) over all of the above
 ```
 
@@ -276,15 +293,12 @@ public-facing API grouping and may be reorganized as the library matures.
 
 Rough order of priority:
 
-1. **Polarizations.** Formalize a polarization of a pure Hodge structure
-   (a suitably compatible bilinear form) and the Hodge-Riemann bilinear
-   relations, at least in the cases needed for the weight-1 example.
-2. **Tensor and Hom operations.** Tensor product and internal Hom of pure
+1. **Tensor and Hom operations.** Tensor product and internal Hom of pure
    Hodge structures (weight addition/subtraction), and duals.
-3. **Weight-1 ↔ complex tori / abelian varieties.** Connect the weight-1
+2. **Weight-1 ↔ complex tori / abelian varieties.** Connect the weight-1
    theory to complex structures on real/rational vector spaces (cf. the
    in-review Mathlib `ComplexStructure` work).
-4. **Upstreaming.** Propose the `Internal.lean` helpers — in particular
+3. **Upstreaming.** Propose the `Internal.lean` helpers — in particular
    `biSup_inf_biSup_le_of_iSupIndep` — for Mathlib, per its AI policy.
 
 Contributions and issues on any of the above are welcome.

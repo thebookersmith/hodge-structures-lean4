@@ -5,6 +5,7 @@ import HodgePilot.ZHodge
 import HodgePilot.CategoryInstance
 import HodgePilot.Opposed
 import HodgePilot.Forget
+import HodgePilot.Polarization
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -47,3 +48,6 @@ standard three (propext, Classical.choice, Quot.sound) — no `sorryAx`. -/
 #print axioms HodgePilot.OpposedFiltration.filtration_toQHodgeStructure
 #print axioms HodgePilot.OpposedFiltration.toQHodgeStructure_toOpposedFiltration
 #print axioms HodgePilot.HodgeStructCat.toModuleCat
+#print axioms HodgePilot.Iexp_eq_zpow
+#print axioms HodgePilot.tatePolarization
+#print axioms HodgePilot.weightOnePolarization
