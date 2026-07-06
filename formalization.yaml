@@ -43,12 +43,12 @@ status:
     file: "HodgePilot/Filtration.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator.json"
   - declaration: "HodgePilot.QHodgeStructure.isCompl_filtration_conj"
     file: "HodgePilot/Filtration.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator.json"
   - declaration: "HodgePilot.OpposedFiltration.toQHodgeStructure"
     file: "HodgePilot/Opposed.lean"
     sorry_count: 0
@@ -73,7 +73,7 @@ status:
     file: "HodgePilot/Tensor.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator.json"
 
 automation:
   methods:
@@ -100,12 +100,15 @@ automation:
         sorry-free drafts, with remaining errors repaired at compile time.
   spend_usd: "subscription-based usage"
   notes: >
-    Human role (Booker Smith): project direction, scope and design decisions,
-    review of memos and drafts, all community interaction. AI role (Claude,
-    Anthropic): mathematical design work, Lean drafting and repair, literature
-    and API research. The division of labor is documented per-module in design
-    memos. This file was drafted with AI assistance and reviewed by the human
-    author.
+    Human role (Booker Smith, author of record): originated and directs the
+    project; commissions and scopes each module; reviews the design memos,
+    drafts, and every released artifact before it ships; is the sole voice in
+    all community interaction; and takes personal responsibility for the
+    released content. AI role (Claude, Anthropic): the mathematical design
+    and proof engineering are primarily Claude's work, carried out under that
+    direction. The per-module division of labor is documented in the design
+    memos (design_memos/ in this repository). This file was drafted with AI
+    assistance and reviewed by the human author.
 
 fidelity:
   divergences: >
@@ -127,7 +130,11 @@ review:
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#Project announcements and #maths, "Pure Hodge
-    structures in Lean 4"). A Challenge.lean / comparator setup is planned.
+    structures in Lean 4"). Challenge.lean (imports Mathlib only; sorry
+    placeholders) and Solution.lean (identical statements proved from the
+    project) restate the headline claims in pure Mathlib; comparator.json is
+    the leanprover/comparator configuration covering the sorry-free challenge
+    theorems, including the supporting lattice lemma biSup_inf_biSup_le.
 
 alignment:
   namespace: "HodgePilot"

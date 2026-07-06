@@ -1,5 +1,5 @@
 name = "hodgepilot"
-defaultTargets = ["HodgePilot"]
+defaultTargets = ["HodgePilot", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,9 @@ rev = "v4.31.0"
 
 [[lean_lib]]
 name = "HodgePilot"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

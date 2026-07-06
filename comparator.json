@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Challenge.piece_eq_filtration_inf_conj",
+        "Challenge.filtration_opposed",
+        "Challenge.biSup_inf_biSup_le",
+        "Challenge.tensor_bigrading"
+    ],
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+    "enable_nanoda": false
+}
