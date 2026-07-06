@@ -16,3 +16,4 @@ import HodgePilot.Opposed
 import HodgePilot.Forget
 import HodgePilot.Polarization
 import HodgePilot.Tensor
+import HodgePilot.Dual

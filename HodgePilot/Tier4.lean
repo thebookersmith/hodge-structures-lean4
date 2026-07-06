@@ -7,6 +7,7 @@ import HodgePilot.Opposed
 import HodgePilot.Forget
 import HodgePilot.Polarization
 import HodgePilot.Tensor
+import HodgePilot.Dual
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -64,3 +65,22 @@ standard three (propext, Classical.choice, Quot.sound) — no `sorryAx`. -/
 #print axioms HodgePilot.map_sigma_summand
 #print axioms HodgePilot.tensorPiece_conj_symm
 #print axioms HodgePilot.QHodgeStructure.tensor
+#print axioms HodgePilot.sigmaDual
+#print axioms HodgePilot.sigmaDual_sigmaDual
+#print axioms HodgePilot.map_sigmaDual_dualAnnihilator
+#print axioms HodgePilot.dualEquiv
+#print axioms HodgePilot.dualEquiv_tmul
+#print axioms HodgePilot.sigmaQR_dualEquiv
+#print axioms HodgePilot.map_sigmaQ_map_dualEquiv_symm
+#print axioms HodgePilot.map_sigmaQ_otherPieces
+#print axioms HodgePilot.biInf_otherPieces_le
+#print axioms HodgePilot.iSupIndep_dualPieceAux
+#print axioms HodgePilot.iSup_dualPieceAux_eq_top
+#print axioms HodgePilot.isInternal_dualPieceAux
+#print axioms HodgePilot.isInternal_dualPiece
+#print axioms HodgePilot.dualPiece_supported
+#print axioms HodgePilot.map_sigmaDual_dualPieceAux
+#print axioms HodgePilot.dualPiece_conj_symm
+#print axioms HodgePilot.QHodgeStructure.dual
+#print axioms HodgePilot.QHodgeStructure.weightCast
+#print axioms HodgePilot.QHodgeStructure.hom
