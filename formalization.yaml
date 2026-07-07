@@ -42,10 +42,14 @@ status:
     the bijective coimage-to-image comparison; additive structure (Hom groups,
     zero object, binary biproducts); and a bundled CategoryTheory.Abelian
     instance for the category of weight-n structures, for every weight and at
-    every universe level. Not yet formalized: a bundled symmetric/braided
-    monoidal instance beyond the weight-0 monoidal one, fiber-functor
-    packaging, semisimplicity from polarizations, variations of Hodge
-    structure, any cohomological realization.
+    every universe level; bundled BraidedCategory and SymmetricCategory
+    instances at weight 0; and the forgetful functor to ModuleCat Q packaged
+    as a faithful, exact, braided monoidal functor (kernels and cokernels
+    preserved at every weight and universe) — at weight 0, the ingredients of
+    a neutral Tannakian category. Not yet formalized: a bundled RigidCategory
+    instance, the graded total category across weights, semisimplicity from
+    polarizations, variations of Hodge structure, any cohomological
+    realization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -102,6 +106,16 @@ status:
     comparator_config: ""
   - declaration: "HodgePilot.HodgeStructCat.abelian"
     file: "HodgePilot/AbelianInstance.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgeStructCat.symmetricCategory"
+    file: "HodgePilot/Symmetric.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgeStructCat.fiberFunctor"
+    file: "HodgePilot/Symmetric.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
@@ -164,7 +178,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 266 declarations axiom-audited in CI (standard three
+    Kernel-checked; 284 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -226,6 +240,11 @@ alignment:
       module: "HodgePilot/AbelianInstance.lean"
       status: "proved"
       note: "bundled instance, every weight and universe; kernels and cokernels realized on the kernel and cokernel Hodge structures; morphism iso iff underlying map bijective"
+    - source: "symmetry of the tensor product; the forgetful fiber functor to vector spaces (faithful, exact, monoidal)"
+      lean: "HodgePilot.HodgeStructCat.symmetricCategory, HodgePilot.HodgeStructCat.fiberFunctor"
+      module: "HodgePilot/Symmetric.lean"
+      status: "proved"
+      note: "BraidedCategory + SymmetricCategory at weight 0; Functor.Monoidal + Functor.Braided + Faithful; preserves finite limits and colimits at every weight and universe — the ingredients of a neutral Tannakian category at weight 0"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
