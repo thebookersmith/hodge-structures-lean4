@@ -18,3 +18,5 @@ import HodgePilot.Polarization
 import HodgePilot.Tensor
 import HodgePilot.Dual
 import HodgePilot.Rigidity
+import HodgePilot.Monoidal
+import HodgePilot.Braiding

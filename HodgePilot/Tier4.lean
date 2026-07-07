@@ -9,6 +9,8 @@ import HodgePilot.Polarization
 import HodgePilot.Tensor
 import HodgePilot.Dual
 import HodgePilot.Rigidity
+import HodgePilot.Monoidal
+import HodgePilot.Braiding
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -106,3 +108,37 @@ standard three (propext, Classical.choice, Quot.sound) — no `sorryAx`. -/
 #print axioms HodgePilot.QHodgeStructure.coevalHom
 #print axioms HodgePilot.evalHom_assoc_coevalHom
 #print axioms HodgePilot.evalHom_assoc_coevalHom'
+#print axioms HodgePilot.baseChange_lid_tensorEquiv
+#print axioms HodgePilot.baseChange_rid_tensorEquiv
+#print axioms HodgePilot.baseChange_assoc_tensorEquiv
+#print axioms HodgePilot.baseChange_map_tensorEquiv
+#print axioms HodgePilot.HodgeHom.castWeight
+#print axioms HodgePilot.HodgeHom.tensorHom
+#print axioms HodgePilot.QHodgeStructure.leftUnitorHom
+#print axioms HodgePilot.QHodgeStructure.rightUnitorHom
+#print axioms HodgePilot.QHodgeStructure.leftUnitorHom_bijective
+#print axioms HodgePilot.QHodgeStructure.rightUnitorHom_bijective
+#print axioms HodgePilot.QHodgeStructure.leftUnitorInv
+#print axioms HodgePilot.QHodgeStructure.rightUnitorInv
+#print axioms HodgePilot.QHodgeStructure.leftUnitorIso
+#print axioms HodgePilot.QHodgeStructure.rightUnitorIso
+#print axioms HodgePilot.assoc_summand_le
+#print axioms HodgePilot.QHodgeStructure.assocHom
+#print axioms HodgePilot.QHodgeStructure.assocHom_bijective
+#print axioms HodgePilot.QHodgeStructure.assocInv
+#print axioms HodgePilot.QHodgeStructure.assocIso
+#print axioms HodgePilot.evalHom_assocHom_coevalHom'
+#print axioms HodgePilot.evalHom_assocHom_coevalHom
+#print axioms HodgePilot.baseChange_comm_tensorEquiv
+#print axioms HodgePilot.QHodgeStructure.weightCast_weightCast
+#print axioms HodgePilot.QHodgeStructure.weightCast_rfl
+#print axioms HodgePilot.HodgeHom.weightCast
+#print axioms HodgePilot.map_baseChange_comm_summand
+#print axioms HodgePilot.map_baseChange_comm_tensorPiece
+#print axioms HodgePilot.QHodgeStructure.braidHom
+#print axioms HodgePilot.QHodgeStructure.braidHom_bijective
+#print axioms HodgePilot.QHodgeStructure.braidHom_comp_braidHom
+#print axioms HodgePilot.QHodgeStructure.braidHom_braidHom
+#print axioms HodgePilot.QHodgeStructure.braidIso
+#print axioms HodgePilot.QHodgeStructure.braidIso_inv
+#print axioms HodgePilot.braidHom_hexagon
