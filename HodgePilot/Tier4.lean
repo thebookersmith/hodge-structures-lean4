@@ -14,6 +14,7 @@ import HodgePilot.Braiding
 import HodgePilot.Coherence
 import HodgePilot.Additive
 import HodgePilot.Abelian
+import HodgePilot.AbelianInstance
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -254,3 +255,51 @@ coimage Hodge structures, and the bijective coimage-to-image comparison. -/
 #print axioms HodgePilot.HodgeHom.coimageToImage
 #print axioms HodgePilot.HodgeHom.coimageToImage_toLinearMap
 #print axioms HodgePilot.HodgeHom.coimageToImage_bijective
+
+/-! Capstone: kernels and cokernels in the limits API, isomorphism iff
+bijective, and the bundled Abelian instance — every weight, every
+universe. -/
+
+#print axioms HodgePilot.HodgeHom.kernelLift
+#print axioms HodgePilot.HodgeHom.kernelLift_toLinearMap
+#print axioms HodgePilot.HodgeHom.kernelIncl_comp_kernelLift
+#print axioms HodgePilot.HodgeHom.kernelLift_unique
+#print axioms HodgePilot.HodgeHom.cokernelDesc
+#print axioms HodgePilot.HodgeHom.cokernelDesc_toLinearMap
+#print axioms HodgePilot.HodgeHom.cokernelDesc_comp_cokernelProj
+#print axioms HodgePilot.HodgeHom.cokernelDesc_unique
+#print axioms HodgePilot.bijective_of_factorization
+#print axioms HodgePilot.HodgeStructCat.toLinearMap_congr
+#print axioms HodgePilot.HodgeStructCat.kernelObj
+#print axioms HodgePilot.HodgeStructCat.kernelι
+#print axioms HodgePilot.HodgeStructCat.kernelι_comp
+#print axioms HodgePilot.HodgeStructCat.kernelFork
+#print axioms HodgePilot.HodgeStructCat.kernelForkIsLimit
+#print axioms HodgePilot.HodgeStructCat.hasKernels
+#print axioms HodgePilot.HodgeStructCat.cokernelObj
+#print axioms HodgePilot.HodgeStructCat.cokernelπ
+#print axioms HodgePilot.HodgeStructCat.comp_cokernelπ
+#print axioms HodgePilot.HodgeStructCat.cokernelCofork
+#print axioms HodgePilot.HodgeStructCat.cokernelCoforkIsColimit
+#print axioms HodgePilot.HodgeStructCat.hasCokernels
+#print axioms HodgePilot.HodgeStructCat.hasFiniteProducts
+#print axioms HodgePilot.HodgeStructCat.iso_hom_toLinearMap_bijective
+#print axioms HodgePilot.HodgeStructCat.iso_inv_toLinearMap_bijective
+#print axioms HodgePilot.HodgeStructCat.isoOfBijective
+#print axioms HodgePilot.HodgeStructCat.isIso_of_bijective
+#print axioms HodgePilot.HodgeStructCat.isIso_iff_bijective
+#print axioms HodgePilot.HodgeStructCat.kernelι_toLinearMap_injective
+#print axioms HodgePilot.HodgeStructCat.range_kernelι_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.kernelIso
+#print axioms HodgePilot.HodgeStructCat.kernelIso_hom_comp_kernelι
+#print axioms HodgePilot.HodgeStructCat.kernel_ι_toLinearMap_injective
+#print axioms HodgePilot.HodgeStructCat.range_kernel_ι_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.cokernelπ_toLinearMap_surjective
+#print axioms HodgePilot.HodgeStructCat.ker_cokernelπ_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.cokernelIso
+#print axioms HodgePilot.HodgeStructCat.cokernelπ_comp_cokernelIso_inv
+#print axioms HodgePilot.HodgeStructCat.cokernel_π_toLinearMap_surjective
+#print axioms HodgePilot.HodgeStructCat.ker_cokernel_π_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.coimageImageComparison_toLinearMap_bijective
+#print axioms HodgePilot.HodgeStructCat.coimageImageComparison_isIso
+#print axioms HodgePilot.HodgeStructCat.abelian
