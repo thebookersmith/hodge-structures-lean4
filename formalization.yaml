@@ -46,8 +46,12 @@ status:
     instances at weight 0; and the forgetful functor to ModuleCat Q packaged
     as a faithful, exact, braided monoidal functor (kernels and cokernels
     preserved at every weight and universe) — at weight 0, the ingredients of
-    a neutral Tannakian category. Not yet formalized: a bundled RigidCategory
-    instance, the graded total category across weights, semisimplicity from
+    a neutral Tannakian category; and the graded total category HodgeStruct
+    (all weights in one symmetric monoidal category, weight as data, no cast
+    layer), where every object is rigid/dualizable via a bundled
+    RigidCategory instance, with braided monoidal inclusion and fiber
+    functors. Not yet formalized: the finitely-supported-families variant
+    that is simultaneously abelian and monoidal, semisimplicity from
     polarizations, variations of Hodge structure, any cohomological
     realization.
   sorry_count: 0
@@ -119,6 +123,11 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.HodgeStruct.rigidCategory"
+    file: "HodgePilot/Graded.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -178,7 +187,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 284 declarations axiom-audited in CI (standard three
+    Kernel-checked; 340 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -245,6 +254,11 @@ alignment:
       module: "HodgePilot/Symmetric.lean"
       status: "proved"
       note: "BraidedCategory + SymmetricCategory at weight 0; Functor.Monoidal + Functor.Braided + Faithful; preserves finite limits and colimits at every weight and universe — the ingredients of a neutral Tannakian category at weight 0"
+    - source: "the tensor category of pure Hodge structures of all weights; rigidity (every object dualizable)"
+      lean: "HodgePilot.HodgeStruct.symmetricCategory, HodgePilot.HodgeStruct.rigidCategory"
+      module: "HodgePilot/Graded.lean"
+      status: "proved"
+      note: "weight as data (no cast layer); cross-weight morphisms vanish automatically; bundled RigidCategory via ExactPairing from the evaluation/coevaluation morphisms; abelianness remains per-weight (the finitely-supported-families variant is the scoped follow-up)"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
