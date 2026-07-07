@@ -30,11 +30,22 @@ status:
     complexification with semilinear conjugation symmetry. Proved: the
     decomposition <-> n-opposed-filtration equivalence in both directions with
     both round trips (Deligne, Hodge II, 1.2.5); morphisms and a category with
-    a faithful forgetful functor to ModuleCat Q; integral (Z-)Hodge structures
-    and Tate twists; polarizations (Hodge-Riemann orthogonality and
-    positivity) with both example structures polarized; tensor products
-    (weight n x weight m -> weight n+m). Not yet formalized: duals/internal
-    Hom, variations of Hodge structure, any cohomological realization.
+    a faithful forgetful functor to ModuleCat Q; integral (Z-)Hodge structures;
+    polarizations (Hodge-Riemann orthogonality and positivity) with both
+    example structures polarized; tensor products (weight n x weight m ->
+    weight n+m); duals and internal Hom (dual pieces via annihilators); Tate
+    twists, evaluation, coevaluation, and the double-dual isomorphism, with
+    zigzag identities; associators, unitors, and the braiding as morphisms of
+    Hodge structures, with pentagon, triangle, and hexagon laws, assembling at
+    weight 0 into a bundled Mathlib MonoidalCategory instance; strictness of
+    all morphisms; kernel, cokernel, image, and coimage Hodge structures with
+    the bijective coimage-to-image comparison; additive structure (Hom groups,
+    zero object, binary biproducts); and a bundled CategoryTheory.Abelian
+    instance for the category of weight-n structures, for every weight and at
+    every universe level. Not yet formalized: a bundled symmetric/braided
+    monoidal instance beyond the weight-0 monoidal one, fiber-functor
+    packaging, semisimplicity from polarizations, variations of Hodge
+    structure, any cohomological realization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -74,6 +85,26 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: "comparator.json"
+  - declaration: "HodgePilot.QHodgeStructure.dual"
+    file: "HodgePilot/Dual.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgeHom.map_H_eq_range_inf"
+    file: "HodgePilot/Abelian.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgeStructCat.monoidalCategory"
+    file: "HodgePilot/Coherence.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgeStructCat.abelian"
+    file: "HodgePilot/AbelianInstance.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -85,12 +116,16 @@ automation:
         (mathematical decisions plus Mathlib API signatures grep-verified
         against the pinned checkout), a single cheaper-model agent drafts the
         Lean file from the memo without building, and the lead model compiles,
-        repairs, and integrates in the main session. Local lake builds with
+        repairs, and integrates in the main session. Later modules (dual
+        through the abelian instance) were designed, drafted, and compiled
+        end-to-end by lead-model agents working from per-module briefs and an
+        accumulated ledger of Lean/Mathlib pitfalls, with integration, axiom
+        audit, and release handled in the main session. Local lake builds with
         the Mathlib olean cache on Windows; CI via leanprover/lean-action.
         Axiom audit: every listed declaration is checked by #print axioms in
         HodgePilot/Tier4.lean, which is built in CI.
       cost:
-        wall_time: "~5 days (2026-07-01 to 2026-07-06), part-time"
+        wall_time: "~6 days (2026-07-01 to 2026-07-07), part-time"
         spend_usd: "subscription-based usage (no separate API spend)"
         hardware: "consumer Windows laptop; hosted models only"
       prompting_notes: >
@@ -121,20 +156,22 @@ fidelity:
     a dedicated lemma (Iexp_eq_zpow). Finite dimensionality
     ([Module.Finite Q V]) is assumed throughout, matching the classical
     setting. Weight-1 example is an elliptic-curve-type structure specified
-    directly rather than derived from a curve.
+    directly rather than derived from a curve. The bundled MonoidalCategory
+    instance is stated at weight 0 and universe 0 (the unit's carrier is Q);
+    the bundled Abelian instance carries no such constraint.
 
 review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 52 declarations axiom-audited in CI (standard three
+    Kernel-checked; 266 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
-    Lean Zulip threads (#Project announcements and #maths, "Pure Hodge
-    structures in Lean 4"). Challenge.lean (imports Mathlib only; sorry
-    placeholders) and Solution.lean (identical statements proved from the
-    project) restate the headline claims in pure Mathlib; comparator.json is
-    the leanprover/comparator configuration covering the sorry-free challenge
+    Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
+    Lean 4"). Challenge.lean (imports Mathlib only; sorry placeholders) and
+    Solution.lean (identical statements proved from the project) restate the
+    headline claims in pure Mathlib; comparator.json is the
+    leanprover/comparator configuration covering the sorry-free challenge
     theorems, including the supporting lattice lemma biSup_inf_biSup_le.
 
 alignment:
@@ -164,6 +201,31 @@ alignment:
       module: "HodgePilot/Tensor.lean"
       status: "proved"
       note: "includes general regrouping lemmas for internal direct sums (upstream candidates)"
+    - source: "dual Hodge structure and internal Hom"
+      lean: "HodgePilot.QHodgeStructure.dual, HodgePilot.QHodgeStructure.hom"
+      module: "HodgePilot/Dual.lean"
+      status: "proved"
+      note: "dual pieces via annihilators; Hom(V,W) = dual(V) tensor W"
+    - source: "rigidity data: evaluation, coevaluation, double dual"
+      lean: "HodgePilot.QHodgeStructure.evalHom, HodgePilot.QHodgeStructure.coevalHom, HodgePilot.QHodgeStructure.doubleDualIso"
+      module: "HodgePilot/Rigidity.lean"
+      status: "proved"
+      note: "zigzag identities at the linear and categorical level"
+    - source: "monoidal coherence (pentagon, triangle, hexagon) for the tensor of Hodge structures"
+      lean: "HodgePilot.assocHom_pentagon, HodgePilot.unitor_triangle, HodgePilot.braidHom_hexagon_hom, HodgePilot.HodgeStructCat.monoidalCategory"
+      module: "HodgePilot/Coherence.lean, HodgePilot/Monoidal.lean, HodgePilot/Braiding.lean"
+      status: "proved"
+      note: "laws as morphisms of Hodge structures; bundled MonoidalCategory instance at weight 0 (universe 0)"
+    - source: "strictness of morphisms of pure Hodge structures (classical; cf. Deligne, Hodge II §1.2)"
+      lean: "HodgePilot.HodgeHom.map_H_eq_range_inf"
+      module: "HodgePilot/Abelian.lean"
+      status: "proved"
+      note: "for all morphisms; generalizes the bijective case"
+    - source: "the category of pure Hodge structures of a fixed weight is abelian (classical)"
+      lean: "HodgePilot.HodgeStructCat.abelian"
+      module: "HodgePilot/AbelianInstance.lean"
+      status: "proved"
+      note: "bundled instance, every weight and universe; kernels and cokernels realized on the kernel and cokernel Hodge structures; morphism iso iff underlying map bijective"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
