@@ -20,3 +20,6 @@ import HodgePilot.Dual
 import HodgePilot.Rigidity
 import HodgePilot.Monoidal
 import HodgePilot.Braiding
+import HodgePilot.Coherence
+import HodgePilot.Additive
+import HodgePilot.Abelian

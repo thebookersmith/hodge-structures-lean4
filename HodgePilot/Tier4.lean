@@ -11,6 +11,9 @@ import HodgePilot.Dual
 import HodgePilot.Rigidity
 import HodgePilot.Monoidal
 import HodgePilot.Braiding
+import HodgePilot.Coherence
+import HodgePilot.Additive
+import HodgePilot.Abelian
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -142,3 +145,112 @@ standard three (propext, Classical.choice, Quot.sound) — no `sorryAx`. -/
 #print axioms HodgePilot.QHodgeStructure.braidIso
 #print axioms HodgePilot.QHodgeStructure.braidIso_inv
 #print axioms HodgePilot.braidHom_hexagon
+
+/-! Coherence layer: pentagon, triangle, hexagon as morphisms of Hodge
+structures; bundled monoidal-category instance at weight 0. -/
+
+#print axioms HodgePilot.assocHom_pentagon_linear
+#print axioms HodgePilot.assocHom_pentagon
+#print axioms HodgePilot.unitor_triangle_linear
+#print axioms HodgePilot.unitor_triangle
+#print axioms HodgePilot.braidHom_hexagon_hom
+#print axioms HodgePilot.HodgeStructCat.monoidalCategory
+
+/-! Additive layer: Hom groups, preadditive structure, zero object,
+binary biproducts — HodgeStructCat n as an additive category. -/
+
+#print axioms HodgePilot.HodgeHom.ext
+#print axioms HodgePilot.HodgeHom.instZero
+#print axioms HodgePilot.HodgeHom.zero_toLinearMap
+#print axioms HodgePilot.HodgeHom.instAdd
+#print axioms HodgePilot.HodgeHom.add_toLinearMap
+#print axioms HodgePilot.HodgeHom.instNeg
+#print axioms HodgePilot.HodgeHom.neg_toLinearMap
+#print axioms HodgePilot.HodgeHom.instAddCommGroup
+#print axioms HodgePilot.HodgeHom.comp_add
+#print axioms HodgePilot.HodgeHom.add_comp
+#print axioms HodgePilot.HodgeHom.comp_zero
+#print axioms HodgePilot.HodgeHom.zero_comp
+#print axioms HodgePilot.HodgeStructCat.preadditive
+#print axioms HodgePilot.HodgeStructCat.add_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.zero_toLinearMap'
+#print axioms HodgePilot.HodgeStructCat.neg_toLinearMap
+#print axioms HodgePilot.iSupIndep_prod
+#print axioms HodgePilot.iSup_prod_eq_top
+#print axioms HodgePilot.isInternal_prod
+#print axioms HodgePilot.prodBaseChange
+#print axioms HodgePilot.prodBaseChange_tmul
+#print axioms HodgePilot.prodBaseChange_tmul_pair
+#print axioms HodgePilot.prodBaseChange_symm_tmul
+#print axioms HodgePilot.prodBaseChange_sigmaQR
+#print axioms HodgePilot.sigmaQR_prodBaseChange_symm
+#print axioms HodgePilot.map_sigma_prodPiece
+#print axioms HodgePilot.QHodgeStructure.prod
+#print axioms HodgePilot.QHodgeStructure.prod_H
+#print axioms HodgePilot.prodBaseChange_baseChange_inl
+#print axioms HodgePilot.prodBaseChange_baseChange_inr
+#print axioms HodgePilot.baseChange_fst
+#print axioms HodgePilot.baseChange_snd
+#print axioms HodgePilot.QHodgeStructure.inlHom
+#print axioms HodgePilot.QHodgeStructure.inrHom
+#print axioms HodgePilot.QHodgeStructure.fstHom
+#print axioms HodgePilot.QHodgeStructure.sndHom
+#print axioms HodgePilot.QHodgeStructure.inlHom_toLinearMap
+#print axioms HodgePilot.QHodgeStructure.inrHom_toLinearMap
+#print axioms HodgePilot.QHodgeStructure.fstHom_toLinearMap
+#print axioms HodgePilot.QHodgeStructure.sndHom_toLinearMap
+#print axioms HodgePilot.QHodgeStructure.fstHom_comp_inlHom
+#print axioms HodgePilot.QHodgeStructure.sndHom_comp_inrHom
+#print axioms HodgePilot.QHodgeStructure.fstHom_comp_inrHom
+#print axioms HodgePilot.QHodgeStructure.sndHom_comp_inlHom
+#print axioms HodgePilot.QHodgeStructure.inlHom_fstHom_add_inrHom_sndHom
+#print axioms HodgePilot.QHodgeStructure.zero
+#print axioms HodgePilot.instModuleFinitePUnit
+#print axioms HodgePilot.HodgeStructCat.zeroObj
+#print axioms HodgePilot.HodgeStructCat.isZero_zeroObj
+#print axioms HodgePilot.HodgeStructCat.hasZeroObject
+#print axioms HodgePilot.HodgeStructCat.binaryBicone
+#print axioms HodgePilot.HodgeStructCat.hasBinaryBiproducts
+
+/-! Abelian layer: strictness for all morphisms, kernel/cokernel/image/
+coimage Hodge structures, and the bijective coimage-to-image comparison. -/
+
+#print axioms HodgePilot.sigmaQR_baseChange
+#print axioms HodgePilot.sigmaQ_baseChange
+#print axioms HodgePilot.HodgeHom.baseChange_proj_comm
+#print axioms HodgePilot.HodgeHom.map_H_eq_range_inf
+#print axioms DirectSum.IsInternal.comap_of_injective
+#print axioms DirectSum.IsInternal.map_of_surjective
+#print axioms HodgePilot.map_sigmaQ_comap_baseChange
+#print axioms HodgePilot.map_sigmaQ_map_baseChange
+#print axioms HodgePilot.subtype_baseChange_injective
+#print axioms HodgePilot.ker_baseChange_eq_range
+#print axioms HodgePilot.ker_mkQ_baseChange
+#print axioms HodgePilot.mkQ_baseChange_surjective
+#print axioms HodgePilot.HodgeHom.proj_mem_ker_baseChange
+#print axioms HodgePilot.HodgeHom.kernel
+#print axioms HodgePilot.HodgeHom.kernel_H
+#print axioms HodgePilot.HodgeHom.kernelIncl
+#print axioms HodgePilot.HodgeHom.kernelIncl_toLinearMap
+#print axioms HodgePilot.HodgeHom.toLinearMap_comp_kernelIncl
+#print axioms HodgePilot.HodgeHom.proj_mem_range_baseChange
+#print axioms HodgePilot.HodgeHom.cokernel
+#print axioms HodgePilot.HodgeHom.cokernel_H
+#print axioms HodgePilot.HodgeHom.cokernelProj
+#print axioms HodgePilot.HodgeHom.cokernelProj_toLinearMap
+#print axioms HodgePilot.HodgeHom.cokernelProj_comp_toLinearMap
+#print axioms HodgePilot.range_subtype_baseChange
+#print axioms HodgePilot.ker_mkQ_baseChange_subtype
+#print axioms HodgePilot.HodgeHom.image
+#print axioms HodgePilot.HodgeHom.image_H
+#print axioms HodgePilot.HodgeHom.imageIncl
+#print axioms HodgePilot.HodgeHom.imageIncl_toLinearMap
+#print axioms HodgePilot.HodgeHom.coimage
+#print axioms HodgePilot.HodgeHom.coimage_H
+#print axioms HodgePilot.HodgeHom.coimageToImageLinear
+#print axioms HodgePilot.HodgeHom.coimageToImageLinear_comp_mkQ
+#print axioms HodgePilot.HodgeHom.subtype_comp_coimageToImage_comp_mkQ
+#print axioms HodgePilot.HodgeHom.subtype_coimageToImage_apply
+#print axioms HodgePilot.HodgeHom.coimageToImage
+#print axioms HodgePilot.HodgeHom.coimageToImage_toLinearMap
+#print axioms HodgePilot.HodgeHom.coimageToImage_bijective
