@@ -16,6 +16,7 @@ import HodgePilot.Additive
 import HodgePilot.Abelian
 import HodgePilot.AbelianInstance
 import HodgePilot.Symmetric
+import HodgePilot.Graded
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -327,3 +328,64 @@ faithful, exact, braided monoidal functor. -/
 #print axioms HodgePilot.HodgeStructCat.toModuleCat_preservesCokernels
 #print axioms HodgePilot.HodgeStructCat.toModuleCat_preservesFiniteLimits
 #print axioms HodgePilot.HodgeStructCat.toModuleCat_preservesFiniteColimits
+
+/-! Graded total category: all weights in one symmetric monoidal
+category, weight as data (no casts); every object rigid/dualizable
+(bundled RigidCategory instance); inclusion and fiber functors. -/
+
+#print axioms HodgePilot.oneTmul_injective
+#print axioms HodgePilot.tensorPiece_map_le
+#print axioms HodgePilot.HodgeStruct.of
+#print axioms HodgePilot.HodgeStruct.Hom.ext'
+#print axioms HodgePilot.HodgeStruct.Hom.id
+#print axioms HodgePilot.HodgeStruct.Hom.comp
+#print axioms HodgePilot.HodgeStruct.Hom.comp_id
+#print axioms HodgePilot.HodgeStruct.Hom.id_comp
+#print axioms HodgePilot.HodgeStruct.Hom.comp_assoc
+#print axioms HodgePilot.HodgeStruct.category
+#print axioms HodgePilot.HodgeStruct.hom_ext
+#print axioms HodgePilot.HodgeStruct.id_toLinearMap
+#print axioms HodgePilot.HodgeStruct.comp_toLinearMap
+#print axioms HodgePilot.HodgeStruct.homZero
+#print axioms HodgePilot.HodgeStruct.zero_toLinearMap
+#print axioms HodgePilot.HodgeStruct.toLinearMap_eq_zero_of_weight_ne
+#print axioms HodgePilot.HodgeStruct.eq_zero_of_weight_ne
+#print axioms HodgePilot.HodgeStruct.tensorObj
+#print axioms HodgePilot.HodgeStruct.Hom.tensor
+#print axioms HodgePilot.HodgeStruct.Hom.tensor_toLinearMap
+#print axioms HodgePilot.HodgeStruct.unitObj
+#print axioms HodgePilot.HodgeStruct.assocHom
+#print axioms HodgePilot.HodgeStruct.assocInv
+#print axioms HodgePilot.HodgeStruct.assocIso
+#print axioms HodgePilot.HodgeStruct.leftUnitorHom
+#print axioms HodgePilot.HodgeStruct.leftUnitorInv
+#print axioms HodgePilot.HodgeStruct.leftUnitorIso
+#print axioms HodgePilot.HodgeStruct.rightUnitorHom
+#print axioms HodgePilot.HodgeStruct.rightUnitorInv
+#print axioms HodgePilot.HodgeStruct.rightUnitorIso
+#print axioms HodgePilot.HodgeStruct.monoidalCategory
+#print axioms HodgePilot.HodgeStruct.braidHom
+#print axioms HodgePilot.HodgeStruct.braidingIso
+#print axioms HodgePilot.HodgeStruct.braidedCategory
+#print axioms HodgePilot.HodgeStruct.symmetricCategory
+#print axioms HodgePilot.HodgeStruct.Hom.ofHodgeHom
+#print axioms HodgePilot.HodgeStruct.incl
+#print axioms HodgePilot.HodgeStruct.incl_faithful
+#print axioms HodgePilot.HodgeStruct.inclCoreMonoidal
+#print axioms HodgePilot.HodgeStruct.inclMonoidal
+#print axioms HodgePilot.HodgeStruct.inclBraided
+#print axioms HodgePilot.HodgeStruct.toModuleCat
+#print axioms HodgePilot.HodgeStruct.toModuleCat_obj
+#print axioms HodgePilot.HodgeStruct.toModuleCat_map
+#print axioms HodgePilot.HodgeStruct.toModuleCat_faithful
+#print axioms HodgePilot.HodgeStruct.incl_comp_toModuleCat
+#print axioms HodgePilot.HodgeStruct.toModuleCatCoreMonoidal
+#print axioms HodgePilot.HodgeStruct.toModuleCatMonoidal
+#print axioms HodgePilot.HodgeStruct.toModuleCatBraided
+#print axioms HodgePilot.HodgeStruct.dualObj
+#print axioms HodgePilot.HodgeStruct.evalHom
+#print axioms HodgePilot.HodgeStruct.coevalHom
+#print axioms HodgePilot.HodgeStruct.exactPairing
+#print axioms HodgePilot.HodgeStruct.hasRightDual
+#print axioms HodgePilot.HodgeStruct.rightRigidCategory
+#print axioms HodgePilot.HodgeStruct.rigidCategory

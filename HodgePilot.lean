@@ -25,3 +25,4 @@ import HodgePilot.Additive
 import HodgePilot.Abelian
 import HodgePilot.AbelianInstance
 import HodgePilot.Symmetric
+import HodgePilot.Graded
