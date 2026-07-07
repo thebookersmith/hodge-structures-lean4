@@ -24,3 +24,4 @@ import HodgePilot.Coherence
 import HodgePilot.Additive
 import HodgePilot.Abelian
 import HodgePilot.AbelianInstance
+import HodgePilot.Symmetric

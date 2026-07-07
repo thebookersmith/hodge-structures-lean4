@@ -15,6 +15,7 @@ import HodgePilot.Coherence
 import HodgePilot.Additive
 import HodgePilot.Abelian
 import HodgePilot.AbelianInstance
+import HodgePilot.Symmetric
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -303,3 +304,26 @@ universe. -/
 #print axioms HodgePilot.HodgeStructCat.coimageImageComparison_toLinearMap_bijective
 #print axioms HodgePilot.HodgeStructCat.coimageImageComparison_isIso
 #print axioms HodgePilot.HodgeStructCat.abelian
+
+/-! Symmetric structure and the fiber functor: braided/symmetric
+instances at weight 0; the forgetful functor to ModuleCat ℚ as a
+faithful, exact, braided monoidal functor. -/
+
+#print axioms HodgePilot.HodgeStructCat.braidingIso
+#print axioms HodgePilot.HodgeStructCat.braidingIso_hom_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.braidedCategory
+#print axioms HodgePilot.HodgeStructCat.symmetricCategory
+#print axioms HodgePilot.HodgeStructCat.fiberFunctor
+#print axioms HodgePilot.HodgeStructCat.fiberFunctorCoreMonoidal
+#print axioms HodgePilot.HodgeStructCat.fiberFunctorMonoidal
+#print axioms HodgePilot.HodgeStructCat.fiberFunctorBraided
+#print axioms HodgePilot.HodgeStructCat.fiberFunctor_faithful
+#print axioms HodgePilot.HodgeStructCat.toModuleCat_additive
+#print axioms HodgePilot.HodgeStructCat.map_kernelι_comp
+#print axioms HodgePilot.HodgeStructCat.mapKernelForkIsLimit
+#print axioms HodgePilot.HodgeStructCat.toModuleCat_preservesKernels
+#print axioms HodgePilot.HodgeStructCat.map_comp_cokernelπ
+#print axioms HodgePilot.HodgeStructCat.mapCokernelCoforkIsColimit
+#print axioms HodgePilot.HodgeStructCat.toModuleCat_preservesCokernels
+#print axioms HodgePilot.HodgeStructCat.toModuleCat_preservesFiniteLimits
+#print axioms HodgePilot.HodgeStructCat.toModuleCat_preservesFiniteColimits
