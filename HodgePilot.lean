@@ -42,3 +42,6 @@ import HodgePilot.GradedFinExact
 import HodgePilot.Analytic
 import HodgePilot.CoeffCoalgebra
 import HodgePilot.DeRham
+import HodgePilot.SingularCohomology
+import HodgePilot.Betti
+import HodgePilot.Hyper

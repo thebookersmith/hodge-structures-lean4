@@ -33,6 +33,9 @@ import HodgePilot.GradedFinExact
 import HodgePilot.Analytic
 import HodgePilot.CoeffCoalgebra
 import HodgePilot.DeRham
+import HodgePilot.SingularCohomology
+import HodgePilot.Betti
+import HodgePilot.Hyper
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -1355,3 +1358,96 @@ algebras. -/
 #print axioms HodgePilot.DeRham.toExtFree
 #print axioms HodgePilot.DeRham.rel_le_ker_toExtFree
 #print axioms HodgePilot.DeRham.toExt
+
+/-! Singular cohomology with rational coefficients (first in the ecosystem):
+contravariant homotopy-invariant functor by ℚ-dualizing the singular chain
+complex, with the naturality package, evaluated on the analytic point-spaces
+of affine ℂ-algebras. No comparison with sheaf cohomology is asserted. -/
+
+#print axioms HodgePilot.SingularCohomology.QMod
+#print axioms HodgePilot.SingularCohomology.dualFunctor
+#print axioms HodgePilot.SingularCohomology.dualFunctor_additive
+#print axioms HodgePilot.SingularCohomology.singularCochainFunctor
+#print axioms HodgePilot.SingularCohomology.singularCohomologyFunctor
+#print axioms HodgePilot.SingularCohomology.cochainShape_eq
+#print axioms HodgePilot.SingularCohomology.cohomology_congr_of_homotopy
+#print axioms HodgePilot.SingularCohomology.singularCohomologyMap
+#print axioms HodgePilot.SingularCohomology.singularCohomologyMap_id
+#print axioms HodgePilot.SingularCohomology.singularCohomologyMap_comp
+#print axioms HodgePilot.SingularCohomology.analyticSpace
+#print axioms HodgePilot.SingularCohomology.analyticCohomology
+#print axioms HodgePilot.SingularCohomology.comapC
+#print axioms HodgePilot.SingularCohomology.comapC_id
+#print axioms HodgePilot.SingularCohomology.comapC_comp
+#print axioms HodgePilot.SingularCohomology.analyticCohomologyMap
+#print axioms HodgePilot.SingularCohomology.analyticCohomologyMap_id
+#print axioms HodgePilot.SingularCohomology.analyticCohomologyMap_comp
+
+/-! Comparison campaign S1 — sheaf cohomology of constant coefficients
+("sheaf-Betti"): ℚ and ℂ coefficients, coefficient change, the analytic
+junction on ℂ-points. Distinct carrier from singular cohomology; no
+agreement is asserted (two-carriers discipline). -/
+
+#print axioms HodgePilot.Betti.bettiSheafQ
+#print axioms HodgePilot.Betti.bettiSheafC
+#print axioms HodgePilot.Betti.bettiQ
+#print axioms HodgePilot.Betti.bettiC
+#print axioms HodgePilot.Betti.coeffHom
+#print axioms HodgePilot.Betti.toComplexCoeffs
+#print axioms HodgePilot.Betti.toComplexCoeffs_zero
+#print axioms HodgePilot.Betti.toComplexCoeffs_add
+#print axioms HodgePilot.Betti.anTop
+#print axioms HodgePilot.Betti.analyticBettiQ
+#print axioms HodgePilot.Betti.analyticToComplexCoeffs
+#print axioms HodgePilot.Betti.opensTopTerminal
+#print axioms HodgePilot.Betti.globalSectionsEquiv
+
+/-! Comparison campaign S3 — hypercohomology of complexes over any abelian
+category with a derived category, provably extending Mathlib's sheaf
+cohomology (Ext.homEquiv), with the filtration by brutal truncation and
+exactness at the middle term of a termwise short exact sequence. -/
+
+#print axioms HodgePilot.Hyper.stupidTrunc_d_stupidTruncXIso_hom
+#print axioms HodgePilot.Hyper.stupidTrunc_d_eq
+#print axioms HodgePilot.Hyper.ιStupidTruncF
+#print axioms HodgePilot.Hyper.ιStupidTruncF_eq
+#print axioms HodgePilot.Hyper.ιStupidTruncF_eq_zero
+#print axioms HodgePilot.Hyper.ιStupidTrunc
+#print axioms HodgePilot.Hyper.ιStupidTrunc_f
+#print axioms HodgePilot.Hyper.ιStupidTrunc_f_eq_zero
+#print axioms HodgePilot.Hyper.ιStupidTrunc_naturality
+#print axioms HodgePilot.Hyper.stupidTruncNatTrans
+#print axioms HodgePilot.Hyper.embeddingUpIntGE_f
+#print axioms HodgePilot.Hyper.embeddingUpIntGE_zero_f
+#print axioms HodgePilot.Hyper.reindexZ
+#print axioms HodgePilot.Hyper.reindexZMap
+#print axioms HodgePilot.Hyper.reindexZMap_id
+#print axioms HodgePilot.Hyper.reindexZMap_comp
+#print axioms HodgePilot.Hyper.reindexZXIso
+#print axioms HodgePilot.Hyper.isZero_reindexZ_X
+#print axioms HodgePilot.Hyper.reindexZ_d_eq
+#print axioms HodgePilot.Hyper.brutalTruncGE
+#print axioms HodgePilot.Hyper.brutalTruncGEMap
+#print axioms HodgePilot.Hyper.ιBrutalTruncGE
+#print axioms HodgePilot.Hyper.brutalTruncGEXIso
+#print axioms HodgePilot.Hyper.isZero_brutalTruncGE_X
+#print axioms HodgePilot.Hyper.ιBrutalTruncGE_naturality
+#print axioms HodgePilot.Hyper.hyperH
+#print axioms HodgePilot.Hyper.instAddCommGroupHyperH
+#print axioms HodgePilot.Hyper.hyperHMap
+#print axioms HodgePilot.Hyper.hyperHMap_apply
+#print axioms HodgePilot.Hyper.hyperHMap_id
+#print axioms HodgePilot.Hyper.hyperHMap_comp
+#print axioms HodgePilot.Hyper.hyperHMap_add
+#print axioms HodgePilot.Hyper.hyperHSingleEquiv
+#print axioms HodgePilot.Hyper.hyperHSingleEquiv_naturality
+#print axioms HodgePilot.Hyper.hodgeFiltration
+#print axioms HodgePilot.Hyper.mem_hodgeFiltration_iff
+#print axioms HodgePilot.Hyper.hyperH_exact₂
+#print axioms HodgePilot.Hyper.zConstSheaf
+#print axioms HodgePilot.Hyper.sheafHyperH
+#print axioms HodgePilot.Hyper.sheafHyperHMap
+#print axioms HodgePilot.Hyper.sheafHodgeFiltration
+#print axioms HodgePilot.Hyper.sheafHyperHSingleEquiv
+#print axioms HodgePilot.Hyper.sheafHyperHSingleEquiv_naturality
+#print axioms HodgePilot.Hyper.spaceHyperH
