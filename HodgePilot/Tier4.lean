@@ -29,6 +29,10 @@ import HodgePilot.RatEquiv
 import HodgePilot.ComodCat
 import HodgePilot.GradedFinRigid
 import HodgePilot.SemisimplePack
+import HodgePilot.GradedFinExact
+import HodgePilot.Analytic
+import HodgePilot.CoeffCoalgebra
+import HodgePilot.DeRham
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -1128,3 +1132,226 @@ reconstruction; no comodule API previously existed in Mathlib. -/
 #print axioms HodgePilot.HodgeStructCat.prodIsoBiprod
 #print axioms HodgePilot.Polarization.exists_simple_biproduct_decomposition_of_finrank
 #print axioms HodgePilot.Polarization.exists_simple_biproduct_decomposition
+
+
+/-! Exactness of the HodgeFamily fiber functor: kernel/cokernel preservation,
+preservation of finite limits and colimits, homology preservation — the last
+deferred neutral-Tannakian ingredient, now closed. -/
+
+#print axioms HodgePilot.HodgeFamily.toModuleCat_map_hom
+#print axioms HodgePilot.HodgeFamily.lmap_add_toLinearMap
+#print axioms HodgePilot.HodgeFamily.toModuleCat_additive
+#print axioms HodgePilot.HodgeFamily.kernelι_component_injective
+#print axioms HodgePilot.HodgeFamily.lmap_kernelι_injective
+#print axioms HodgePilot.HodgeFamily.lmap_comp_lmap_kernelι
+#print axioms HodgePilot.HodgeFamily.map_kernelι_comp
+#print axioms HodgePilot.HodgeFamily.mem_range_kernelι_component
+#print axioms HodgePilot.HodgeFamily.mem_range_lmap_kernelι
+#print axioms HodgePilot.HodgeFamily.kernelCorestrict
+#print axioms HodgePilot.HodgeFamily.kernelMapLift
+#print axioms HodgePilot.HodgeFamily.kernelMapLift_comp
+#print axioms HodgePilot.HodgeFamily.kernelMapLift_unique
+#print axioms HodgePilot.HodgeFamily.mapKernelForkIsLimit
+#print axioms HodgePilot.HodgeFamily.toModuleCat_preservesKernels
+#print axioms HodgePilot.HodgeFamily.cokernelπ_component_surjective
+#print axioms HodgePilot.HodgeFamily.lmap_cokernelπ_surjective
+#print axioms HodgePilot.HodgeFamily.lmap_cokernelπ_comp_lmap
+#print axioms HodgePilot.HodgeFamily.map_comp_cokernelπ
+#print axioms HodgePilot.HodgeFamily.cokernelDescComponent
+#print axioms HodgePilot.HodgeFamily.range_le_ker_descComponent
+#print axioms HodgePilot.HodgeFamily.cokernelMapDesc
+#print axioms HodgePilot.HodgeFamily.cokernelMapDesc_hom_lof
+#print axioms HodgePilot.HodgeFamily.map_cokernelπ_comp_cokernelMapDesc
+#print axioms HodgePilot.HodgeFamily.cokernelMapDesc_unique
+#print axioms HodgePilot.HodgeFamily.mapCokernelCoforkIsColimit
+#print axioms HodgePilot.HodgeFamily.toModuleCat_preservesCokernels
+#print axioms HodgePilot.HodgeFamily.toModuleCat_preservesFiniteLimits
+#print axioms HodgePilot.HodgeFamily.toModuleCat_preservesFiniteColimits
+#print axioms HodgePilot.HodgeFamily.toModuleCat_preservesHomology
+
+
+/-! Reconstruction stage 3: the coefficient coalgebra of a fiber functor as a
+coend, its comultiplication/counit/coalgebra laws, comodule structure on every
+functor value, and the instantiation on the tensor-word diagram of a single
+weight-0 Hodge structure. -/
+
+#print axioms HodgePilot.sum_basis_tmul_dualMap
+#print axioms HodgePilot.coeffDiagram
+#print axioms HodgePilot.coeffDiagram_obj_obj_carrier
+#print axioms HodgePilot.coeffDiagram_obj_map
+#print axioms HodgePilot.coeffDiagram_map_app
+#print axioms HodgePilot.coeffSpace
+#print axioms HodgePilot.CoeffCoalgebra
+#print axioms HodgePilot.CoeffCoalgebra.instAddCommGroup
+#print axioms HodgePilot.CoeffCoalgebra.instModule
+#print axioms HodgePilot.matrixCoeff
+#print axioms HodgePilot.matrixCoeff_comp
+#print axioms HodgePilot.matrixCoeff_naturality
+#print axioms HodgePilot.CoeffCoalgebra.lhom_ext
+#print axioms HodgePilot.CoeffCoalgebra.lhom_ext₂
+#print axioms HodgePilot.coeffCounit
+#print axioms HodgePilot.coeffCounit_comp_matrixCoeff
+#print axioms HodgePilot.coeffCounit_matrixCoeff
+#print axioms HodgePilot.coeffBasis
+#print axioms HodgePilot.comulComponent
+#print axioms HodgePilot.comulComponent_tmul
+#print axioms HodgePilot.comulComponent_dinatural
+#print axioms HodgePilot.coeffComul
+#print axioms HodgePilot.coeffComul_comp_matrixCoeff
+#print axioms HodgePilot.coeffComul_matrixCoeff
+#print axioms HodgePilot.CoeffCoalgebra.instCoalgebra
+#print axioms HodgePilot.CoeffCoalgebra.comul_def
+#print axioms HodgePilot.CoeffCoalgebra.counit_def
+#print axioms HodgePilot.coeffCoalgObj
+#print axioms HodgePilot.coeffCoaction
+#print axioms HodgePilot.coeffCoaction_apply
+#print axioms HodgePilot.coeffComodule
+#print axioms HodgePilot.coeffComodule_coaction
+#print axioms HodgePilot.comodHomOfMap
+#print axioms HodgePilot.comodHomOfMap_toLinearMap
+#print axioms HodgePilot.comodHomOfMap_apply
+#print axioms HodgePilot.toComodCat
+#print axioms HodgePilot.toComodCat_obj
+#print axioms HodgePilot.toComodCat_map
+#print axioms HodgePilot.toComodCat_comp_forget₂
+#print axioms HodgePilot.toFComodCat
+#print axioms HodgePilot.tensorPow
+#print axioms HodgePilot.tensorPow_zero
+#print axioms HodgePilot.tensorPow_succ
+#print axioms HodgePilot.word
+#print axioms HodgePilot.WordCat
+#print axioms HodgePilot.wordFiber
+#print axioms HodgePilot.wordFiber_obj
+#print axioms HodgePilot.wordFiber_map
+#print axioms HodgePilot.wordFiber_finite
+#print axioms HodgePilot.mtCoalgebra
+#print axioms HodgePilot.mtCoalgebraObj
+#print axioms HodgePilot.wordToFComod
+#print axioms HodgePilot.mtUnit
+#print axioms HodgePilot.coeffCounit_mtUnit
+
+
+/-! Analytification stage 1 (summit-1, block 2): the analytic topology on the
+ℂ-points of an affine scheme, presentation independence, functoriality, closed
+embeddings from surjections, comparison to the Zariski spectrum. -/
+
+#print axioms HodgePilot.Analytic.CPoints
+#print axioms HodgePilot.Analytic.toPi
+#print axioms HodgePilot.Analytic.instTopCPoints
+#print axioms HodgePilot.Analytic.isInducing_toPi
+#print axioms HodgePilot.Analytic.injective_toPi
+#print axioms HodgePilot.Analytic.isEmbedding_toPi
+#print axioms HodgePilot.Analytic.instT2SpaceCPoints
+#print axioms HodgePilot.Analytic.continuous_ev
+#print axioms HodgePilot.Analytic.topology_eq_iInf
+#print axioms HodgePilot.Analytic.isInducing_evalGen
+#print axioms HodgePilot.Analytic.injective_evalGen
+#print axioms HodgePilot.Analytic.isEmbedding_evalGen
+#print axioms HodgePilot.Analytic.mvPolynomialEquiv
+#print axioms HodgePilot.Analytic.mvPolynomialHomeomorph
+#print axioms HodgePilot.Analytic.comap
+#print axioms HodgePilot.Analytic.continuous_comap
+#print axioms HodgePilot.Analytic.comap_id
+#print axioms HodgePilot.Analytic.comap_comp
+#print axioms HodgePilot.Analytic.isClosedEmbedding_comap
+#print axioms HodgePilot.Analytic.toZariski
+#print axioms HodgePilot.Analytic.continuous_toZariski
+#print axioms HodgePilot.Analytic.isOpen_setOf_ne_zero
+#print axioms HodgePilot.Analytic.evAlgHom
+#print axioms HodgePilot.Analytic.evAlgHom_apply
+#print axioms HodgePilot.Analytic.exists_isClosedEmbedding_of_finiteType
+#print axioms HodgePilot.Analytic.instLocallyCompactSpaceCPoints
+#print axioms HodgePilot.Analytic.instSecondCountableTopologyCPoints
+#print axioms HodgePilot.Analytic.structMor
+#print axioms HodgePilot.Analytic.bridge
+
+/-! Algebraic de Rham cohomology (summit-1, block 5): the de Rham complex of a
+commutative algebra via the presented-complex design, the exterior
+differential with d ∘ d = 0, de Rham cohomology functorial in the algebra,
+degree-≤1 identification with Kähler differentials, H⁰ of polynomial
+algebras. -/
+
+#print axioms HodgePilot.DeRham.DRFree
+#print axioms HodgePilot.DeRham.relSet
+#print axioms HodgePilot.DeRham.rel
+#print axioms HodgePilot.DeRham.DR
+#print axioms HodgePilot.DeRham.gen
+#print axioms HodgePilot.DeRham.mk_single_eq_smul_gen
+#print axioms HodgePilot.DeRham.mem_rel_add
+#print axioms HodgePilot.DeRham.mem_rel_mul
+#print axioms HodgePilot.DeRham.mem_rel_algebraMap
+#print axioms HodgePilot.DeRham.mem_rel_alternate
+#print axioms HodgePilot.DeRham.gen_update_add
+#print axioms HodgePilot.DeRham.gen_update_mul
+#print axioms HodgePilot.DeRham.gen_update_algebraMap
+#print axioms HodgePilot.DeRham.gen_eq_zero
+#print axioms HodgePilot.DeRham.gen_update_swap
+#print axioms HodgePilot.DeRham.gen_cons_add
+#print axioms HodgePilot.DeRham.gen_cons_mul
+#print axioms HodgePilot.DeRham.gen_cons_algebraMap
+#print axioms HodgePilot.DeRham.gen_cons_one
+#print axioms HodgePilot.DeRham.gen_cons_smul
+#print axioms HodgePilot.DeRham.gen_cons_cons_swap
+#print axioms HodgePilot.DeRham.dAux
+#print axioms HodgePilot.DeRham.preD
+#print axioms HodgePilot.DeRham.killer
+#print axioms HodgePilot.DeRham.rel_le_killer
+#print axioms HodgePilot.DeRham.preD_eq_zero_of_mem_rel
+#print axioms HodgePilot.DeRham.d
+#print axioms HodgePilot.DeRham.d_gen
+#print axioms HodgePilot.DeRham.d_d_apply_mk
+#print axioms HodgePilot.DeRham.d_comp_d
+#print axioms HodgePilot.DeRham.update_fin_one_apply
+#print axioms HodgePilot.DeRham.rel_zero_eq_bot
+#print axioms HodgePilot.DeRham.drZeroEquiv
+#print axioms HodgePilot.DeRham.drFreeOneEquiv
+#print axioms HodgePilot.DeRham.map_rel_one
+#print axioms HodgePilot.DeRham.drOneEquiv
+#print axioms HodgePilot.DeRham.drOneEquiv_mk_single
+#print axioms HodgePilot.DeRham.drOneEquiv_d
+#print axioms HodgePilot.DeRham.mapAux
+#print axioms HodgePilot.DeRham.mapFree
+#print axioms HodgePilot.DeRham.mapFree_smul
+#print axioms HodgePilot.DeRham.mapFree_mem_rel
+#print axioms HodgePilot.DeRham.mapFree_mem_rel_of_mem
+#print axioms HodgePilot.DeRham.map
+#print axioms HodgePilot.DeRham.d_comp_map
+#print axioms HodgePilot.DeRham.map_id
+#print axioms HodgePilot.DeRham.map_comp
+#print axioms HodgePilot.deRhamComplex
+#print axioms HodgePilot.deRhamCohomology
+#print axioms HodgePilot.deRhamMap
+#print axioms HodgePilot.deRhamMap_id
+#print axioms HodgePilot.deRhamMap_comp
+#print axioms HodgePilot.deRhamCohomologyMap
+#print axioms HodgePilot.deRhamCohomologyMap_id
+#print axioms HodgePilot.deRhamCohomologyMap_comp
+#print axioms HodgePilot.deRhamComplex_sc'_f
+#print axioms HodgePilot.deRhamComplex_sc'_g
+#print axioms HodgePilot.h0_toCycles_range_eq_bot
+#print axioms HodgePilot.map_ker_drZero
+#print axioms HodgePilot.h0KernelEquiv
+#print axioms HodgePilot.h0_ker_g_eq
+#print axioms HodgePilot.deRhamH0Iso
+#print axioms HodgePilot.kerDPolynomialEquiv
+#print axioms HodgePilot.deRhamH0PolynomialIso
+#print axioms HodgePilot.DeRham.mem_two
+#print axioms HodgePilot.DeRham.wedge
+#print axioms HodgePilot.DeRham.wedge_coe
+#print axioms HodgePilot.DeRham.wedge_add_left
+#print axioms HodgePilot.DeRham.wedge_smul_left
+#print axioms HodgePilot.DeRham.wedge_add_right
+#print axioms HodgePilot.DeRham.wedge_smul_right
+#print axioms HodgePilot.DeRham.wedge_add_swap
+#print axioms HodgePilot.DeRham.wedge_zero_left
+#print axioms HodgePilot.DeRham.wedge_self
+#print axioms HodgePilot.DeRham.tupleWedge
+#print axioms HodgePilot.DeRham.tupleWedge_update_add
+#print axioms HodgePilot.DeRham.tupleWedge_update_mul
+#print axioms HodgePilot.DeRham.tupleWedge_update_algebraMap
+#print axioms HodgePilot.DeRham.apply_eq_of_fin_two
+#print axioms HodgePilot.DeRham.tupleWedge_eq_zero
+#print axioms HodgePilot.DeRham.toExtAux
+#print axioms HodgePilot.DeRham.toExtFree
+#print axioms HodgePilot.DeRham.rel_le_ker_toExtFree
+#print axioms HodgePilot.DeRham.toExt

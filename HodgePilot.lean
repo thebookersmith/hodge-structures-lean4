@@ -38,3 +38,7 @@ import HodgePilot.RatEquiv
 import HodgePilot.ComodCat
 import HodgePilot.GradedFinRigid
 import HodgePilot.SemisimplePack
+import HodgePilot.GradedFinExact
+import HodgePilot.Analytic
+import HodgePilot.CoeffCoalgebra
+import HodgePilot.DeRham
