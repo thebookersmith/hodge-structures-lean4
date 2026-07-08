@@ -31,3 +31,5 @@ import HodgePilot.GradedFin
 import HodgePilot.GradedFinTensor
 import HodgePilot.Semisimple
 import HodgePilot.Tannakian
+import HodgePilot.Cycle
+import HodgePilot.Comodule

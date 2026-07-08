@@ -22,6 +22,8 @@ import HodgePilot.GradedFin
 import HodgePilot.GradedFinTensor
 import HodgePilot.Semisimple
 import HodgePilot.Tannakian
+import HodgePilot.Cycle
+import HodgePilot.Comodule
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -705,3 +707,108 @@ category, weight as data (no casts); every object rigid/dualizable
 #print axioms HodgePilot.HodgeStructCat.neutralTannakian
 #print axioms HodgePilot.HodgeFamily.linear
 #print axioms HodgePilot.HodgeFamily.eval_linear
+
+/-! Algebraic cycles (summit-1, block 9, stage 1): the graded cycle
+groups, free abelian on codimension-p points over Noetherian schemes,
+pushforward along closed immersions, degree on zero-cycles. -/
+
+#print axioms HodgePilot.Scheme.Cycle
+#print axioms HodgePilot.Scheme.Cycle.single
+#print axioms HodgePilot.Scheme.Cycle.single_apply
+#print axioms HodgePilot.Scheme.Cycle.support_single_subset
+#print axioms HodgePilot.Scheme.codim
+#print axioms HodgePilot.Scheme.dimClosure
+#print axioms HodgePilot.Scheme.codim_eq_ringKrullDim_stalk
+#print axioms HodgePilot.Scheme.codim_genericPoint
+#print axioms HodgePilot.Scheme.cyclesOfCodim
+#print axioms HodgePilot.Scheme.cyclesOfDim
+#print axioms HodgePilot.Scheme.mem_cyclesOfCodim_iff
+#print axioms HodgePilot.Scheme.mem_cyclesOfDim_iff
+#print axioms HodgePilot.Scheme.single_mem_cyclesOfCodim
+#print axioms HodgePilot.Scheme.single_mem_cyclesOfDim
+#print axioms HodgePilot.Scheme.Cycle.finite_support
+#print axioms HodgePilot.Scheme.Cycle.finite_support_of_isNoetherian
+#print axioms HodgePilot.Scheme.Cycle.toFinsupp
+#print axioms HodgePilot.Scheme.Cycle.toFinsupp_apply
+#print axioms HodgePilot.Scheme.Cycle.toFinsupp_symm_apply
+#print axioms HodgePilot.Scheme.Cycle.toFinsupp_single
+#print axioms HodgePilot.Scheme.cyclesOfCodimEquiv
+#print axioms HodgePilot.Scheme.cyclesOfCodimEquivFreeAbelian
+#print axioms HodgePilot.Scheme.Hom.residueDegree
+#print axioms HodgePilot.Scheme.Hom.residueDegree_id
+#print axioms HodgePilot.Scheme.Cycle.map
+#print axioms HodgePilot.Scheme.Cycle.map_apply
+#print axioms HodgePilot.Scheme.Cycle.map_id
+#print axioms HodgePilot.Scheme.Cycle.map_add
+#print axioms HodgePilot.Scheme.Hom.residueFieldMap_surjective
+#print axioms HodgePilot.Scheme.Hom.residueFieldMap_bijective
+#print axioms HodgePilot.Scheme.Hom.residueDegree_eq_one_of_isClosedImmersion
+#print axioms HodgePilot.Scheme.dimClosure_map
+#print axioms HodgePilot.Scheme.residueFieldDegreeOver
+#print axioms HodgePilot.Scheme.Cycle.map_single
+#print axioms HodgePilot.Scheme.Cycle.map_mem_cyclesOfDim
+#print axioms HodgePilot.Scheme.Cycle.weightedDegree
+#print axioms HodgePilot.Scheme.Cycle.weightedDegree_single
+#print axioms HodgePilot.Scheme.Cycle.degree
+#print axioms HodgePilot.Scheme.Cycle.degree_single
+
+/-! Comodules (reconstruction campaign, stage 1): right comodules over a
+coalgebra — the representation-theoretic substrate for Tannaka
+reconstruction; no comodule API previously existed in Mathlib. -/
+
+#print axioms HodgePilot.ComoduleStruct
+#print axioms HodgePilot.Comodule
+#print axioms HodgePilot.ComoduleStruct.ext
+#print axioms HodgePilot.Comodule.Repr
+#print axioms HodgePilot.Comodule.Repr.arbitrary
+#print axioms HodgePilot.Comodule.ext
+#print axioms HodgePilot.Comodule.coaction_counit_apply
+#print axioms HodgePilot.Comodule.lTensor_counit_coaction
+#print axioms HodgePilot.Comodule.coaction_coassoc_apply
+#print axioms HodgePilot.Comodule.assoc_rTensor_coaction
+#print axioms HodgePilot.Comodule.coaction_coassoc'
+#print axioms HodgePilot.Comodule.sum_counit_smul
+#print axioms HodgePilot.Comodule.sum_tmul_counit_eq
+#print axioms HodgePilot.Comodule.sum_tmul_tmul_eq
+#print axioms HodgePilot.Comodule.regular
+#print axioms HodgePilot.Comodule.coaction_eq_comul
+#print axioms HodgePilot.ComodHom
+#print axioms HodgePilot.ComodHom.funLike
+#print axioms HodgePilot.ComodHom.linearMapClass
+#print axioms HodgePilot.ComodHom.coe_mk
+#print axioms HodgePilot.ComodHom.toLinearMap_eq_coe
+#print axioms HodgePilot.ComodHom.coe_toLinearMap
+#print axioms HodgePilot.ComodHom.toLinearMap_injective
+#print axioms HodgePilot.ComodHom.ext
+#print axioms HodgePilot.ComodHom.congr_fun
+#print axioms HodgePilot.ComodHom.coaction_comm_apply
+#print axioms HodgePilot.ComodHom.id
+#print axioms HodgePilot.ComodHom.coe_id
+#print axioms HodgePilot.ComodHom.id_apply
+#print axioms HodgePilot.ComodHom.id_toLinearMap
+#print axioms HodgePilot.ComodHom.comp
+#print axioms HodgePilot.ComodHom.coe_comp
+#print axioms HodgePilot.ComodHom.comp_apply
+#print axioms HodgePilot.ComodHom.comp_toLinearMap
+#print axioms HodgePilot.ComodHom.id_comp
+#print axioms HodgePilot.ComodHom.comp_id
+#print axioms HodgePilot.ComodHom.comp_assoc
+#print axioms HodgePilot.Comodule.Repr.induced
+#print axioms HodgePilot.Comodule.base
+#print axioms HodgePilot.Comodule.base_coaction_apply
+#print axioms HodgePilot.ComoduleStruct.corestrict
+#print axioms HodgePilot.ComoduleStruct.corestrict_coaction
+#print axioms HodgePilot.ComoduleStruct.corestrict_id
+#print axioms HodgePilot.ComoduleStruct.corestrict_comp
+#print axioms HodgePilot.ComodHom.corestrict
+#print axioms HodgePilot.ComodHom.coe_corestrict
+#print axioms HodgePilot.Comodule.corestrict
+#print axioms HodgePilot.Comodule.corestrict_coaction
+#print axioms HodgePilot.Comodule.corestrict_id
+#print axioms HodgePilot.IsCoactionInvariant
+#print axioms HodgePilot.IsCoactionInvariant.coactionRestrict
+#print axioms HodgePilot.IsCoactionInvariant.rTensor_subtype_comp_coactionRestrict
+#print axioms HodgePilot.IsCoactionInvariant.rTensor_subtype_coactionRestrict
+#print axioms HodgePilot.IsCoactionInvariant.comoduleStruct
+#print axioms HodgePilot.IsCoactionInvariant.comodule
+#print axioms HodgePilot.ComodHom.isCoactionInvariant_ker
