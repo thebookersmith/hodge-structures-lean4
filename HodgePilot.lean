@@ -45,3 +45,4 @@ import HodgePilot.DeRham
 import HodgePilot.SingularCohomology
 import HodgePilot.Betti
 import HodgePilot.Hyper
+import HodgePilot.CoeffHopf

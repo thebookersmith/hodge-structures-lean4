@@ -36,6 +36,7 @@ import HodgePilot.DeRham
 import HodgePilot.SingularCohomology
 import HodgePilot.Betti
 import HodgePilot.Hyper
+import HodgePilot.CoeffHopf
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -1451,3 +1452,110 @@ exactness at the middle term of a termwise short exact sequence. -/
 #print axioms HodgePilot.Hyper.sheafHyperHSingleEquiv
 #print axioms HodgePilot.Hyper.sheafHyperHSingleEquiv_naturality
 #print axioms HodgePilot.Hyper.spaceHyperH
+
+/-! Reconstruction stage 4: the commutative bialgebra structure on the
+coefficient coalgebra of the tensor-word diagram — multiplication induced by
+the tensor product of Hodge structures, unit mtUnit, both bialgebra squares.
+No Hopf algebra (antipode is the next stage) and no reconstruction claimed. -/
+
+#print axioms HodgePilot.dualDistrib_comp
+#print axioms HodgePilot.dualDistrib_comp_comm
+#print axioms HodgePilot.dualDistrib_comp_assoc
+#print axioms HodgePilot.dualDistrib_lid_left
+#print axioms HodgePilot.dualDistrib_lid_right
+#print axioms HodgePilot.basis_tensorProduct_coord
+#print axioms HodgePilot.HodgeStructCat.whiskerLeft_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.whiskerRight_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.associator_hom_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.associator_inv_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.leftUnitor_hom_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.rightUnitor_hom_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.braiding_hom_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.iso_hom_inv_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.iso_inv_hom_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.iso_inv_hom_apply
+#print axioms HodgePilot.HodgeStructCat.iso_hom_inv_apply
+#print axioms HodgePilot.HodgeStructCat.isoLinearEquiv
+#print axioms HodgePilot.HodgeStructCat.isoLinearEquiv_apply
+#print axioms HodgePilot.HodgeStructCat.isoLinearEquiv_symm_apply
+#print axioms HodgePilot.CoeffCoalgebra.lhom_ext₂'
+#print axioms HodgePilot.comulComponent_apply_basis
+#print axioms HodgePilot.CoeffMulData
+#print axioms HodgePilot.CoeffMulData.mk
+#print axioms HodgePilot.CoeffMulData.mul
+#print axioms HodgePilot.CoeffMulData.concat
+#print axioms HodgePilot.CoeffMulData.concatInv
+#print axioms HodgePilot.CoeffMulData.concatInv_concat
+#print axioms HodgePilot.CoeffMulData.concat_concatInv
+#print axioms HodgePilot.CoeffMulData.right
+#print axioms HodgePilot.CoeffMulData.right_concat
+#print axioms HodgePilot.CoeffMulData.left
+#print axioms HodgePilot.CoeffMulData.left_concat
+#print axioms HodgePilot.CoeffMulData.assocMor
+#print axioms HodgePilot.CoeffMulData.assoc_concat
+#print axioms HodgePilot.CoeffMulData.swapMor
+#print axioms HodgePilot.CoeffMulData.swap_concat
+#print axioms HodgePilot.CoeffMulData.one
+#print axioms HodgePilot.CoeffMulData.unitVec
+#print axioms HodgePilot.CoeffMulData.unitFunc
+#print axioms HodgePilot.CoeffMulData.unitFunc_unitVec
+#print axioms HodgePilot.CoeffMulData.lunitMor
+#print axioms HodgePilot.CoeffMulData.lunit_concat
+#print axioms HodgePilot.CoeffMulData.runitMor
+#print axioms HodgePilot.CoeffMulData.runit_concat
+#print axioms HodgePilot.CoeffMulData.unitBasis
+#print axioms HodgePilot.CoeffMulData.unitBasis_default
+#print axioms HodgePilot.CoeffMulData.unitBasis_coord
+#print axioms HodgePilot.CoeffMulData.concatEquiv
+#print axioms HodgePilot.CoeffMulData.concat_cancel
+#print axioms HodgePilot.CoeffMulData.concat_cancel_left
+#print axioms HodgePilot.CoeffMulData.concat_cancel_right
+#print axioms HodgePilot.CoeffMulData.mulAux
+#print axioms HodgePilot.CoeffMulData.mulAux_tmul
+#print axioms HodgePilot.CoeffMulData.right_functional
+#print axioms HodgePilot.CoeffMulData.left_functional
+#print axioms HodgePilot.CoeffMulData.coeffMul
+#print axioms HodgePilot.CoeffMulData.coeffMul_matrixCoeff
+#print axioms HodgePilot.CoeffMulData.coeffMul_matrixCoeff_tmul
+#print axioms HodgePilot.CoeffMulData.assoc_functional
+#print axioms HodgePilot.CoeffMulData.coeffMul_assoc
+#print axioms HodgePilot.CoeffMulData.swap_functional
+#print axioms HodgePilot.CoeffMulData.coeffMul_comm
+#print axioms HodgePilot.CoeffMulData.coeffOne
+#print axioms HodgePilot.CoeffMulData.lunit_functional
+#print axioms HodgePilot.CoeffMulData.coeffMul_coeffOne_left
+#print axioms HodgePilot.CoeffMulData.runit_functional
+#print axioms HodgePilot.CoeffMulData.coeffMul_coeffOne_right
+#print axioms HodgePilot.CoeffMulData.compr₂_coeffMul_coeffCounit
+#print axioms HodgePilot.CoeffMulData.coeffCounit_coeffOne
+#print axioms HodgePilot.CoeffMulData.coeffComul_coeffOne
+#print axioms HodgePilot.CoeffMulData.coeffComul_coeffMul
+#print axioms HodgePilot.CoeffMulData.commRing
+#print axioms HodgePilot.CoeffMulData.algebra
+#print axioms HodgePilot.CoeffMulData.bialgebra
+#print axioms HodgePilot.instAddWordCat
+#print axioms HodgePilot.tensorPowMul
+#print axioms HodgePilot.wordConcat
+#print axioms HodgePilot.wordConcatHom
+#print axioms HodgePilot.wordConcatInv
+#print axioms HodgePilot.wordConcatInv_comp_wordConcatHom
+#print axioms HodgePilot.wordConcatHom_comp_wordConcatInv
+#print axioms HodgePilot.wordConcatInv_wordConcatHom_apply
+#print axioms HodgePilot.wordConcatHom_wordConcatInv_apply
+#print axioms HodgePilot.matrixCoeff_word_naturality
+#print axioms HodgePilot.wordConcatHom_cancel
+#print axioms HodgePilot.wordUnitFunc
+#print axioms HodgePilot.wordUnitVec
+#print axioms HodgePilot.wordUnitBasis
+#print axioms HodgePilot.wordMulData
+#print axioms HodgePilot.instCommRingMtCoalgebra
+#print axioms HodgePilot.instAlgebraMtCoalgebra
+#print axioms HodgePilot.instBialgebraMtCoalgebra
+#print axioms HodgePilot.mtCoalgebra_mul_def
+#print axioms HodgePilot.mtCoalgebra_one_def
+#print axioms HodgePilot.matrixCoeff_mul_matrixCoeff
+#print axioms HodgePilot.coeffCounit_mul
+#print axioms HodgePilot.coeffComul_mul
+#print axioms HodgePilot.coeffComul_mtUnit
+#print axioms HodgePilot.mtBialgObj
+#print axioms HodgePilot.mtCommBialgObj
