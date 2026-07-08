@@ -26,3 +26,8 @@ import HodgePilot.Abelian
 import HodgePilot.AbelianInstance
 import HodgePilot.Symmetric
 import HodgePilot.Graded
+import HodgePilot.InternalPi
+import HodgePilot.GradedFin
+import HodgePilot.GradedFinTensor
+import HodgePilot.Semisimple
+import HodgePilot.Tannakian
