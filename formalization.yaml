@@ -75,16 +75,39 @@ status:
     class map; the bundled category of right comodules (concrete,
     preadditive, Q-linear, biproducts, corestriction functors,
     finite-dimensional subcategory); a monoidal braided fiber functor and
-    bundled RigidCategory instance for HodgeFamily — the full ingredient
-    list of a neutral Tannakian category on a single category, with
-    exactness of the fiber functor deferred; and semisimple objects (an
+    bundled RigidCategory instance for HodgeFamily, with the fiber functor
+    faithful, additive, and exact (bundled preservation of finite limits,
+    finite colimits, and homology) — the full ingredient list of a neutral
+    Tannakian category realized as bundled Mathlib instances on one single
+    category, with nothing deferred; and semisimple objects (an
     upstream-proposal IsSemisimpleObject class: every polarized object
     splits every monomorphism into it and decomposes as a finite
     biproduct of simples; no category-level semisimplicity is asserted).
-    Not yet formalized: a Tannaka reconstruction/duality theorem (no such
-    claim is made), Fulton Prop. 1.4 (stated as an explicit unproved
-    proposition), exactness of the HodgeFamily fiber functor, variations
-    of Hodge structure, any cohomological realization.
+    Toward cohomological realizations, three further supporting libraries:
+    the coefficient coalgebra of a fiber functor on a small diagram of
+    finite-dimensional vector spaces, constructed as a coend with
+    comultiplication, counit, and the coalgebra laws verified, every value
+    of the functor functorially a comodule over it, instantiated on the
+    tensor-word diagram of a single weight-0 rational Hodge structure (no
+    bialgebra or Hopf structure is claimed at this stage); the analytic
+    (euclidean) topology on the ℂ-points Hom(A, ℂ) of any commutative
+    ℂ-algebra, defined presentation-freely with the classical
+    presentation-independence theorem (evaluation at any generating family
+    is a topological embedding), functorial, with surjections inducing
+    closed embeddings, a continuous comparison map to the Zariski
+    spectrum, and finite-type point-spaces Hausdorff, locally compact and
+    second countable (no analytification-of-schemes or GAGA claim); and
+    the algebraic de Rham complex of a commutative algebra with its
+    exterior differential (d ∘ d = 0), de Rham cohomology functorial in
+    the algebra, the degree-≤1 identification with Kähler differentials,
+    and H⁰ of a polynomial algebra computed (affine ring-level theory
+    only; the naive filtration is degenerate at this level and no Hodge
+    filtration content, comparison theorem, or Hodge decomposition is
+    claimed). Not yet formalized: a Tannaka reconstruction/duality theorem
+    (no such claim is made), Fulton Prop. 1.4 (stated as an explicit
+    unproved proposition), variations of Hodge structure, singular
+    cohomology, any Hodge structure on a cohomology theory, and any
+    comparison or degeneration theorem.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -189,6 +212,26 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.HodgeFamily.toModuleCat_preservesHomology"
+    file: "HodgePilot/GradedFinExact.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CoeffCoalgebra.instCoalgebra"
+    file: "HodgePilot/CoeffCoalgebra.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.Analytic.isEmbedding_evalGen"
+    file: "HodgePilot/Analytic.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.deRhamCohomology"
+    file: "HodgePilot/DeRham.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -209,7 +252,7 @@ automation:
         Axiom audit: every listed declaration is checked by #print axioms in
         HodgePilot/Tier4.lean, which is built in CI.
       cost:
-        wall_time: "~6 days (2026-07-01 to 2026-07-07), part-time"
+        wall_time: "~7 days (2026-07-01 to 2026-07-08), part-time"
         spend_usd: "subscription-based usage (no separate API spend)"
         hardware: "consumer Windows laptop; hosted models only"
       prompting_notes: >
@@ -248,7 +291,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 1027 declarations axiom-audited in CI (standard three
+    Kernel-checked; 1224 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -320,6 +363,26 @@ alignment:
       module: "HodgePilot/Graded.lean"
       status: "proved"
       note: "weight as data (no cast layer); cross-weight morphisms vanish automatically; bundled RigidCategory via ExactPairing from the evaluation/coevaluation morphisms; abelianness remains per-weight (the finitely-supported-families variant is the scoped follow-up)"
+    - source: "exactness of the fiber functor (part of the neutral Tannakian ingredient list; cf. Deligne–Milne, Tannakian Categories)"
+      lean: "HodgePilot.HodgeFamily.toModuleCat_preservesFiniteLimits, HodgePilot.HodgeFamily.toModuleCat_preservesHomology"
+      module: "HodgePilot/GradedFinExact.lean"
+      status: "proved"
+      note: "bundled preservation of finite limits, finite colimits, and homology at every universe; completes the ingredient list on HodgeFamily — no reconstruction theorem is claimed"
+    - source: "the coalgebra of matrix coefficients of a fiber functor, as a coend (Deligne–Milne, Tannakian Categories §2; Waterhouse, Introduction to Affine Group Schemes)"
+      lean: "HodgePilot.CoeffCoalgebra, HodgePilot.CoeffCoalgebra.instCoalgebra"
+      module: "HodgePilot/CoeffCoalgebra.lean"
+      status: "proved"
+      note: "generic construction on a small diagram of finite-dimensional vector spaces; instantiated on the tensor-word diagram of a weight-0 structure; every functor value functorially a comodule; no bialgebra/Hopf structure claimed at this stage"
+    - source: "the analytic topology on the ℂ-points of an affine scheme and its presentation independence (classical; Serre, GAGA §1 as historical source)"
+      lean: "HodgePilot.Analytic.instTopCPoints, HodgePilot.Analytic.isEmbedding_evalGen"
+      module: "HodgePilot/Analytic.lean"
+      status: "proved"
+      note: "presentation-free definition via pointwise evaluation; affine stage only — no analytification of schemes, no GAGA claim"
+    - source: "the algebraic de Rham complex and de Rham cohomology of a commutative algebra (Grothendieck, On the de Rham cohomology of algebraic varieties, 1966; Stacks Project, de Rham cohomology)"
+      lean: "HodgePilot.deRhamComplex, HodgePilot.deRhamCohomology"
+      module: "HodgePilot/DeRham.lean"
+      status: "proved"
+      note: "presented-complex design; degree-≤1 identified with Mathlib's Kähler differentials; H⁰ of a polynomial algebra computed; affine ring-level only — no Hodge filtration content, no comparison, no degeneration"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
