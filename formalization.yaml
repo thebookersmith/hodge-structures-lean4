@@ -50,10 +50,21 @@ status:
     (all weights in one symmetric monoidal category, weight as data, no cast
     layer), where every object is rigid/dualizable via a bundled
     RigidCategory instance, with braided monoidal inclusion and fiber
-    functors. Not yet formalized: the finitely-supported-families variant
-    that is simultaneously abelian and monoidal, semisimplicity from
-    polarizations, variations of Hodge structure, any cohomological
-    realization.
+    functors. Further: the finitely-supported-families category HodgeFamily
+    (abelian componentwise) with a convolution tensor product — bundled
+    MonoidalCategory, BraidedCategory and SymmetricCategory instances
+    coexisting with the Abelian instance on one category; the splitting
+    theorem (every sub-Hodge-structure of a polarized structure is a direct
+    summand via its polarization-orthogonal complement, as an isomorphism
+    in the abelian category), with polarizations closed under direct sums;
+    and a proposed house-style NeutralTannakianCategory typeclass (an
+    upstream proposal, not Mathlib-accepted), of which the weight-0
+    category of pure rational Hodge structures is a fully verified
+    instance over Q, including a bundled RigidCategory instance at weight
+    0. Not yet formalized: a Tannaka reconstruction/duality theorem (no
+    such claim is made), semisimple-category packaging of the splitting
+    theorem, rigidity and fiber functor for HodgeFamily, variations of
+    Hodge structure, any cohomological realization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -125,6 +136,21 @@ status:
     comparator_config: ""
   - declaration: "HodgePilot.HodgeStruct.rigidCategory"
     file: "HodgePilot/Graded.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgeFamily.monoidalCategory"
+    file: "HodgePilot/GradedFinTensor.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.SubHodge.splitIso"
+    file: "HodgePilot/Semisimple.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgeStructCat.neutralTannakian"
+    file: "HodgePilot/Tannakian.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
