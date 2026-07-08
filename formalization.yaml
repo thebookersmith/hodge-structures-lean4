@@ -61,10 +61,17 @@ status:
     upstream proposal, not Mathlib-accepted), of which the weight-0
     category of pure rational Hodge structures is a fully verified
     instance over Q, including a bundled RigidCategory instance at weight
-    0. Not yet formalized: a Tannaka reconstruction/duality theorem (no
-    such claim is made), semisimple-category packaging of the splitting
-    theorem, rigidity and fiber functor for HodgeFamily, variations of
-    Hodge structure, any cohomological realization.
+    0. Beyond Hodge structures proper, two supporting libraries: the graded
+    groups of algebraic cycles on a scheme (free abelian on codimension-p
+    points over Noetherian schemes, pushforward along closed immersions,
+    degree on zero-cycles; building on and crediting R. D. Giles's cycle
+    carrier and order-of-vanishing infrastructure in Mathlib), and right
+    comodules over a coalgebra (regular comodule, morphisms, corestriction
+    — no comodule API previously existed in Mathlib). Not yet formalized:
+    a Tannaka reconstruction/duality theorem (no such claim is made),
+    semisimple-category packaging of the splitting theorem, rigidity and
+    fiber functor for HodgeFamily, rational equivalence and Chow groups,
+    variations of Hodge structure, any cohomological realization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -213,7 +220,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 636 declarations axiom-audited in CI (standard three
+    Kernel-checked; 731 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
