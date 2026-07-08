@@ -144,7 +144,7 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
-  - declaration: "HodgePilot.SubHodge.splitIso"
+  - declaration: "HodgePilot.Polarization.splitIso"
     file: "HodgePilot/Semisimple.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
