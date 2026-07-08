@@ -33,3 +33,8 @@ import HodgePilot.Semisimple
 import HodgePilot.Tannakian
 import HodgePilot.Cycle
 import HodgePilot.Comodule
+import HodgePilot.Div
+import HodgePilot.RatEquiv
+import HodgePilot.ComodCat
+import HodgePilot.GradedFinRigid
+import HodgePilot.SemisimplePack
