@@ -67,11 +67,24 @@ status:
     degree on zero-cycles; building on and crediting R. D. Giles's cycle
     carrier and order-of-vanishing infrastructure in Mathlib), and right
     comodules over a coalgebra (regular comodule, morphisms, corestriction
-    — no comodule API previously existed in Mathlib). Not yet formalized:
-    a Tannaka reconstruction/duality theorem (no such claim is made),
-    semisimple-category packaging of the splitting theorem, rigidity and
-    fiber functor for HodgeFamily, rational equivalence and Chow groups,
-    variations of Hodge structure, any cohomological realization.
+    — no comodule API previously existed in Mathlib); the order of
+    vanishing at codimension-one points and the divisor of a rational
+    function (multiplicative, exact support characterization), with local
+    finiteness proved for arbitrary Noetherian schemes, rational
+    equivalence, and the Chow group CH^p(X) as a quotient with its cycle
+    class map; the bundled category of right comodules (concrete,
+    preadditive, Q-linear, biproducts, corestriction functors,
+    finite-dimensional subcategory); a monoidal braided fiber functor and
+    bundled RigidCategory instance for HodgeFamily — the full ingredient
+    list of a neutral Tannakian category on a single category, with
+    exactness of the fiber functor deferred; and semisimple objects (an
+    upstream-proposal IsSemisimpleObject class: every polarized object
+    splits every monomorphism into it and decomposes as a finite
+    biproduct of simples; no category-level semisimplicity is asserted).
+    Not yet formalized: a Tannaka reconstruction/duality theorem (no such
+    claim is made), Fulton Prop. 1.4 (stated as an explicit unproved
+    proposition), exactness of the HodgeFamily fiber functor, variations
+    of Hodge structure, any cohomological realization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -156,6 +169,21 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.Scheme.ChowGroup"
+    file: "HodgePilot/RatEquiv.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgeFamily.rigidCategory"
+    file: "HodgePilot/GradedFinRigid.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.IsSemisimpleObject"
+    file: "HodgePilot/SemisimplePack.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
   - declaration: "HodgePilot.HodgeStructCat.neutralTannakian"
     file: "HodgePilot/Tannakian.lean"
     sorry_count: 0
@@ -220,7 +248,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 731 declarations axiom-audited in CI (standard three
+    Kernel-checked; 1027 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
