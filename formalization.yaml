@@ -88,8 +88,12 @@ status:
     finite-dimensional vector spaces, constructed as a coend with
     comultiplication, counit, and the coalgebra laws verified, every value
     of the functor functorially a comodule over it, instantiated on the
-    tensor-word diagram of a single weight-0 rational Hodge structure (no
-    bialgebra or Hopf structure is claimed at this stage); the analytic
+    tensor-word diagram of a single weight-0 rational Hodge structure, and
+    carrying a commutative bialgebra structure over ℚ with multiplication
+    induced by the tensor product of Hodge structures (word concatenation)
+    and unit the canonical mtUnit — both bialgebra compatibility squares
+    kernel-verified (no antipode/Hopf-algebra structure is claimed at this
+    stage, and no reconstruction); the analytic
     (euclidean) topology on the ℂ-points Hom(A, ℂ) of any commutative
     ℂ-algebra, defined presentation-freely with the classical
     presentation-independence theorem (evaluation at any generating family
@@ -261,6 +265,11 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.instBialgebraMtCoalgebra"
+    file: "HodgePilot/CoeffHopf.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -320,7 +329,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 1299 declarations axiom-audited in CI (standard three
+    Kernel-checked; 1400 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -401,7 +410,12 @@ alignment:
       lean: "HodgePilot.CoeffCoalgebra, HodgePilot.CoeffCoalgebra.instCoalgebra"
       module: "HodgePilot/CoeffCoalgebra.lean"
       status: "proved"
-      note: "generic construction on a small diagram of finite-dimensional vector spaces; instantiated on the tensor-word diagram of a weight-0 structure; every functor value functorially a comodule; no bialgebra/Hopf structure claimed at this stage"
+      note: "generic construction on a small diagram of finite-dimensional vector spaces; instantiated on the tensor-word diagram of a weight-0 structure; every functor value functorially a comodule"
+    - source: "the bialgebra structure on the coefficient coalgebra of a tensor functor (Deligne–Milne, Tannakian Categories §2; Waterhouse, Introduction to Affine Group Schemes ch. 3)"
+      lean: "HodgePilot.instBialgebraMtCoalgebra, HodgePilot.matrixCoeff_mul_matrixCoeff"
+      module: "HodgePilot/CoeffHopf.lean"
+      status: "proved"
+      note: "commutative bialgebra over ℚ; multiplication induced by the tensor product (word concatenation), unit mtUnit, both compatibility squares verified; no antipode/Hopf algebra and no reconstruction claimed"
     - source: "the analytic topology on the ℂ-points of an affine scheme and its presentation independence (classical; Serre, GAGA §1 as historical source)"
       lean: "HodgePilot.Analytic.instTopCPoints, HodgePilot.Analytic.isEmbedding_evalGen"
       module: "HodgePilot/Analytic.lean"
