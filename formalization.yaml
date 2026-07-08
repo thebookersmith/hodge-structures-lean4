@@ -103,11 +103,25 @@ status:
     and H⁰ of a polynomial algebra computed (affine ring-level theory
     only; the naive filtration is degenerate at this level and no Hodge
     filtration content, comparison theorem, or Hodge decomposition is
-    claimed). Not yet formalized: a Tannaka reconstruction/duality theorem
-    (no such claim is made), Fulton Prop. 1.4 (stated as an explicit
-    unproved proposition), variations of Hodge structure, singular
-    cohomology, any Hodge structure on a cohomology theory, and any
-    comparison or degeneration theorem.
+    claimed). Toward the two sides of a future Betti–de Rham comparison:
+    singular cohomology with rational coefficients as a contravariant,
+    homotopy-invariant functor on topological spaces (obtained by
+    ℚ-dualizing the singular chain complex, with its naturality package),
+    evaluated on the analytic point-spaces of affine ℂ-algebras; sheaf
+    cohomology of constant ℚ- and ℂ-coefficients on arbitrary topological
+    spaces with coefficient change, instantiated on the same point-spaces
+    (a deliberately distinct carrier — no agreement between the singular
+    and sheaf-theoretic objects is asserted anywhere); and hypercohomology
+    of complexes over any abelian category with a derived category,
+    provably extending Mathlib's sheaf cohomology (via Ext), with the
+    filtration by brutal truncation and exactness at the middle term of a
+    termwise short exact sequence (the filtration carries the naive/brutal
+    qualifier; no Hodge-theoretic content, degeneration, or comparison is
+    claimed for it). Not yet formalized: a Tannaka reconstruction/duality
+    theorem (no such claim is made), Fulton Prop. 1.4 (stated as an
+    explicit unproved proposition), variations of Hodge structure, any
+    Hodge structure on a cohomology theory, the scheme-level de Rham
+    hypercohomology, and any comparison or degeneration theorem.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -232,6 +246,21 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.SingularCohomology.singularCohomologyFunctor"
+    file: "HodgePilot/SingularCohomology.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.Betti.analyticBettiQ"
+    file: "HodgePilot/Betti.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.Hyper.hodgeFiltration"
+    file: "HodgePilot/Hyper.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -291,7 +320,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 1224 declarations axiom-audited in CI (standard three
+    Kernel-checked; 1299 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -383,6 +412,21 @@ alignment:
       module: "HodgePilot/DeRham.lean"
       status: "proved"
       note: "presented-complex design; degree-≤1 identified with Mathlib's Kähler differentials; H⁰ of a polynomial algebra computed; affine ring-level only — no Hodge filtration content, no comparison, no degeneration"
+    - source: "singular cohomology with coefficients (classical; Eilenberg, Singular homology theory, 1944, dualized)"
+      lean: "HodgePilot.SingularCohomology.singularCohomologyFunctor, HodgePilot.SingularCohomology.cohomology_congr_of_homotopy"
+      module: "HodgePilot/SingularCohomology.lean"
+      status: "proved"
+      note: "ℚ-dual of Mathlib's singular chain complex, contravariant functor with homotopy invariance and naturality; evaluated on analytic point-spaces of affine ℂ-algebras; no Eilenberg–Steenrod axioms, cup product, or comparison claimed"
+    - source: "sheaf cohomology of a constant sheaf (Grothendieck, Tôhoku, 1957)"
+      lean: "HodgePilot.Betti.bettiQ, HodgePilot.Betti.analyticBettiQ"
+      module: "HodgePilot/Betti.lean"
+      status: "proved"
+      note: "Ext-based (Mathlib Sheaf.H) with ℚ→ℂ coefficient change; a deliberately distinct carrier from the singular module — no agreement asserted"
+    - source: "hypercohomology of a complex of sheaves and the naive (bête) filtration (Grothendieck, Tôhoku; Deligne, Hodge II, filtration bête)"
+      lean: "HodgePilot.Hyper.hyperH, HodgePilot.Hyper.hyperHSingleEquiv, HodgePilot.Hyper.hodgeFiltration"
+      module: "HodgePilot/Hyper.lean"
+      status: "proved"
+      note: "derived-category ShiftedHom definition, provably extending Mathlib's sheaf cohomology via Ext.homEquiv; filtration by brutal truncation with the naive/brutal qualifier throughout; exactness at the middle term of a termwise SES; no degeneration or Hodge-theoretic content claimed"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
