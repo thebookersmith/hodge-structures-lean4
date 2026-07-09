@@ -92,8 +92,15 @@ status:
     carrying a commutative bialgebra structure over ℚ with multiplication
     induced by the tensor product of Hodge structures (word concatenation)
     and unit the canonical mtUnit — both bialgebra compatibility squares
-    kernel-verified (no antipode/Hopf-algebra structure is claimed at this
-    stage, and no reconstruction); the analytic
+    kernel-verified, and completed to a Hopf algebra by an antipode induced
+    by duality of Hodge structures (no reconstruction theorem and no group
+    scheme is claimed); toward its geometric realization, the de Rham
+    presheaf on the small affine Zariski site of a scheme with its
+    differential, and the localization theorem for the de Rham complex
+    (IsLocalizedModule at every degree — no sheaf condition or scheme-level
+    cohomology yet); and the analytic topology on the scheme-theoretic
+    ℂ-points of a scheme, agreeing with the affine construction on affine
+    opens; the analytic
     (euclidean) topology on the ℂ-points Hom(A, ℂ) of any commutative
     ℂ-algebra, defined presentation-freely with the classical
     presentation-independence theorem (evaluation at any generating family
