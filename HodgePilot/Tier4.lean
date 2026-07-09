@@ -41,6 +41,11 @@ import HodgePilot.DeRhamPresheaf
 import HodgePilot.DeRhamLocalize
 import HodgePilot.AnalyticGlue
 import HodgePilot.CoeffAntipode
+import HodgePilot.JacobianBridge
+import HodgePilot.HolomorphicSheaf
+import HodgePilot.DLog
+import HodgePilot.DeRhamSheaf
+import HodgePilot.CoeffGroupScheme
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -1796,3 +1801,246 @@ and no reconstruction claimed. -/
 #print axioms HodgePilot.mtAntipodeAlgHom
 #print axioms HodgePilot.mtHopfObj
 #print axioms HodgePilot.mtCommHopfObj
+
+/-! Wall-1 charts S1: the Jacobian bridge — Fréchet derivatives of polynomial
+maps identified with the algebraic Jacobian of a submersive presentation at
+every ℂ-point; the extended-map IFT input package. No manifolds, no charts,
+no dimension claims. -/
+
+#print axioms HodgePilot.JacobianBridge.polyGrad
+#print axioms HodgePilot.JacobianBridge.polyGrad_apply
+#print axioms HodgePilot.JacobianBridge.polyGrad_C
+#print axioms HodgePilot.JacobianBridge.polyGrad_add
+#print axioms HodgePilot.JacobianBridge.polyGrad_mul_X
+#print axioms HodgePilot.JacobianBridge.hasFDerivAt_eval
+#print axioms HodgePilot.JacobianBridge.analyticAt_eval
+#print axioms HodgePilot.JacobianBridge.hasStrictFDerivAt_eval
+#print axioms HodgePilot.JacobianBridge.hasStrictFDerivAt_eval_pi
+#print axioms HodgePilot.JacobianBridge.analyticAt_eval_pi
+#print axioms HodgePilot.JacobianBridge.ambient
+#print axioms HodgePilot.JacobianBridge.ambient_apply
+#print axioms HodgePilot.JacobianBridge.ambient_algebraMap
+#print axioms HodgePilot.JacobianBridge.isEmbedding_ambient
+#print axioms HodgePilot.JacobianBridge.Kappa
+#print axioms HodgePilot.JacobianBridge.kappaProj
+#print axioms HodgePilot.JacobianBridge.kappaProj_apply
+#print axioms HodgePilot.JacobianBridge.extendedMap
+#print axioms HodgePilot.JacobianBridge.extendedMap_def
+#print axioms HodgePilot.JacobianBridge.extendedMap_apply
+#print axioms HodgePilot.JacobianBridge.analyticAt_extendedMap
+#print axioms HodgePilot.JacobianBridge.extendedDeriv
+#print axioms HodgePilot.JacobianBridge.extendedDeriv_apply
+#print axioms HodgePilot.JacobianBridge.hasStrictFDerivAt_extendedMap
+#print axioms HodgePilot.JacobianBridge.evalJacobiMatrix
+#print axioms HodgePilot.JacobianBridge.evalJacobiMatrix_apply
+#print axioms HodgePilot.JacobianBridge.apply_jacobian
+#print axioms HodgePilot.JacobianBridge.isUnit_apply_jacobian
+#print axioms HodgePilot.JacobianBridge.sumEquiv
+#print axioms HodgePilot.JacobianBridge.sumEquiv_inl
+#print axioms HodgePilot.JacobianBridge.sumEquiv_inr
+#print axioms HodgePilot.JacobianBridge.blockMatrix
+#print axioms HodgePilot.JacobianBridge.det_blockMatrix
+#print axioms HodgePilot.JacobianBridge.extendedDeriv_eq_comp
+#print axioms HodgePilot.JacobianBridge.bijective_extendedDeriv
+#print axioms HodgePilot.JacobianBridge.extendedDerivEquiv
+#print axioms HodgePilot.JacobianBridge.coe_extendedDerivEquiv
+#print axioms HodgePilot.JacobianBridge.hasStrictFDerivAt_extendedMap_equiv
+#print axioms HodgePilot.JacobianBridge.range_ambient
+
+/-! Wall-1 analytic layer stage 1: the holomorphic structure sheaf via the
+ω-generic smooth-sheaf machinery, holomorphic differential forms with
+d ∘ d = 0, and the one-variable disc Poincaré lemma. No claims beyond
+dimension one, no comparison, no resolution claims. -/
+
+#print axioms HodgePilot.holomorphicSheaf
+#print axioms HodgePilot.holomorphicSheafOfChartedSpace
+#print axioms HodgePilot.holomorphicSheaf_obj_eq
+#print axioms HodgePilot.holomorphicSheaf.instCommRingSections
+#print axioms HodgePilot.holomorphicSheaf.coeFun
+#print axioms HodgePilot.contMDiff_omega_iff_analyticOnNhd
+#print axioms HodgePilot.holomorphicSheaf.contMDiff_section
+#print axioms HodgePilot.sectionExtend
+#print axioms HodgePilot.sectionExtend_apply_of_mem
+#print axioms HodgePilot.analyticOnNhd_sectionExtend
+#print axioms HodgePilot.sectionOfAnalyticOnNhd
+#print axioms HodgePilot.sectionOfAnalyticOnNhd_apply
+#print axioms HodgePilot.sectionExtend_sectionOfAnalyticOnNhd
+#print axioms HodgePilot.constSection
+#print axioms HodgePilot.constRingHom
+#print axioms HodgePilot.map_constSection
+#print axioms HodgePilot.holomorphicPresheafCommRing
+#print axioms HodgePilot.holomorphicSheafCommRing
+#print axioms HodgePilot.holomorphicSheafEval
+#print axioms HodgePilot.holomorphicSheafEval_germ
+#print axioms HodgePilot.holomorphicSheafEval_surjective
+#print axioms HodgePilot.AnalyticOnNhd.extDeriv_analytic
+#print axioms HodgePilot.extDeriv_extDeriv_of_analytic
+#print axioms HodgePilot.coeff1
+#print axioms HodgePilot.alt_fin1_eq
+#print axioms HodgePilot.exists_primitive_form
+
+/-! Wall-2 stage 1: the dlog layer — logarithmic differentials at ring and
+presheaf level toward the p = 1 cycle class map. No cycle class map claimed
+yet. -/
+
+#print axioms HodgePilot.DLog.konst
+#print axioms HodgePilot.DLog.update_konst
+#print axioms HodgePilot.DLog.gen_konst_add
+#print axioms HodgePilot.DLog.gen_konst_mul
+#print axioms HodgePilot.DLog.gen_konst_algebraMap
+#print axioms HodgePilot.DLog.gen_konst_one
+#print axioms HodgePilot.DLog.dlog
+#print axioms HodgePilot.DLog.dlog_mul
+#print axioms HodgePilot.DLog.dlog_one
+#print axioms HodgePilot.DLog.dlogHom
+#print axioms HodgePilot.DLog.dlogHom_apply
+#print axioms HodgePilot.DLog.dlog_inv
+#print axioms HodgePilot.DLog.d_dlog
+#print axioms HodgePilot.DLog.map_dlog
+#print axioms HodgePilot.DLog.brutalTruncGE_d_eq
+#print axioms HodgePilot.DLog.ιBrutalTruncGE_f
+#print axioms HodgePilot.DLog.comp_reindexZ_d_of_comp_d_eq_zero
+#print axioms HodgePilot.DLog.singleToReindexZ
+#print axioms HodgePilot.DLog.singleToBrutalTruncGE
+#print axioms HodgePilot.DLog.singleToReindexZ_f_one
+#print axioms HodgePilot.DLog.singleToBrutalTruncGE_f_one
+#print axioms HodgePilot.DLog.singleToBrutalTruncGE_ι
+#print axioms HodgePilot.DLog.singleShiftedHom
+#print axioms HodgePilot.DLog.chernShape
+#print axioms HodgePilot.DLog.chernShape_apply
+#print axioms HodgePilot.DLog.singleFunctor_obj_eq
+#print axioms HodgePilot.DLog.instToAddCommGrpIsEquivalence
+#print axioms HodgePilot.DLog.ringUnitsAb
+#print axioms HodgePilot.DLog.instRingUnitsAbPreservesLimits
+#print axioms HodgePilot.DLog.unitsAb
+#print axioms HodgePilot.DLog.unitsAb_sections
+#print axioms HodgePilot.DLog.unitsAb_restrict
+#print axioms HodgePilot.DLog.unitsH
+#print axioms HodgePilot.DLog.instAddCommGroupUnitsH
+#print axioms HodgePilot.DLog.unitsH1
+#print axioms HodgePilot.DLog.unitsAffine
+#print axioms HodgePilot.DLog.unitsAffine_presheaf
+#print axioms HodgePilot.DLog.unitsAffine_sections
+#print axioms HodgePilot.DLog.unitsAffineH
+#print axioms HodgePilot.DLog.instAddCommGroupUnitsAffineH
+#print axioms HodgePilot.DLog.drAbOpens
+#print axioms HodgePilot.DLog.drAbOpens_obj
+#print axioms HodgePilot.DLog.drAbOpens_map
+#print axioms HodgePilot.DLog.dAbOpens
+#print axioms HodgePilot.DLog.dAbOpens_app
+#print axioms HodgePilot.DLog.dAbOpens_comp_dAbOpens
+#print axioms HodgePilot.DLog.drComplexAbOpens
+#print axioms HodgePilot.DLog.drComplexAbOpens_X
+#print axioms HodgePilot.DLog.drComplexAbOpens_d
+#print axioms HodgePilot.DLog.dlogOpens
+#print axioms HodgePilot.DLog.dlogOpens_app
+#print axioms HodgePilot.DLog.dlogOpens_comp_dAbOpens
+#print axioms HodgePilot.DLog.dlogOpens_comp_d
+#print axioms HodgePilot.DLog.dlogSingle
+#print axioms HodgePilot.DLog.dlogSingleFull
+#print axioms HodgePilot.DLog.dlogSingle_ι
+#print axioms HodgePilot.DLog.siteRestrict
+#print axioms HodgePilot.DLog.instSiteRestrictAdditive
+#print axioms HodgePilot.DLog.drAbSite
+#print axioms HodgePilot.DLog.drAbSite_eq_presheafSite
+#print axioms HodgePilot.DLog.drComplexAbSite
+#print axioms HodgePilot.DLog.drComplexAbSite_X
+#print axioms HodgePilot.DLog.drComplexAbSite_d
+#print axioms HodgePilot.DLog.dlogSite
+#print axioms HodgePilot.DLog.dlogSite_app
+#print axioms HodgePilot.DLog.dlogSite_comp_d
+#print axioms HodgePilot.DLog.dlogSingleSite
+#print axioms HodgePilot.DLog.dlogSingleSiteFull
+#print axioms HodgePilot.DLog.dlogSingleSite_ι
+
+/-! Comparison campaign S4(iii) — THE ASSEMBLY: sheaf condition for the de
+Rham presheaf via the localization theorem, the de Rham sheaf complex, and
+scheme-level de Rham hypercohomology with its filtration by brutal
+truncation. Both sides of the future Betti–de Rham comparison now exist as
+constructed objects; no comparison theorem is claimed. -/
+
+#print axioms HodgePilot.DeRhamSheaf.map_smul_alg
+#print axioms HodgePilot.DeRhamSheaf.locAlgEquiv
+#print axioms HodgePilot.DeRhamSheaf.locToC
+#print axioms HodgePilot.DeRhamSheaf.cToLoc
+#print axioms HodgePilot.DeRhamSheaf.locToC_algebraMap
+#print axioms HodgePilot.DeRhamSheaf.cToLoc_algebraMap
+#print axioms HodgePilot.DeRhamSheaf.locToC_comp_toAlgHom
+#print axioms HodgePilot.DeRhamSheaf.cToLoc_comp_toAlgHom
+#print axioms HodgePilot.DeRhamSheaf.drMap_locToC_locMap
+#print axioms HodgePilot.DeRhamSheaf.drMap_cToLoc_map
+#print axioms HodgePilot.DeRhamSheaf.drMap_locToC_cToLoc
+#print axioms HodgePilot.DeRhamSheaf.exists_map_eq_pow_smul
+#print axioms HodgePilot.DeRhamSheaf.exists_pow_smul_eq_of_map_eq
+#print axioms HodgePilot.DeRhamSheaf.eq_zero_of_pow_smul_eq_zero
+#print axioms HodgePilot.DeRhamSheaf.sheafToPresheaf_additive
+#print axioms HodgePilot.DeRhamSheaf.whiskeringLeft_obj_additive
+#print axioms HodgePilot.DeRhamSheaf.sheafPushforwardContinuous_additive
+#print axioms HodgePilot.DeRhamSheaf.isScalarTower_res
+#print axioms HodgePilot.DeRhamSheaf.exists_res_map_eq_pow_smul
+#print axioms HodgePilot.DeRhamSheaf.exists_pow_smul_eq_of_res_map_eq
+#print axioms HodgePilot.DeRhamSheaf.eq_zero_of_res_pow_smul_eq_zero
+#print axioms HodgePilot.DeRhamSheaf.basicOpen_mul_le_left
+#print axioms HodgePilot.DeRhamSheaf.basicOpen_mul_le_right
+#print axioms HodgePilot.DeRhamSheaf.res_res
+#print axioms HodgePilot.DeRhamSheaf.map_res_map_res
+#print axioms HodgePilot.DeRhamSheaf.eq_of_res_map_eq_of_span
+#print axioms HodgePilot.DeRhamSheaf.exists_glue
+#print axioms HodgePilot.DeRhamSheaf.basicOpen_mul_site_le_left
+#print axioms HodgePilot.DeRhamSheaf.basicOpen_mul_site_le_right
+#print axioms HodgePilot.DeRhamSheaf.basicOpen_res_le
+#print axioms HodgePilot.DeRhamSheaf.isSheaf_forget
+#print axioms HodgePilot.DeRhamSheaf.isSheaf_presheafSite
+#print axioms HodgePilot.DeRhamSheaf.deRhamSheaf
+#print axioms HodgePilot.DeRhamSheaf.isSheaf_presheafSiteAb
+#print axioms HodgePilot.DeRhamSheaf.deRhamSheafAb
+#print axioms HodgePilot.DeRhamSheaf.dSheafAb
+#print axioms HodgePilot.DeRhamSheaf.dSheafAb_comp_dSheafAb
+#print axioms HodgePilot.DeRhamSheaf.deRhamSheafComplexN
+#print axioms HodgePilot.DeRhamSheaf.deRhamSheafComplexN_X
+#print axioms HodgePilot.DeRhamSheaf.deRhamSheafComplexN_d
+#print axioms HodgePilot.DeRhamSheaf.deRhamSheafComplex
+#print axioms HodgePilot.DeRhamSheaf.hyperHdR
+#print axioms HodgePilot.DeRhamSheaf.hodgeFiltrationDR
+#print axioms HodgePilot.DeRhamSheaf.mem_hodgeFiltrationDR_iff
+#print axioms HodgePilot.DeRhamSheaf.sheafEquiv_functor_additive
+#print axioms HodgePilot.DeRhamSheaf.deRhamSheafSpace
+#print axioms HodgePilot.DeRhamSheaf.deRhamSheafComplexSpaceN
+#print axioms HodgePilot.DeRhamSheaf.hyperHdRSpace
+#print axioms HodgePilot.DeRhamSheaf.HyperHdRSpaceAgreement
+#print axioms HodgePilot.DeRhamSheaf.hyperHdRC
+#print axioms HodgePilot.DeRhamSheaf.hodgeFiltrationDRC
+#print axioms HodgePilot.DeRhamSheaf.BettiDeRhamComparison
+
+/-! Reconstruction stage 5: the affine group scheme associated to the
+coefficient Hopf algebra, with its functor of points. No Mumford–Tate claim,
+no reconstruction theorem. -/
+
+#print axioms HodgePilot.convInvOfCommAlgebra
+#print axioms HodgePilot.conv_inv_def
+#print axioms HodgePilot.convGroupOfCommAlgebra
+#print axioms HodgePilot.convPointsMulEquiv
+#print axioms HodgePilot.convPointsMulEquiv_apply
+#print axioms HodgePilot.convPointsMulEquiv_symm_apply
+#print axioms HodgePilot.convPointsMulEquiv_inv
+#print axioms HodgePilot.coeffGroupScheme
+#print axioms HodgePilot.coeffGroupScheme_X
+#print axioms HodgePilot.coeffGroupScheme_mul_unop_hom
+#print axioms HodgePilot.coeffGroupScheme_one_unop_hom
+#print axioms HodgePilot.coeffGroupScheme_inv_unop_hom
+#print axioms HodgePilot.inverse_coeffGroupScheme
+#print axioms HodgePilot.CoeffPoints
+#print axioms HodgePilot.coeffRatPoints
+#print axioms HodgePilot.coeffPointsMulEquiv
+#print axioms HodgePilot.coeffPointsMulEquiv_naturality
+#print axioms HodgePilot.coeffPointsMap
+#print axioms HodgePilot.coeffPointsMap_apply
+#print axioms HodgePilot.coeffPointsFunctor
+#print axioms HodgePilot.coeffPointsFunctor_obj
+#print axioms HodgePilot.coeffPointsFunctor_map
+#print axioms HodgePilot.coeffPointsFunctor_map_ofHom
+#print axioms HodgePilot.CoeffPoints.ext_matrixCoeff
+#print axioms HodgePilot.coeffPoints_one_matrixCoeff
+#print axioms HodgePilot.coeffPoints_mul_matrixCoeff
+#print axioms HodgePilot.coeffPoints_inv_apply
+#print axioms HodgePilot.coeffPoints_inv_matrixCoeff

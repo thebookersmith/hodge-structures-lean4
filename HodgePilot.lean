@@ -50,3 +50,8 @@ import HodgePilot.DeRhamPresheaf
 import HodgePilot.DeRhamLocalize
 import HodgePilot.AnalyticGlue
 import HodgePilot.CoeffAntipode
+import HodgePilot.JacobianBridge
+import HodgePilot.HolomorphicSheaf
+import HodgePilot.DLog
+import HodgePilot.DeRhamSheaf
+import HodgePilot.CoeffGroupScheme
