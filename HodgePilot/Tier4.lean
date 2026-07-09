@@ -46,6 +46,14 @@ import HodgePilot.HolomorphicSheaf
 import HodgePilot.DLog
 import HodgePilot.DeRhamSheaf
 import HodgePilot.CoeffGroupScheme
+import HodgePilot.StalkDetect
+import HodgePilot.DiscResolution
+import HodgePilot.PullbackExact
+import HodgePilot.HyperPullback
+import HodgePilot.PullbackCohomology
+import HodgePilot.SliceChart
+import HodgePilot.CycleClassOne
+import HodgePilot.PolydiscCauchy
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -2044,3 +2052,262 @@ no reconstruction theorem. -/
 #print axioms HodgePilot.coeffPoints_mul_matrixCoeff
 #print axioms HodgePilot.coeffPoints_inv_apply
 #print axioms HodgePilot.coeffPoints_inv_matrixCoeff
+
+/-! Resolution campaign RA1+RA2: stalk detection of quasi-isomorphisms
+(packaging the points-of-sites machinery) and the holomorphic de Rham
+complex of abelian sheaves on ℂⁿ with its augmentation from the constant
+sheaf. No exactness, no resolution statement, no comparison claimed. -/
+
+#print axioms HodgePilot.StalkDetect.hyperHEquivOfQuasiIso
+#print axioms HodgePilot.StalkDetect.hyperHEquivOfQuasiIso_apply
+#print axioms HodgePilot.StalkDetect.sheafHyperHEquivOfQuasiIso
+#print axioms HodgePilot.StalkDetect.sheafHyperHEquivOfQuasiIso_apply
+#print axioms HodgePilot.StalkDetect.stalkAt
+#print axioms HodgePilot.StalkDetect.stalkAtAdditive
+#print axioms HodgePilot.StalkDetect.quasiIso_of_stalkwise_quasiIso
+#print axioms HodgePilot.StalkDetect.stalkwise_quasiIso_of_quasiIso
+#print axioms HodgePilot.StalkDetect.fiberPt
+#print axioms HodgePilot.StalkDetect.germ
+#print axioms HodgePilot.StalkDetect.germ_res
+#print axioms HodgePilot.StalkDetect.germ_jointly_surjective
+#print axioms HodgePilot.StalkDetect.germ_eq_iff
+#print axioms HodgePilot.StalkDetect.germ_naturality
+#print axioms HodgePilot.StalkDetect.constFiberIso
+#print axioms HodgePilot.StalkDetect.toPresheafFiber_constFiberIso
+#print axioms HodgePilot.StalkDetect.stalkConstIso
+#print axioms HodgePilot.StalkDetect.toPresheafFiber_const_eq_constFiberIso_inv
+#print axioms HodgePilot.StalkDetect.toSheafify_comp_germ
+#print axioms HodgePilot.StalkDetect.toSheafify_germ_stalkConstIso
+#print axioms HodgePilot.StalkDetect.omegaSheaf
+#print axioms HodgePilot.StalkDetect.omegaSheaf_obj_eq
+#print axioms HodgePilot.StalkDetect.omegaSheaf.instAddCommGroupSections
+#print axioms HodgePilot.StalkDetect.sectionExtendV
+#print axioms HodgePilot.StalkDetect.sectionExtendV_apply_of_mem
+#print axioms HodgePilot.StalkDetect.analyticOnNhd_sectionExtendV
+#print axioms HodgePilot.StalkDetect.sectionOfAnalyticOnNhdV
+#print axioms HodgePilot.StalkDetect.sectionOfAnalyticOnNhdV_apply
+#print axioms HodgePilot.StalkDetect.sectionExtendV_map_eq
+#print axioms HodgePilot.StalkDetect.omegaPresheafAb
+#print axioms HodgePilot.StalkDetect.omegaSheafAb
+#print axioms HodgePilot.StalkDetect.omegaSheafAb_obj
+#print axioms HodgePilot.StalkDetect.FormSpace
+#print axioms HodgePilot.StalkDetect.formSheafAb
+#print axioms HodgePilot.StalkDetect.dSection
+#print axioms HodgePilot.StalkDetect.dSection_apply
+#print axioms HodgePilot.StalkDetect.dSection_add
+#print axioms HodgePilot.StalkDetect.dSection_map
+#print axioms HodgePilot.StalkDetect.extDeriv_const_eq_zero
+#print axioms HodgePilot.StalkDetect.dSection_dSection
+#print axioms HodgePilot.StalkDetect.dPresheafAb
+#print axioms HodgePilot.StalkDetect.dSheafForms
+#print axioms HodgePilot.StalkDetect.dSheafForms_comp_dSheafForms
+#print axioms HodgePilot.StalkDetect.holomorphicDeRhamComplexN
+#print axioms HodgePilot.StalkDetect.holomorphicDeRhamComplexN_X
+#print axioms HodgePilot.StalkDetect.holomorphicDeRhamComplexN_d
+#print axioms HodgePilot.StalkDetect.holomorphicDeRhamComplexN_d_zero_one
+#print axioms HodgePilot.StalkDetect.holomorphicDeRhamComplexZ
+#print axioms HodgePilot.StalkDetect.constFormSection
+#print axioms HodgePilot.StalkDetect.constFormSection_add
+#print axioms HodgePilot.StalkDetect.augmentPresheaf
+#print axioms HodgePilot.StalkDetect.augment
+#print axioms HodgePilot.StalkDetect.augment_homEquiv
+#print axioms HodgePilot.StalkDetect.sheafToPresheafAdditive
+#print axioms HodgePilot.StalkDetect.toSheafify_comp_augment
+#print axioms HodgePilot.StalkDetect.augmentPresheaf_comp_d
+#print axioms HodgePilot.StalkDetect.augment_comp_dSheafForms
+#print axioms HodgePilot.StalkDetect.augment_comp_d
+
+/-! Resolution campaign RA3+RA4: the one-variable resolution — the constant
+sheaf resolves by the holomorphic de Rham complex on opens of ℂ (stalkwise
+via disc primitives), with the induced identification of sheaf cohomology
+with holomorphic de Rham hypercohomology in dimension one. Everything is
+analytic-side-internal; no algebraic-analytic comparison is claimed. -/
+
+#print axioms HodgePilot.DiscResolution.comp_reindexZ_d_of_comp_d_eq_zero₀
+#print axioms HodgePilot.DiscResolution.singleZeroToReindexZ
+#print axioms HodgePilot.DiscResolution.singleZeroToReindexZ_f_zero
+#print axioms HodgePilot.DiscResolution.oneVec
+#print axioms HodgePilot.DiscResolution.pi_alt_fin1_eq
+#print axioms HodgePilot.DiscResolution.formSpace_apply_eq_zero
+#print axioms HodgePilot.DiscResolution.formSpace_subsingleton
+#print axioms HodgePilot.DiscResolution.exists_primitive_form_pi
+#print axioms HodgePilot.DiscResolution.const_of_extDeriv_eq_zero
+#print axioms HodgePilot.DiscResolution.isZero_formSheafAb_two
+#print axioms HodgePilot.DiscResolution.isZero_deRhamZ_X_two
+#print axioms HodgePilot.DiscResolution.isZero_deRhamZ_X_neg
+#print axioms HodgePilot.DiscResolution.stalk_augment_stalkConstIso_inv
+#print axioms HodgePilot.DiscResolution.stalk_augment_injective
+#print axioms HodgePilot.DiscResolution.stalk_exact_deg0
+#print axioms HodgePilot.DiscResolution.stalk_exact_deg1
+#print axioms HodgePilot.DiscResolution.resolutionMap
+#print axioms HodgePilot.DiscResolution.resolutionMap_f_zero
+#print axioms HodgePilot.DiscResolution.stalkReindex0
+#print axioms HodgePilot.DiscResolution.stalkReindex1
+#print axioms HodgePilot.DiscResolution.stalkSingle0
+#print axioms HodgePilot.DiscResolution.stalk_d_zero_one
+#print axioms HodgePilot.DiscResolution.stalk_resolutionMap_f_zero
+#print axioms HodgePilot.DiscResolution.quasiIso_stalk_resolutionMap
+#print axioms HodgePilot.DiscResolution.quasiIso_resolutionMap
+#print axioms HodgePilot.DiscResolution.analyticDeRhamEquiv
+#print axioms HodgePilot.DiscResolution.analyticDeRhamEquiv_apply
+
+/-! GAGA-campaign opener GG.S0+GG.S1: pullback exactness packaging and
+hypercohomology transport along π⁻¹ — the plumbing for a future constructed
+comparison morphism. Its iso-ness is not claimed anywhere. -/
+
+#print axioms HodgePilot.PullbackExact.pullbackPreservesFiniteLimits
+#print axioms HodgePilot.PullbackExact.pullbackPreservesFiniteColimits
+#print axioms HodgePilot.PullbackExact.pullbackAdditive
+#print axioms HodgePilot.PullbackExact.pullbackConstantSheafIso
+#print axioms HodgePilot.PullbackExact.pullbackConstantSheafObjIso
+#print axioms HodgePilot.PullbackExact.constHPullback
+#print axioms HodgePilot.PullbackExact.bettiMap
+#print axioms HodgePilot.PullbackExact.bettiMapC
+#print axioms HodgePilot.HyperPullback.mapStupidTruncF
+#print axioms HodgePilot.HyperPullback.mapStupidTruncF_eq
+#print axioms HodgePilot.HyperPullback.mapStupidTruncF_eq_zero
+#print axioms HodgePilot.HyperPullback.mapStupidTrunc
+#print axioms HodgePilot.HyperPullback.mapStupidTrunc_f
+#print axioms HodgePilot.HyperPullback.mapStupidTrunc_ι
+#print axioms HodgePilot.HyperPullback.mapBrutalTruncGE
+#print axioms HodgePilot.HyperPullback.mapBrutalTruncGE_ι
+#print axioms HodgePilot.HyperPullback.hyperHMapOf
+#print axioms HodgePilot.HyperPullback.hyperHMapOf_apply
+#print axioms HodgePilot.HyperPullback.hyperHMapOf_naturality
+#print axioms HodgePilot.HyperPullback.hyperHMapOf_hodgeFiltration_le
+#print axioms HodgePilot.HyperPullback.sheafPullbackFunctor
+#print axioms HodgePilot.HyperPullback.sheafPullbackFunctor_preservesFiniteLimits
+#print axioms HodgePilot.HyperPullback.sheafPullbackFunctor_preservesFiniteColimits
+#print axioms HodgePilot.HyperPullback.sheafPullbackFunctor_additive
+#print axioms HodgePilot.HyperPullback.sheafPullbackHyperHMap
+#print axioms HodgePilot.HyperPullback.sheafPullback_hodgeFiltration_le
+
+/-! Chern campaign CC-S1: functoriality of sheaf cohomology under
+continuous maps (cohomology pullback), consumed by three campaigns.
+Nothing about Chern classes. -/
+
+#print axioms HodgePilot.PullbackCohomology.pullbackAb
+#print axioms HodgePilot.PullbackCohomology.instPreservesFiniteLimitsPullbackAb
+#print axioms HodgePilot.PullbackCohomology.instIsLeftAdjointPullbackAb
+#print axioms HodgePilot.PullbackCohomology.instPreservesFiniteColimitsPullbackAb
+#print axioms HodgePilot.PullbackCohomology.instAdditivePushforwardAb
+#print axioms HodgePilot.PullbackCohomology.instAdditivePullbackAb
+#print axioms HodgePilot.PullbackCohomology.pushforwardSectionsIso
+#print axioms HodgePilot.PullbackCohomology.pullbackConstantSheafIso
+#print axioms HodgePilot.PullbackCohomology.pullbackConstIso
+#print axioms HodgePilot.PullbackCohomology.pullbackConstIso_naturality
+#print axioms HodgePilot.PullbackCohomology.pullbackZIso
+#print axioms HodgePilot.PullbackCohomology.pullbackH
+#print axioms HodgePilot.PullbackCohomology.pullbackH_apply
+#print axioms HodgePilot.PullbackCohomology.pullbackH_naturality
+#print axioms HodgePilot.PullbackCohomology.pullbackH_constMap_comm
+#print axioms HodgePilot.PullbackCohomology.bettiPullbackIsoQ
+#print axioms HodgePilot.PullbackCohomology.bettiPullbackIsoC
+#print axioms HodgePilot.PullbackCohomology.bettiMap
+#print axioms HodgePilot.PullbackCohomology.bettiMapC
+#print axioms HodgePilot.PullbackCohomology.bettiMap_zero
+#print axioms HodgePilot.PullbackCohomology.bettiMap_add
+#print axioms HodgePilot.PullbackCohomology.toComplexCoeffs_bettiMap
+#print axioms HodgePilot.PullbackCohomology.schemeBettiMap
+#print axioms HodgePilot.PullbackCohomology.analyticBettiMap
+#print axioms HodgePilot.PullbackCohomology.hyperHPullback
+#print axioms HodgePilot.PullbackCohomology.hyperHPullback_apply
+#print axioms HodgePilot.PullbackCohomology.hyperHPullback_naturality_aux
+#print axioms HodgePilot.PullbackCohomology.hyperHPullback_naturality
+#print axioms HodgePilot.PullbackCohomology.spaceHyperHPullback
+
+/-! Wall-1 charts S2: the slice-chart engine — partial homeomorphisms on
+the ℂ-points of a submersive presentation from the analytic inverse
+function theorem. No manifold instance, no dimension claims. -/
+
+#print axioms HodgePilot.SliceChart.apply_aeval
+#print axioms HodgePilot.SliceChart.eval_relation_ambient
+#print axioms HodgePilot.SliceChart.iftChart
+#print axioms HodgePilot.SliceChart.iftChart_coe
+#print axioms HodgePilot.SliceChart.mem_iftChart_source
+#print axioms HodgePilot.SliceChart.chartFun
+#print axioms HodgePilot.SliceChart.chartFun_apply
+#print axioms HodgePilot.SliceChart.iftChart_ambient
+#print axioms HodgePilot.SliceChart.chartSource
+#print axioms HodgePilot.SliceChart.mem_chartSource_iff
+#print axioms HodgePilot.SliceChart.mem_chartSource_self
+#print axioms HodgePilot.SliceChart.isOpen_chartSource
+#print axioms HodgePilot.SliceChart.chartTarget
+#print axioms HodgePilot.SliceChart.mem_chartTarget_iff
+#print axioms HodgePilot.SliceChart.isOpen_chartTarget
+#print axioms HodgePilot.SliceChart.chartInv
+#print axioms HodgePilot.SliceChart.symm_mem_range_ambient
+#print axioms HodgePilot.SliceChart.ambient_chartInv
+#print axioms HodgePilot.SliceChart.chartFun_mem_chartTarget
+#print axioms HodgePilot.SliceChart.chartInv_mem_chartSource
+#print axioms HodgePilot.SliceChart.chartInv_chartFun
+#print axioms HodgePilot.SliceChart.chartFun_chartInv
+#print axioms HodgePilot.SliceChart.continuous_chartFun
+#print axioms HodgePilot.SliceChart.continuousOn_chartInv
+#print axioms HodgePilot.SliceChart.sliceChartPartialEquiv
+#print axioms HodgePilot.SliceChart.sliceChart
+#print axioms HodgePilot.SliceChart.sliceChart_apply
+#print axioms HodgePilot.SliceChart.sliceChart_symm_apply
+#print axioms HodgePilot.SliceChart.sliceChart_source
+#print axioms HodgePilot.SliceChart.sliceChart_target
+#print axioms HodgePilot.SliceChart.mem_sliceChart_source
+#print axioms HodgePilot.SliceChart.ambient_sliceChart_symm
+#print axioms HodgePilot.SliceChart.analyticAt_iftChart_symm
+#print axioms HodgePilot.SliceChart.analyticAt_iftChart_symm_of_mem
+#print axioms HodgePilot.SliceChart.analyticAt_symm_section
+#print axioms HodgePilot.SliceChart.analyticAt_symm_section_of_mem
+#print axioms HodgePilot.SliceChart.analyticAt_eval_symm_section
+#print axioms HodgePilot.SliceChart.analyticAt_eval_symm_section_of_mem
+#print axioms HodgePilot.SliceChart.sliceChart_symm_apply_eq_eval
+#print axioms HodgePilot.SliceChart.analyticAt_sliceChart_symm_apply_center
+#print axioms HodgePilot.SliceChart.analyticAt_sliceChart_symm_apply
+#print axioms HodgePilot.SliceChart.sliceChartOfSubmersive
+#print axioms HodgePilot.SliceChart.sliceChartOfSubmersive_def
+#print axioms HodgePilot.SliceChart.mem_sliceChartOfSubmersive_source
+#print axioms HodgePilot.SliceChart.analyticAt_sliceChartOfSubmersive_symm_apply
+
+/-! Wall-2 stage 2: the first Chern class composite c₁ from H¹ of the units
+sheaf into the first Hodge-filtration step of de Rham hypercohomology. -/
+
+#print axioms HodgePilot.CycleClassOne.chernShape_comp_hyperHMap
+#print axioms HodgePilot.CycleClassOne.dlogSheaf
+#print axioms HodgePilot.CycleClassOne.dlogSheaf_hom
+#print axioms HodgePilot.CycleClassOne.dlogSheaf_app
+#print axioms HodgePilot.CycleClassOne.dlogSheaf_comp_d
+#print axioms HodgePilot.CycleClassOne.chernOneSingle
+#print axioms HodgePilot.CycleClassOne.chernOneSingleFull
+#print axioms HodgePilot.CycleClassOne.chernOneSingle_ι
+#print axioms HodgePilot.CycleClassOne.chernOneTrunc
+#print axioms HodgePilot.CycleClassOne.chernOne
+#print axioms HodgePilot.CycleClassOne.chernOne_apply
+#print axioms HodgePilot.CycleClassOne.chernOneFull
+#print axioms HodgePilot.CycleClassOne.chernOne_eq_full
+#print axioms HodgePilot.CycleClassOne.chernOne_mem_hodgeFiltrationDR
+#print axioms HodgePilot.CycleClassOne.range_chernOne_le
+#print axioms HodgePilot.CycleClassOne.chernOneF
+#print axioms HodgePilot.CycleClassOne.chernOneF_coe
+#print axioms HodgePilot.CycleClassOne.chernOneC
+#print axioms HodgePilot.CycleClassOne.chernOneC_mem_hodgeFiltrationDRC
+#print axioms HodgePilot.CycleClassOne.chernOneCF
+
+/-! Wall-1 Poincaré route P1 stage 1: polydisc/torus Cauchy integral
+formula material — the several-complex-variables opener. No Poincaré
+claims beyond the memo's stage-1 rung. -/
+
+#print axioms HodgePilot.PolydiscCauchy.polydisc
+#print axioms HodgePilot.PolydiscCauchy.closedPolydisc
+#print axioms HodgePilot.PolydiscCauchy.mem_polydisc
+#print axioms HodgePilot.PolydiscCauchy.mem_closedPolydisc
+#print axioms HodgePilot.PolydiscCauchy.polydisc_subset_closedPolydisc
+#print axioms HodgePilot.PolydiscCauchy.cons_mem_closedPolydisc
+#print axioms HodgePilot.PolydiscCauchy.continuous_torusMap
+#print axioms HodgePilot.PolydiscCauchy.norm_torusMap_apply_sub_center
+#print axioms HodgePilot.PolydiscCauchy.torusMap_mem_closedPolydisc
+#print axioms HodgePilot.PolydiscCauchy.torusMap_sub_ne_zero
+#print axioms HodgePilot.PolydiscCauchy.torusIntegrable_kernel_smul
+#print axioms HodgePilot.PolydiscCauchy.torusIntegral_sub_inv_smul
+#print axioms HodgePilot.PolydiscCauchy.torusIntegral_sub_inv_smul_of_subset
+#print axioms HodgePilot.PolydiscCauchy.torusIntegral_sub_inv_mul
+#print axioms HodgePilot.PolydiscCauchy.two_pi_I_pow_ne_zero
+#print axioms HodgePilot.PolydiscCauchy.inv_smul_torusIntegral_sub_inv
+#print axioms HodgePilot.PolydiscCauchy.torusIntegral_sub_inv_smul_center
