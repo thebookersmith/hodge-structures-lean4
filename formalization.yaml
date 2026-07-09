@@ -383,6 +383,16 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.Junction.deRhamJunctionAn"
+    file: "HodgePilot/Junction.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.Junction.junctionToBettiOfInputs"
+    file: "HodgePilot/Junction.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -442,7 +452,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 2080 declarations axiom-audited in CI (standard three
+    Kernel-checked; 2263 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
