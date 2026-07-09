@@ -56,6 +56,10 @@ import HodgePilot.DLog
 import HodgePilot.DeRhamSheaf
 import HodgePilot.CoeffGroupScheme
 import HodgePilot.ChartsStandardSmooth
+import HodgePilot.CoeffAnchors
+import HodgePilot.ComparisonAffine
+import HodgePilot.ChartsSmoothAffine
+import HodgePilot.Junction
 import HodgePilot.StalkDetect
 import HodgePilot.DiscResolution
 import HodgePilot.PullbackExact

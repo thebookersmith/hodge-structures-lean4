@@ -47,6 +47,10 @@ import HodgePilot.DLog
 import HodgePilot.DeRhamSheaf
 import HodgePilot.CoeffGroupScheme
 import HodgePilot.ChartsStandardSmooth
+import HodgePilot.CoeffAnchors
+import HodgePilot.ComparisonAffine
+import HodgePilot.ChartsSmoothAffine
+import HodgePilot.Junction
 import HodgePilot.StalkDetect
 import HodgePilot.DiscResolution
 import HodgePilot.PullbackExact
@@ -2352,3 +2356,207 @@ generated and kernel-verified by the main session. -/
 #print axioms HodgePilot.ChartsStandardSmooth.gmKappaEquiv
 #print axioms HodgePilot.ChartsStandardSmooth.instChartedSpaceGm
 #print axioms HodgePilot.ChartsStandardSmooth.instIsManifoldGm
+
+/-! Track B stage B6: anchor computations for the coefficient Hopf algebra —
+the trivial/unit anchor and the Tate anchor with its points group. No
+Mumford-Tate claim, no reconstruction. -/
+
+#print axioms HodgePilot.unitHodgeObj
+#print axioms HodgePilot.matrixCoeff_emptyWord
+#print axioms HodgePilot.unitPowIso
+#print axioms HodgePilot.dualUnitPowIso
+#print axioms HodgePilot.unitWordIso
+#print axioms HodgePilot.matrixCoeff_unitWord
+#print axioms HodgePilot.unit_counit_smul_one
+#print axioms HodgePilot.unitCoeffAlgHom_ext
+#print axioms HodgePilot.instSubsingletonUnitCoeffAlgHom
+#print axioms HodgePilot.instUniqueUnitCoeffAlgHom
+#print axioms HodgePilot.unitCoeffAlgEquiv
+#print axioms HodgePilot.unitCoeffAlgEquiv_apply
+#print axioms HodgePilot.unitCoeffAlgEquiv_symm_apply
+#print axioms HodgePilot.unitCoeffBialgEquiv
+#print axioms HodgePilot.unit_antipode_apply
+#print axioms HodgePilot.coeffPoints_unit_eq_one
+#print axioms HodgePilot.unitCoeffGroupScheme_points_subsingleton
+#print axioms HodgePilot.laurentEvalAlgHom
+#print axioms HodgePilot.laurentEvalAlgHom_apply
+#print axioms HodgePilot.laurentEvalAlgHom_T
+#print axioms HodgePilot.laurentUnit
+#print axioms HodgePilot.laurentUnit_val
+#print axioms HodgePilot.laurentUnit_inv
+#print axioms HodgePilot.algHom_laurent_T_zpow
+#print axioms HodgePilot.algHom_laurent_ext
+#print axioms HodgePilot.laurentPointsUnitsEquiv
+#print axioms HodgePilot.laurentPointsUnitsEquiv_apply
+#print axioms HodgePilot.laurentPointsUnitsEquiv_symm_apply
+#print axioms HodgePilot.laurentPointsUnitsEquiv_inv
+#print axioms HodgePilot.gmHopfObj
+#print axioms HodgePilot.gmGroupScheme
+#print axioms HodgePilot.gmGroupScheme_X
+#print axioms HodgePilot.gmGroupScheme_mul_unop_hom
+#print axioms HodgePilot.gmGroupScheme_one_unop_hom
+#print axioms HodgePilot.gmGroupScheme_inv_unop_hom
+#print axioms HodgePilot.inverse_gmGroupScheme
+#print axioms HodgePilot.gmPointsMulEquiv
+#print axioms HodgePilot.gmPointsMulEquiv_apply_val
+#print axioms HodgePilot.gmPointsFunctor
+#print axioms HodgePilot.gmPointsFunctor_obj
+
+/-! GAGA campaign stage 2: the model-space algebraic-to-analytic forms chain
+map and comparison-morphism assembly (repaired-forward salvage). Iso-ness of
+nothing is claimed. -/
+
+#print axioms HodgePilot.ComparisonAffine.wedge1
+#print axioms HodgePilot.ComparisonAffine.wedge1_add_left
+#print axioms HodgePilot.ComparisonAffine.wedge1_smul_left
+#print axioms HodgePilot.ComparisonAffine.wedge1_add_right
+#print axioms HodgePilot.ComparisonAffine.wedge1_smul_right
+#print axioms HodgePilot.ComparisonAffine.wedge1_zero_right
+#print axioms HodgePilot.ComparisonAffine.comp_smulRight_smulRight
+#print axioms HodgePilot.ComparisonAffine.wedge1_wedge1_self
+#print axioms HodgePilot.ComparisonAffine.wedge1_wedge1_anticomm
+#print axioms HodgePilot.ComparisonAffine.formOfTuple
+#print axioms HodgePilot.ComparisonAffine.formOfTuple_cons
+#print axioms HodgePilot.ComparisonAffine.formOfTuple_succ
+#print axioms HodgePilot.ComparisonAffine.formOfTuple_update_add
+#print axioms HodgePilot.ComparisonAffine.formOfTuple_update_smul
+#print axioms HodgePilot.ComparisonAffine.formOfTupleML
+#print axioms HodgePilot.ComparisonAffine.formOfTupleML_apply
+#print axioms HodgePilot.ComparisonAffine.wedge1_formOfTuple_eq_zero_of_mem
+#print axioms HodgePilot.ComparisonAffine.formOfTuple_eq_zero_of_eq
+#print axioms HodgePilot.ComparisonAffine.smul_compContinuousLinearMap
+#print axioms HodgePilot.ComparisonAffine.wedge1_compContinuousLinearMap
+#print axioms HodgePilot.ComparisonAffine.formOfTuple_compContinuousLinearMap
+#print axioms HodgePilot.ComparisonAffine.fderiv_eval
+#print axioms HodgePilot.ComparisonAffine.polyGrad_mul
+#print axioms HodgePilot.ComparisonAffine.polyGrad_algebraMap
+#print axioms HodgePilot.ComparisonAffine.Poly
+#print axioms HodgePilot.ComparisonAffine.FormFn
+#print axioms HodgePilot.ComparisonAffine.evRing
+#print axioms HodgePilot.ComparisonAffine.instModulePolyFormFn
+#print axioms HodgePilot.ComparisonAffine.poly_smul_apply
+#print axioms HodgePilot.ComparisonAffine.algForm
+#print axioms HodgePilot.ComparisonAffine.algForm_apply
+#print axioms HodgePilot.ComparisonAffine.algFormLin
+#print axioms HodgePilot.ComparisonAffine.algFormLin_apply
+#print axioms HodgePilot.ComparisonAffine.algForm_eq_sum
+#print axioms HodgePilot.ComparisonAffine.analyticOnNhd_algForm
+#print axioms HodgePilot.ComparisonAffine.preRealize
+#print axioms HodgePilot.ComparisonAffine.preRealize_single
+#print axioms HodgePilot.ComparisonAffine.polyGrad_comp_update
+#print axioms HodgePilot.ComparisonAffine.preRealize_eq_zero_of_mem_relSet
+#print axioms HodgePilot.ComparisonAffine.rel_le_ker_preRealize
+#print axioms HodgePilot.ComparisonAffine.drRealize
+#print axioms HodgePilot.ComparisonAffine.drRealize_mk
+#print axioms HodgePilot.ComparisonAffine.drRealize_mk_single
+#print axioms HodgePilot.ComparisonAffine.drRealize_gen
+#print axioms HodgePilot.ComparisonAffine.analyticOnNhd_drRealize
+#print axioms HodgePilot.ComparisonAffine.tailProjForm
+#print axioms HodgePilot.ComparisonAffine.coeffForm
+#print axioms HodgePilot.ComparisonAffine.extDeriv_coeffForm
+#print axioms HodgePilot.ComparisonAffine.evalPi
+#print axioms HodgePilot.ComparisonAffine.fderiv_evalPi
+#print axioms HodgePilot.ComparisonAffine.analyticAt_evalPi
+#print axioms HodgePilot.ComparisonAffine.algForm_eq_pullback
+#print axioms HodgePilot.ComparisonAffine.extDeriv_algForm
+#print axioms HodgePilot.ComparisonAffine.extDeriv_drRealize
+#print axioms HodgePilot.ComparisonAffine.anSite
+#print axioms HodgePilot.ComparisonAffine.realizeSection
+#print axioms HodgePilot.ComparisonAffine.realizeSection_val
+#print axioms HodgePilot.ComparisonAffine.realizeSection_add
+#print axioms HodgePilot.ComparisonAffine.comparisonPresheaf
+#print axioms HodgePilot.ComparisonAffine.comparisonSheaf
+#print axioms HodgePilot.ComparisonAffine.comparisonSheaf_homEquiv
+#print axioms HodgePilot.ComparisonAffine.dAb
+#print axioms HodgePilot.ComparisonAffine.dAb_comp_dAb
+#print axioms HodgePilot.ComparisonAffine.comparisonPresheaf_square
+#print axioms HodgePilot.ComparisonAffine.comparisonSheaf_square
+#print axioms HodgePilot.ComparisonAffine.algConstComplexN
+#print axioms HodgePilot.ComparisonAffine.algConstComplexN_X
+#print axioms HodgePilot.ComparisonAffine.algConstComplexN_d
+#print axioms HodgePilot.ComparisonAffine.comparisonChainMapN
+#print axioms HodgePilot.ComparisonAffine.comparisonChainMapN_f
+#print axioms HodgePilot.ComparisonAffine.algConstComplex
+#print axioms HodgePilot.ComparisonAffine.comparisonChainMap
+#print axioms HodgePilot.ComparisonAffine.hyperHMap_hodgeFiltration_le
+#print axioms HodgePilot.ComparisonAffine.comparisonHyperH
+#print axioms HodgePilot.ComparisonAffine.comparisonHyperH_hodgeFiltration_le
+
+/-! Wall-1 charts stage 4: manifold structure extended from standard-smooth
+presentations to smooth affine schemes. Relative-dimension phrasing only. -/
+
+#print axioms HodgePilot.ChartsSmoothAffine.exists_mul_pow_eq
+#print axioms HodgePilot.ChartsSmoothAffine.awayLift_apply_eq_mul_inv
+#print axioms HodgePilot.ChartsSmoothAffine.exists_mem_ne_zero
+#print axioms HodgePilot.ChartsSmoothAffine.reindexHomeomorph_symm_apply
+#print axioms HodgePilot.ChartsSmoothAffine.reindexHomeomorph_apply_symm_index
+#print axioms HodgePilot.ChartsSmoothAffine.analyticAt_reindexHomeomorph_symm
+#print axioms HodgePilot.ChartsSmoothAffine.analyticAt_finChart_symm_apply
+#print axioms HodgePilot.ChartsSmoothAffine.Patch
+#print axioms HodgePilot.ChartsSmoothAffine.Patch.Loc
+#print axioms HodgePilot.ChartsSmoothAffine.Patch.kappaEquiv
+#print axioms HodgePilot.ChartsSmoothAffine.Patch.ofIsStandardSmooth
+#print axioms HodgePilot.ChartsSmoothAffine.Patch.ofIsStandardSmooth_r
+#print axioms HodgePilot.ChartsSmoothAffine.patchEmb
+#print axioms HodgePilot.ChartsSmoothAffine.patchEmb_apply
+#print axioms HodgePilot.ChartsSmoothAffine.patchEmb_source
+#print axioms HodgePilot.ChartsSmoothAffine.patchEmb_target
+#print axioms HodgePilot.ChartsSmoothAffine.patchEmb_symm_apply
+#print axioms HodgePilot.ChartsSmoothAffine.patchChart
+#print axioms HodgePilot.ChartsSmoothAffine.patchChart_eq_trans
+#print axioms HodgePilot.ChartsSmoothAffine.patchChart_source_subset
+#print axioms HodgePilot.ChartsSmoothAffine.mem_patchChart_source
+#print axioms HodgePilot.ChartsSmoothAffine.patchChart_apply
+#print axioms HodgePilot.ChartsSmoothAffine.patchChart_symm_apply
+#print axioms HodgePilot.ChartsSmoothAffine.patchChart_target
+#print axioms HodgePilot.ChartsSmoothAffine.analyticAt_patchChart_symm_apply
+#print axioms HodgePilot.ChartsSmoothAffine.analyticAt_patchChart_trans
+#print axioms HodgePilot.ChartsSmoothAffine.PatchAssignment
+#print axioms HodgePilot.ChartsSmoothAffine.chartedSpaceSmoothAffine
+#print axioms HodgePilot.ChartsSmoothAffine.isManifold_smoothAffine
+#print axioms HodgePilot.ChartsSmoothAffine.patchAssignmentOfCover
+#print axioms HodgePilot.ChartsSmoothAffine.exists_cover_of_locally
+#print axioms HodgePilot.ChartsSmoothAffine.patchAssignmentOfLocally
+#print axioms HodgePilot.ChartsSmoothAffine.locally_of_isStandardSmoothOfRelativeDimension
+#print axioms HodgePilot.ChartsSmoothAffine.exists_chartedSpace_isManifold_of_locally
+#print axioms HodgePilot.ChartsSmoothAffine.locally_of_smoothOfRelativeDimension
+#print axioms HodgePilot.ChartsSmoothAffine.chartedSpaceSmoothAffineScheme
+#print axioms HodgePilot.ChartsSmoothAffine.isManifold_smoothAffineScheme
+#print axioms HodgePilot.ChartsSmoothAffine.exists_chartedSpace_isManifold_of_smoothOfRelativeDimension
+
+/-! The junction (RA5): a constructed additive morphism from space-side
+algebraic de Rham hypercohomology toward the cohomology of the analytic
+point-space — unconditional pullback leg plus the full comparison-map shape
+with its two missing inputs as named hypotheses. Iso-ness of nothing is
+claimed; no comparison theorem is stated, implied, or approached. -/
+
+#print axioms HodgePilot.Junction.evalMatrix
+#print axioms HodgePilot.Junction.evalMatrix_apply
+#print axioms HodgePilot.Junction.wedgeAlt
+#print axioms HodgePilot.Junction.wedgeAlt_apply
+#print axioms HodgePilot.Junction.wedgeAlt_norm_le
+#print axioms HodgePilot.Junction.wedge
+#print axioms HodgePilot.Junction.wedge_apply
+#print axioms HodgePilot.Junction.wedge_norm_le
+#print axioms HodgePilot.Junction.evalMatrix_update
+#print axioms HodgePilot.Junction.wedge_update_add
+#print axioms HodgePilot.Junction.wedge_update_smul
+#print axioms HodgePilot.Junction.wedgeMultilinear
+#print axioms HodgePilot.Junction.wedgeMultilinear_apply
+#print axioms HodgePilot.Junction.wedgeMultilinear_norm_le
+#print axioms HodgePilot.Junction.wedgeCMM
+#print axioms HodgePilot.Junction.wedgeCMM_apply
+#print axioms HodgePilot.Junction.analyticOnNhd_wedge
+#print axioms HodgePilot.Junction.pushforwardAb
+#print axioms HodgePilot.Junction.instAdditivePushforwardAb
+#print axioms HodgePilot.Junction.pullbackPushforwardAdj
+#print axioms HodgePilot.Junction.counitComplexMap
+#print axioms HodgePilot.Junction.counitComplexMap_f
+#print axioms HodgePilot.Junction.junctionHyperH
+#print axioms HodgePilot.Junction.junctionHyperH_apply
+#print axioms HodgePilot.Junction.deRhamJunction
+#print axioms HodgePilot.Junction.deRhamJunctionPullback
+#print axioms HodgePilot.Junction.analyticToZariskiHom
+#print axioms HodgePilot.Junction.deRhamJunctionPullbackAn
+#print axioms HodgePilot.Junction.deRhamJunctionAn
+#print axioms HodgePilot.Junction.junctionToBettiOfInputs
