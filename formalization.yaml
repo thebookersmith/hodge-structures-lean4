@@ -114,7 +114,11 @@ status:
     and H⁰ of a polynomial algebra computed (affine ring-level theory
     only; the naive filtration is degenerate at this level and no Hodge
     filtration content, comparison theorem, or Hodge decomposition is
-    claimed). Toward the two sides of a future Betti–de Rham comparison:
+    claimed). The affine group scheme associated to the coefficient Hopf
+    algebra, with its functor of points (points in a commutative ℚ-algebra
+    form a group under convolution, functorially — no Mumford–Tate claim
+    and no reconstruction theorem). Toward the two sides of a future
+    Betti–de Rham comparison:
     singular cohomology with rational coefficients as a contravariant,
     homotopy-invariant functor on topological spaces (obtained by
     ℚ-dualizing the singular chain complex, with its naturality package),
@@ -128,11 +132,24 @@ status:
     filtration by brutal truncation and exactness at the middle term of a
     termwise short exact sequence (the filtration carries the naive/brutal
     qualifier; no Hodge-theoretic content, degeneration, or comparison is
-    claimed for it). Not yet formalized: a Tannaka reconstruction/duality
-    theorem (no such claim is made), Fulton Prop. 1.4 (stated as an
-    explicit unproved proposition), variations of Hodge structure, any
-    Hodge structure on a cohomology theory, the scheme-level de Rham
-    hypercohomology, and any comparison or degeneration theorem.
+    claimed for it). The de Rham sheaf complex of a scheme (sheaf condition
+    proved via the localization theorem) with scheme-level de Rham
+    hypercohomology and its filtration by brutal truncation — so that both
+    sides of the Betti–de Rham comparison now exist as constructed objects;
+    the comparison map itself is NOT constructed and no comparison theorem
+    is claimed. Toward the analytic side: the holomorphic structure sheaf
+    and holomorphic differential forms (d ∘ d = 0), with the one-variable
+    disc Poincaré lemma (existence of primitives — nothing beyond dimension
+    one); the Fréchet calculus of polynomial maps identifying the analytic
+    derivative with the algebraic Jacobian of a submersive presentation at
+    ℂ-points (no manifold or chart structure claimed). Toward a p = 1 cycle
+    class map: the logarithmic differential as a morphism into the de Rham
+    complex at presheaf level (no cycle class map claimed). Not yet
+    formalized: a Tannaka reconstruction/duality theorem (no such claim is
+    made), Fulton Prop. 1.4 (stated as an explicit unproved proposition),
+    variations of Hodge structure, any Hodge structure on a cohomology
+    theory, any comparison or degeneration theorem, and any cycle class
+    map into cohomology.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -297,6 +314,36 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.DeRhamSheaf.hyperHdR"
+    file: "HodgePilot/DeRhamSheaf.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.DeRhamSheaf.hodgeFiltrationDR"
+    file: "HodgePilot/DeRhamSheaf.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.JacobianBridge.hasStrictFDerivAt_extendedMap_equiv"
+    file: "HodgePilot/JacobianBridge.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.exists_primitive_form"
+    file: "HodgePilot/HolomorphicSheaf.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.DLog.dlogSite"
+    file: "HodgePilot/DLog.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.coeffPointsFunctor"
+    file: "HodgePilot/CoeffGroupScheme.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -356,7 +403,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 1612 declarations axiom-audited in CI (standard three
+    Kernel-checked; 1826 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
