@@ -452,8 +452,11 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 2263 declarations axiom-audited in CI (standard three
+    Kernel-checked; 2284 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
+    and Linux CI; the alignment table below is complete through the modules
+    of 2026-07-08 and is being extended to the 2026-07-09 modules (the
+    per-declaration main_results list is current through Junction).
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
     Lean 4"). Challenge.lean (imports Mathlib only; sorry placeholders) and

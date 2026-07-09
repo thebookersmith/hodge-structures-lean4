@@ -218,11 +218,24 @@ structure `ℤ(m)` (`zTate`).
 Everything described above compiles against the Mathlib revision pinned in
 `lake-manifest.json`, is imported by the root `HodgePilot.lean` module, and
 is checked by `HodgePilot/Tier4.lean`'s axiom audit (see
-[AI disclosure](#ai-disclosure)). This is a pilot: the definitions are
-usable, the examples are nontrivial (and polarized), and the filtration
-structure theorems are proved in both directions, but the library does not
-yet cover tensor/Hom operations on Hodge structures or the Hodge–Riemann
-relations beyond the definition and examples. See [Roadmap](#roadmap).
+[AI disclosure](#ai-disclosure)).
+
+**Scope note (2026-07-09):** this README's prose sections describe the
+original pilot layer (the pure-Hodge-structure definitions, filtration
+equivalence, and polarizations) and have not yet been expanded to cover the
+library's later growth. As of 2026-07-09 the library contains **2,284
+kernel-audited declarations across ~70 files** — including tensor/dual/Hom
+and full rigid symmetric monoidal + abelian structure, the ingredients of a
+neutral Tannakian category as bundled instances, comodule categories and a
+coefficient Hopf algebra with its affine group scheme, algebraic cycles and
+Chow groups, algebraic and sheaf-level de Rham cohomology with its (brutal)
+filtration, singular and constant-sheaf cohomology on analytic point-spaces,
+a complex-manifold structure on the ℂ-points of smooth affine presentations,
+a first Chern class map into de Rham hypercohomology, and a constructed
+(iso-ness not claimed) comparison morphism between the de Rham and analytic
+sides. The authoritative, per-claim scope statement is
+[`formalization.yaml`](formalization.yaml); the raw kernel-audit witnesses
+are in [`audit/`](audit/). A full README rewrite is queued.
 
 ## Building
 
