@@ -46,6 +46,7 @@ import HodgePilot.HolomorphicSheaf
 import HodgePilot.DLog
 import HodgePilot.DeRhamSheaf
 import HodgePilot.CoeffGroupScheme
+import HodgePilot.ChartsStandardSmooth
 import HodgePilot.StalkDetect
 import HodgePilot.DiscResolution
 import HodgePilot.PullbackExact
@@ -2311,3 +2312,43 @@ claims beyond the memo's stage-1 rung. -/
 #print axioms HodgePilot.PolydiscCauchy.two_pi_I_pow_ne_zero
 #print axioms HodgePilot.PolydiscCauchy.inv_smul_torusIntegral_sub_inv
 #print axioms HodgePilot.PolydiscCauchy.torusIntegral_sub_inv_smul_center
+
+/-! Wall-1 charts S3 — the manifold flag: the analytic space of C-points of a
+smooth affine presentation is a complex manifold (bundled IsManifold omega
+instance), with the dimension-model atlas and the affine-space and G_m
+anchors. Relative dimension = number of generators minus relations; no
+Krull-dimension claim. Recovered from budget-cutoff salvage; audit lines
+generated and kernel-verified by the main session. -/
+
+#print axioms HodgePilot.ChartsStandardSmooth.nat_card_kappa
+#print axioms HodgePilot.ChartsStandardSmooth.kappaEquivFin
+#print axioms HodgePilot.ChartsStandardSmooth.reindexHomeomorph
+#print axioms HodgePilot.ChartsStandardSmooth.finChart
+#print axioms HodgePilot.ChartsStandardSmooth.finChart_apply
+#print axioms HodgePilot.ChartsStandardSmooth.finChart_symm_apply
+#print axioms HodgePilot.ChartsStandardSmooth.finChart_source
+#print axioms HodgePilot.ChartsStandardSmooth.finChart_target
+#print axioms HodgePilot.ChartsStandardSmooth.mem_finChart_source
+#print axioms HodgePilot.ChartsStandardSmooth.mem_finChart_target
+#print axioms HodgePilot.ChartsStandardSmooth.finChart_apply_symm
+#print axioms HodgePilot.ChartsStandardSmooth.chartedSpaceCPoints
+#print axioms HodgePilot.ChartsStandardSmooth.mem_atlas_chartedSpaceCPoints
+#print axioms HodgePilot.ChartsStandardSmooth.isManifold_cpoints
+#print axioms HodgePilot.ChartsStandardSmooth.chartedSpaceCPointsDimension
+#print axioms HodgePilot.ChartsStandardSmooth.isManifold_cpoints_dimension
+#print axioms HodgePilot.ChartsStandardSmooth.affinePresentation
+#print axioms HodgePilot.ChartsStandardSmooth.affinePresentation_dimension
+#print axioms HodgePilot.ChartsStandardSmooth.affineKappaEquiv
+#print axioms HodgePilot.ChartsStandardSmooth.instChartedSpaceAffine
+#print axioms HodgePilot.ChartsStandardSmooth.instIsManifoldAffine
+#print axioms HodgePilot.ChartsStandardSmooth.gmRelation
+#print axioms HodgePilot.ChartsStandardSmooth.GmRing
+#print axioms HodgePilot.ChartsStandardSmooth.gmPre
+#print axioms HodgePilot.ChartsStandardSmooth.gmPre_jacobiMatrix
+#print axioms HodgePilot.ChartsStandardSmooth.gmPre_jacobian
+#print axioms HodgePilot.ChartsStandardSmooth.isUnit_gmPre_jacobian
+#print axioms HodgePilot.ChartsStandardSmooth.gmPresentation
+#print axioms HodgePilot.ChartsStandardSmooth.gmPresentation_dimension
+#print axioms HodgePilot.ChartsStandardSmooth.gmKappaEquiv
+#print axioms HodgePilot.ChartsStandardSmooth.instChartedSpaceGm
+#print axioms HodgePilot.ChartsStandardSmooth.instIsManifoldGm

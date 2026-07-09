@@ -55,6 +55,7 @@ import HodgePilot.HolomorphicSheaf
 import HodgePilot.DLog
 import HodgePilot.DeRhamSheaf
 import HodgePilot.CoeffGroupScheme
+import HodgePilot.ChartsStandardSmooth
 import HodgePilot.StalkDetect
 import HodgePilot.DiscResolution
 import HodgePilot.PullbackExact
