@@ -47,6 +47,7 @@ import HodgePilot.DLog
 import HodgePilot.DeRhamSheaf
 import HodgePilot.CoeffGroupScheme
 import HodgePilot.ChartsStandardSmooth
+import HodgePilot.PolydiscCauchy2
 import HodgePilot.CoeffAnchors
 import HodgePilot.ComparisonAffine
 import HodgePilot.ChartsSmoothAffine
@@ -2560,3 +2561,29 @@ claimed; no comparison theorem is stated, implied, or approached. -/
 #print axioms HodgePilot.Junction.deRhamJunctionPullbackAn
 #print axioms HodgePilot.Junction.deRhamJunctionAn
 #print axioms HodgePilot.Junction.junctionToBettiOfInputs
+
+/-! Wall-1 Poincaré route P1 stage 2: several-complex-variables campaign
+continuation (polydisc Cauchy material). No Poincaré claims beyond the
+memo's stage-2 rung; no comparison of any kind. -/
+
+#print axioms HodgePilot.PolydiscCauchy.summable_prod_pow_of_lt_one
+#print axioms HodgePilot.PolydiscCauchy.hasSum_prod_geometric_of_norm_lt_one
+#print axioms HodgePilot.PolydiscCauchy.hasSum_cauchyKernel
+#print axioms HodgePilot.PolydiscCauchy.isCompact_closedPolydisc
+#print axioms HodgePilot.PolydiscCauchy.torusIntegrable_pow_kernel_smul
+#print axioms HodgePilot.PolydiscCauchy.cauchyCoeff
+#print axioms HodgePilot.PolydiscCauchy.norm_two_pi_I
+#print axioms HodgePilot.PolydiscCauchy.norm_cauchyCoeff_le
+#print axioms HodgePilot.PolydiscCauchy.hasSum_torusIntegral_pow_kernel_smul
+#print axioms HodgePilot.PolydiscCauchy.hasSum_cauchyCoeff_smul
+#print axioms HodgePilot.PolydiscCauchy.monomialCM
+#print axioms HodgePilot.PolydiscCauchy.monomialCM_apply_diag
+#print axioms HodgePilot.PolydiscCauchy.norm_monomialCM_le
+#print axioms HodgePilot.PolydiscCauchy.polydiscSeries
+#print axioms HodgePilot.PolydiscCauchy.polydiscSeries_apply_diag
+#print axioms HodgePilot.PolydiscCauchy.hasSum_polydiscSeries_fiber
+#print axioms HodgePilot.PolydiscCauchy.le_radius_polydiscSeries
+#print axioms HodgePilot.PolydiscCauchy.hasFPowerSeriesOnBall_polydiscSeries
+#print axioms HodgePilot.PolydiscCauchy.analyticAt_of_differentiableOn_closedPolydisc
+#print axioms HodgePilot.PolydiscCauchy.analyticAt_of_mem_polydisc
+#print axioms HodgePilot.PolydiscCauchy.analyticOnNhd_polydisc

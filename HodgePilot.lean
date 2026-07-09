@@ -56,6 +56,7 @@ import HodgePilot.DLog
 import HodgePilot.DeRhamSheaf
 import HodgePilot.CoeffGroupScheme
 import HodgePilot.ChartsStandardSmooth
+import HodgePilot.PolydiscCauchy2
 import HodgePilot.CoeffAnchors
 import HodgePilot.ComparisonAffine
 import HodgePilot.ChartsSmoothAffine
