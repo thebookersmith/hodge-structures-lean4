@@ -144,12 +144,27 @@ status:
     derivative with the algebraic Jacobian of a submersive presentation at
     ℂ-points (no manifold or chart structure claimed). Toward a p = 1 cycle
     class map: the logarithmic differential as a morphism into the de Rham
-    complex at presheaf level (no cycle class map claimed). Not yet
-    formalized: a Tannaka reconstruction/duality theorem (no such claim is
-    made), Fulton Prop. 1.4 (stated as an explicit unproved proposition),
+    complex at presheaf level, and on top of it a first Chern class map
+    from H¹ of the units sheaf into the first Hodge-filtration step of
+    scheme-level de Rham hypercohomology (kernel-verified membership in
+    F¹) — to our knowledge the first map of cycle-class kind into a
+    cohomology theory in a proof assistant; no identification with the
+    Picard group or the Chow group is claimed. In dimension one, the
+    constant sheaf ℂ is proved to resolve by the holomorphic de Rham
+    complex on opens of ℂ, identifying sheaf cohomology with holomorphic
+    de Rham hypercohomology there (analytic-side-internal; no
+    algebraic-analytic comparison). Slice charts on the ℂ-points of a
+    submersive presentation via the analytic inverse function theorem (no
+    manifold instance yet), quasi-isomorphism stalk-detection packaging,
+    cohomology pullback functoriality, hypercohomology transport along
+    topological pullback, and polydisc/torus Cauchy-integral material
+    toward several-complex-variables theory. Not yet formalized: a
+    Tannaka reconstruction/duality theorem (no such claim is made),
+    Fulton Prop. 1.4 (stated as an explicit unproved proposition),
     variations of Hodge structure, any Hodge structure on a cohomology
-    theory, any comparison or degeneration theorem, and any cycle class
-    map into cohomology.
+    theory, any algebraic-analytic comparison or degeneration theorem,
+    the Picard/Chow identification of the c₁ source, and the Poincaré
+    lemma beyond dimension one.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -344,6 +359,21 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.CycleClassOne.chernOneF"
+    file: "HodgePilot/CycleClassOne.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.DiscResolution.analyticDeRhamEquiv"
+    file: "HodgePilot/DiscResolution.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.SliceChart.sliceChartOfSubmersive"
+    file: "HodgePilot/SliceChart.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -403,7 +433,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 1826 declarations axiom-audited in CI (standard three
+    Kernel-checked; 2048 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
