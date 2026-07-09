@@ -37,6 +37,10 @@ import HodgePilot.SingularCohomology
 import HodgePilot.Betti
 import HodgePilot.Hyper
 import HodgePilot.CoeffHopf
+import HodgePilot.DeRhamPresheaf
+import HodgePilot.DeRhamLocalize
+import HodgePilot.AnalyticGlue
+import HodgePilot.CoeffAntipode
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -1559,3 +1563,236 @@ No Hopf algebra (antipode is the next stage) and no reconstruction claimed. -/
 #print axioms HodgePilot.coeffComul_mtUnit
 #print axioms HodgePilot.mtBialgObj
 #print axioms HodgePilot.mtCommBialgObj
+
+/-! Comparison campaign S4(i): the de Rham presheaf on the small affine
+Zariski site — ring-theoretic restriction maps, differential as presheaf
+morphism, both complex assemblies, localization-shape interfaces. No sheaf
+condition, no cohomology, no filtration claimed. -/
+
+#print axioms HodgePilot.DeRhamPresheaf.Sec
+#print axioms HodgePilot.DeRhamPresheaf.instCommRingSec
+#print axioms HodgePilot.DeRhamPresheaf.instAlgebraSec
+#print axioms HodgePilot.DeRhamPresheaf.algebraMap_sec
+#print axioms HodgePilot.DeRhamPresheaf.res
+#print axioms HodgePilot.DeRhamPresheaf.res_toRingHom
+#print axioms HodgePilot.DeRhamPresheaf.res_apply
+#print axioms HodgePilot.DeRhamPresheaf.res_id
+#print axioms HodgePilot.DeRhamPresheaf.res_comp
+#print axioms HodgePilot.DeRhamPresheaf.presheafOpens
+#print axioms HodgePilot.DeRhamPresheaf.presheafOpens_obj
+#print axioms HodgePilot.DeRhamPresheaf.presheafOpens_map
+#print axioms HodgePilot.DeRhamPresheaf.presheafOpens_map_homOfLE
+#print axioms HodgePilot.DeRhamPresheaf.dOpens
+#print axioms HodgePilot.DeRhamPresheaf.dOpens_app
+#print axioms HodgePilot.DeRhamPresheaf.dOpens_comp_dOpens
+#print axioms HodgePilot.DeRhamPresheaf.complexOpens
+#print axioms HodgePilot.DeRhamPresheaf.complexOpens_X
+#print axioms HodgePilot.DeRhamPresheaf.complexOpens_d
+#print axioms HodgePilot.DeRhamPresheaf.presheafSite
+#print axioms HodgePilot.DeRhamPresheaf.presheafSite_obj
+#print axioms HodgePilot.DeRhamPresheaf.presheafSite_map
+#print axioms HodgePilot.DeRhamPresheaf.presheafSite_map_basicOpen
+#print axioms HodgePilot.DeRhamPresheaf.dSite
+#print axioms HodgePilot.DeRhamPresheaf.dSite_app
+#print axioms HodgePilot.DeRhamPresheaf.dSite_comp_dSite
+#print axioms HodgePilot.DeRhamPresheaf.complexSite
+#print axioms HodgePilot.DeRhamPresheaf.complexSite_X
+#print axioms HodgePilot.DeRhamPresheaf.complexSite_d
+#print axioms HodgePilot.DeRhamPresheaf.complexFunctorOpens
+#print axioms HodgePilot.DeRhamPresheaf.complexFunctorOpens_obj
+#print axioms HodgePilot.DeRhamPresheaf.complexFunctorOpens_map
+#print axioms HodgePilot.DeRhamPresheaf.complexFunctorOpens_obj_X
+#print axioms HodgePilot.DeRhamPresheaf.complexFunctorOpens_map_f
+#print axioms HodgePilot.DeRhamPresheaf.complexFunctorOpens_obj_d
+#print axioms HodgePilot.DeRhamPresheaf.complexFunctorSite
+#print axioms HodgePilot.DeRhamPresheaf.complexFunctorSite_obj
+#print axioms HodgePilot.DeRhamPresheaf.complexFunctorSite_map
+#print axioms HodgePilot.DeRhamPresheaf.resAlgebra
+#print axioms HodgePilot.DeRhamPresheaf.resAlgebra_algebraMap
+#print axioms HodgePilot.DeRhamPresheaf.isLocalization_away
+#print axioms HodgePilot.DeRhamPresheaf.isLocalization_away_site
+#print axioms HodgePilot.DeRhamPresheaf.structureRingHom
+#print axioms HodgePilot.DeRhamPresheaf.cRingHom
+#print axioms HodgePilot.DeRhamPresheaf.presheafSiteC
+#print axioms HodgePilot.DeRhamPresheaf.complexSiteC
+
+/-! Comparison campaign S4(ii): localization of the algebraic de Rham
+complex — IsLocalizedModule for the canonical map at every degree, with the
+linear equivalence to the localized module. -/
+
+#print axioms HodgePilot.DeRham.locMapFree
+#print axioms HodgePilot.DeRham.locMapFree_mem_rel
+#print axioms HodgePilot.DeRham.locMap
+#print axioms HodgePilot.DeRham.locMap_mk_single
+#print axioms HodgePilot.DeRham.locMap_gen
+#print axioms HodgePilot.DeRham.locMap_eq_map
+#print axioms HodgePilot.DeRham.d_locMap
+#print axioms HodgePilot.DeRham.isUnit_powers_end
+#print axioms HodgePilot.DeRham.drOneEquiv_symm_D
+#print axioms HodgePilot.DeRham.fin_one_tuple_eq
+#print axioms HodgePilot.DeRham.locMap_one_eq
+#print axioms HodgePilot.DeRham.locMap_one_isLocalizedModule
+#print axioms HodgePilot.DeRham.imageSpan
+#print axioms HodgePilot.DeRham.gen_mem_imageSpan_aux
+#print axioms HodgePilot.DeRham.gen_mem_imageSpan
+#print axioms HodgePilot.DeRham.imageSpan_eq_top
+#print axioms HodgePilot.DeRham.exists_smul_eq_locMap
+#print axioms HodgePilot.DeRham.locMap_surj
+#print axioms HodgePilot.DeRham.wedgeInnerFree
+#print axioms HodgePilot.DeRham.wedgeInnerFree_single
+#print axioms HodgePilot.DeRham.rel_le_ker_wedgeInnerFree
+#print axioms HodgePilot.DeRham.wedgeInner
+#print axioms HodgePilot.DeRham.wedgeInner_mk_single
+#print axioms HodgePilot.DeRham.wedgeInner_add
+#print axioms HodgePilot.DeRham.wedgeInner_mul
+#print axioms HodgePilot.DeRham.wedgeInner_algebraMap
+#print axioms HodgePilot.DeRham.wedgeFree
+#print axioms HodgePilot.DeRham.wedgeFree_single
+#print axioms HodgePilot.DeRham.rel_le_ker_wedgeFree
+#print axioms HodgePilot.DeRham.wedgeP
+#print axioms HodgePilot.DeRham.wedgeP_mk_single
+#print axioms HodgePilot.DeRham.wedgeP_gen
+#print axioms HodgePilot.DeRham.fin_one_update_eq
+#print axioms HodgePilot.DeRham.wedgeP_one_flip
+#print axioms HodgePilot.DeRham.wedgeP_one_swap
+#print axioms HodgePilot.DeRham.wedgeP_one_self
+#print axioms HodgePilot.DeRham.gen_cons_cons_add_eq_zero
+#print axioms HodgePilot.DeRham.gen_cons_cons_self
+#print axioms HodgePilot.DeRham.wedgeP_wedgeP_add_eq_zero
+#print axioms HodgePilot.DeRham.wedgeP_wedgeP_self
+#print axioms HodgePilot.DeRham.smul_cancel_of_unit
+#print axioms HodgePilot.DeRham.gen1f
+#print axioms HodgePilot.DeRham.update_fin_one_const
+#print axioms HodgePilot.DeRham.gen1f_add
+#print axioms HodgePilot.DeRham.gen1f_mul
+#print axioms HodgePilot.DeRham.gen1f_algebraMap
+#print axioms HodgePilot.DeRham.locMap_gen_one
+#print axioms HodgePilot.DeRham.wedgeLocMixedHom
+#print axioms HodgePilot.DeRham.wedgeLocMixed0
+#print axioms HodgePilot.DeRham.wedgeLocMixed
+#print axioms HodgePilot.DeRham.wedgeLocMixed_locMap
+#print axioms HodgePilot.DeRham.wedgeLocMixed_add_eq_zero
+#print axioms HodgePilot.DeRham.wedgeLocMixed_self
+#print axioms HodgePilot.DeRham.retractVal
+#print axioms HodgePilot.DeRham.retractVal_zero
+#print axioms HodgePilot.DeRham.retractVal_succ
+#print axioms HodgePilot.DeRham.retractVal_update_add
+#print axioms HodgePilot.DeRham.retractVal_update_mul
+#print axioms HodgePilot.DeRham.retractVal_update_algebraMap
+#print axioms HodgePilot.DeRham.retractVal_wedge_eq_zero
+#print axioms HodgePilot.DeRham.retractVal_eq_zero
+#print axioms HodgePilot.DeRham.retractVal_algebraMap_tuple
+#print axioms HodgePilot.DeRham.retractFree
+#print axioms HodgePilot.DeRham.retractFree_single
+#print axioms HodgePilot.DeRham.rel_le_ker_retractFree
+#print axioms HodgePilot.DeRham.retract
+#print axioms HodgePilot.DeRham.retract_mk_single
+#print axioms HodgePilot.DeRham.retract_comp
+#print axioms HodgePilot.DeRham.locMap_exists_of_eq
+#print axioms HodgePilot.DeRham.locMap_isLocalizedModule
+#print axioms HodgePilot.DeRham.drLocEquiv
+#print axioms HodgePilot.DeRham.drLocEquiv_mk_one
+
+/-! Analytification stage 3: the analytic topology on the scheme-theoretic
+ℂ-points of a scheme, by the cover-free final-topology route, agreeing with
+the affine construction on affine opens. -/
+
+#print axioms HodgePilot.Analytic.awayRes
+#print axioms HodgePilot.Analytic.awayRes_apply
+#print axioms HodgePilot.Analytic.awayRes_ne_zero
+#print axioms HodgePilot.Analytic.isUnit_apply_powers
+#print axioms HodgePilot.Analytic.awayLift
+#print axioms HodgePilot.Analytic.awayLift_algebraMap
+#print axioms HodgePilot.Analytic.awayRes_awayLift
+#print axioms HodgePilot.Analytic.awayEquiv
+#print axioms HodgePilot.Analytic.continuous_awayRes
+#print axioms HodgePilot.Analytic.continuous_awayEquiv
+#print axioms HodgePilot.Analytic.continuous_awayLift
+#print axioms HodgePilot.Analytic.awayHomeomorph
+#print axioms HodgePilot.Analytic.awayRes_eq_val_comp
+#print axioms HodgePilot.Analytic.isOpenEmbedding_awayRes
+#print axioms HodgePilot.Analytic.range_awayRes
+#print axioms HodgePilot.Analytic.algHomOfSpecHom
+#print axioms HodgePilot.Analytic.SpecMap_algHomOfSpecHom
+#print axioms HodgePilot.Analytic.SPoints
+#print axioms HodgePilot.Analytic.probe
+#print axioms HodgePilot.Analytic.probe_coe
+#print axioms HodgePilot.Analytic.Chart
+#print axioms HodgePilot.Analytic.instTopSPoints
+#print axioms HodgePilot.Analytic.topSPoints_eq
+#print axioms HodgePilot.Analytic.continuous_probeChart
+#print axioms HodgePilot.Analytic.continuous_of_probeCharts
+#print axioms HodgePilot.Analytic.isOpen_SPoints_iff
+#print axioms HodgePilot.Analytic.injective_probeChart
+#print axioms HodgePilot.Analytic.bridge_eq_probe_id
+#print axioms HodgePilot.Analytic.continuous_bridge
+#print axioms HodgePilot.Analytic.continuous_bridge_symm
+#print axioms HodgePilot.Analytic.affineSPointsHomeomorph
+#print axioms HodgePilot.Analytic.affineOpenChart
+#print axioms HodgePilot.Analytic.exists_chart_mem
+#print axioms HodgePilot.Analytic.mem_basicOpen_toZariski
+#print axioms HodgePilot.Analytic.exists_away_factor
+#print axioms HodgePilot.Analytic.continuous_probe
+#print axioms HodgePilot.Analytic.toSpace
+#print axioms HodgePilot.Analytic.toSpace_probe
+#print axioms HodgePilot.Analytic.continuous_toSpace
+#print axioms HodgePilot.Analytic.isOpenMap_probeChart
+#print axioms HodgePilot.Analytic.isOpenEmbedding_probeChart
+#print axioms HodgePilot.Analytic.mapSPoints
+#print axioms HodgePilot.Analytic.continuous_mapSPoints
+#print axioms HodgePilot.Analytic.mapSPoints_id
+#print axioms HodgePilot.Analytic.mapSPoints_comp
+#print axioms HodgePilot.Analytic.sPointsEquivClosedPoints
+
+/-! Reconstruction stage 4.5: the antipode on the coefficient bialgebra via
+duality of Hodge structures — the coefficient Hopf algebra. No group scheme
+and no reconstruction claimed. -/
+
+#print axioms HodgePilot.HodgeStructCat.leftUnitor_inv_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.rightUnitor_inv_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.dualEval_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.dualCoeval_toLinearMap
+#print axioms HodgePilot.HodgeStructCat.rightAdjointMate_toLinearMap
+#print axioms HodgePilot.CoeffAntipodeData
+#print axioms HodgePilot.CoeffAntipodeData.mk
+#print axioms HodgePilot.CoeffAntipodeData.inv
+#print axioms HodgePilot.CoeffAntipodeData.dualAt
+#print axioms HodgePilot.CoeffAntipodeData.dualInv
+#print axioms HodgePilot.CoeffAntipodeData.dualInv_dualAt
+#print axioms HodgePilot.CoeffAntipodeData.dualAt_dualInv
+#print axioms HodgePilot.CoeffAntipodeData.transposeMor
+#print axioms HodgePilot.CoeffAntipodeData.transpose_dual
+#print axioms HodgePilot.CoeffAntipodeData.evalMor
+#print axioms HodgePilot.CoeffAntipodeData.eval_concat
+#print axioms HodgePilot.CoeffAntipodeData.coevalMor
+#print axioms HodgePilot.CoeffAntipodeData.coeval_unitVec
+#print axioms HodgePilot.CoeffAntipodeData.antipodeAux
+#print axioms HodgePilot.CoeffAntipodeData.antipodeAux_tmul
+#print axioms HodgePilot.CoeffAntipodeData.flip_dualAt_transpose
+#print axioms HodgePilot.CoeffAntipodeData.dualInv_comp
+#print axioms HodgePilot.CoeffAntipodeData.coeffAntipode
+#print axioms HodgePilot.CoeffAntipodeData.coeffAntipode_matrixCoeff
+#print axioms HodgePilot.CoeffAntipodeData.sum_eval_functional
+#print axioms HodgePilot.CoeffAntipodeData.coeval_functional
+#print axioms HodgePilot.CoeffAntipodeData.antipode_convolution_left
+#print axioms HodgePilot.CoeffAntipodeData.antipode_convolution_right
+#print axioms HodgePilot.CoeffAntipodeData.hopfAlgebra
+#print axioms HodgePilot.HodgeStructCat.doubleDualObjIso
+#print axioms HodgePilot.HodgeStructCat.dualUnitIso
+#print axioms HodgePilot.tensorPowIso
+#print axioms HodgePilot.powDualIso
+#print axioms HodgePilot.wordDual
+#print axioms HodgePilot.dualWord
+#print axioms HodgePilot.wordDualHom
+#print axioms HodgePilot.wordDualInv
+#print axioms HodgePilot.wordDualInv_wordDualHom_apply
+#print axioms HodgePilot.wordDualHom_wordDualInv_apply
+#print axioms HodgePilot.wordAntipodeData
+#print axioms HodgePilot.instHopfAlgebraMtCoalgebra
+#print axioms HodgePilot.mtCoalgebra_antipode_def
+#print axioms HodgePilot.antipode_matrixCoeff
+#print axioms HodgePilot.antipode_mtUnit
+#print axioms HodgePilot.coeffCounit_antipode
+#print axioms HodgePilot.mtAntipodeAlgHom
+#print axioms HodgePilot.mtHopfObj
+#print axioms HodgePilot.mtCommHopfObj

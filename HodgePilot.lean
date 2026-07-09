@@ -46,3 +46,7 @@ import HodgePilot.SingularCohomology
 import HodgePilot.Betti
 import HodgePilot.Hyper
 import HodgePilot.CoeffHopf
+import HodgePilot.DeRhamPresheaf
+import HodgePilot.DeRhamLocalize
+import HodgePilot.AnalyticGlue
+import HodgePilot.CoeffAntipode
