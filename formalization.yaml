@@ -154,8 +154,12 @@ status:
     complex on opens of ℂ, identifying sheaf cohomology with holomorphic
     de Rham hypercohomology there (analytic-side-internal; no
     algebraic-analytic comparison). Slice charts on the ℂ-points of a
-    submersive presentation via the analytic inverse function theorem (no
-    manifold instance yet), quasi-isomorphism stalk-detection packaging,
+    submersive presentation via the analytic inverse function theorem,
+    assembling into a bundled IsManifold (ω) instance: the analytic space
+    of ℂ-points of a smooth affine presentation is a complex manifold,
+    with the affine-space and 𝔾ₘ anchors instantiated (relative dimension
+    = rank of the presentation; no Krull-dimension claim). Further:
+    quasi-isomorphism stalk-detection packaging,
     cohomology pullback functoriality, hypercohomology transport along
     topological pullback, and polydisc/torus Cauchy-integral material
     toward several-complex-variables theory. Not yet formalized: a
@@ -374,6 +378,11 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.ChartsStandardSmooth.isManifold_cpoints"
+    file: "HodgePilot/ChartsStandardSmooth.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -433,7 +442,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 2048 declarations axiom-audited in CI (standard three
+    Kernel-checked; 2080 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
