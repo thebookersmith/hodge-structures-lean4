@@ -433,6 +433,36 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.HodgePredicateAn.IsHodgeClassAn"
+    file: "HodgePilot/HodgePredicateAn.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.PolydiscResolution.quasiIso_resolutionMap"
+    file: "HodgePilot/PolydiscResolution.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement"
+    file: "HodgePilot/DeRhamSpaceAgree.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.BettiQModule.hodgeShapeOfInputs_iff_span"
+    file: "HodgePilot/BettiQModule.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.LocallyContractible.stronglyLocallyContractibleSpace_sPointsSmooth"
+    file: "HodgePilot/LocallyContractible.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.DeRham.exteriorPowerEquiv"
+    file: "HodgePilot/DeRhamExterior.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -492,7 +522,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 2481 declarations axiom-audited in CI (standard three
+    Kernel-checked; 2599 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -734,6 +764,37 @@ alignment:
       module: "HodgePilot/PolydiscPoincare.lean"
       status: "proved"
       note: "every closed jointly-analytic form of positive degree on an open polydisc, sup-norm ball, or disc-star-shaped open subset of C^n has a jointly-analytic primitive, in every dimension and every positive degree (values in any complete normed C-space), via a radial homotopy operator differentiated under the integral, with the degree-0 kernel locally constant and the standalone bridge that differentiable functions on open subsets of C^n are jointly analytic; to our knowledge the first several-complex-variables exactness theorem in a proof assistant; exactness is claimed exactly at this generality - no sheaf or stalk statement, no resolution claim (a later stage), no Osgood/Hartogs (hypotheses are joint), no comparison-type statement of any kind"
+
+    - source: "the Hodge-class membership condition, instantiated with every constituent constructed, on affine N-space over C (calibration targets: Deligne, The Hodge Conjecture, Clay problem description; Voisin, Hodge Theory and Complex Algebraic Geometry I, Ch. 11)"
+      lean: "HodgePilot.HodgePredicateAn.IsHodgeClassAn, HodgePilot.HodgePredicateAn.uLegAn, HodgePilot.HodgePredicateAn.hodgeShapeAnOfInput"
+      module: "HodgePilot/HodgePredicateAn.lean"
+      status: "proved"
+      note: "the predicate of HodgePredicate.lean with zero hypothesized inputs: K the holomorphic de Rham complex on C^N, e the degree-zero augmentation (a plain chain map, no quasi-isomorphism assumed), u the wave-7 global-forms comparison chain map through the junction; the source is the constant-sheaf-at-global-forms complex, typed exactly as JunctionForms provides and calibrated as such in the docstring (the genuine de Rham-sheaf source is a separately priced stage); affine N-space has no interesting Hodge classes classically, so this rung is an engineering receipt, not a mathematical flag - its own docstring says exactly that; nothing here makes the Hodge conjecture statable"
+    - source: "the constant sheaf C on C^n is resolved by the holomorphic de Rham complex, every n (classical several-variables Poincare lemma in sheaf form; analytic analogue of Grothendieck, Publ. Math. IHES 29 (1966))"
+      lean: "HodgePilot.PolydiscResolution.quasiIso_resolutionMap, HodgePilot.PolydiscResolution.analyticDeRhamEquiv, HodgePilot.PolydiscResolution.analyticResolutionInput"
+      module: "HodgePilot/PolydiscResolution.lean"
+      status: "proved"
+      note: "the augmentation C_const[0] -> Omega^bullet_an on C^n is a quasi-isomorphism for every n (stalkwise, from the polydisc Poincare lemma), upgrading DiscResolution's n=1 theorem to all dimensions: sheaf cohomology H^m(C^n, C) is identified with hypercohomology of the holomorphic de Rham complex, and the junction's analytic-resolution input e is constructed with its quasi-isomorphism certificate in exactly the hypothesized binder shape - retiring that named input AT MODEL SCOPE ONLY; no statement on any other space, no algebraic-analytic comparison of any kind, and the junction composite remains a constructed additive map with no isomorphism claim"
+    - source: "cohomology is invariant across a dense subsite (SGA 4 III; Stacks Project, comparison-of-sites lemmas)"
+      lean: "HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceEquiv, HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement"
+      module: "HodgePilot/DeRhamSpaceAgree.lean"
+      status: "proved"
+      note: "the site-level and space-level presentations of the algebraic de Rham hypercohomology are proved to agree in every degree, at full generality (any scheme, any base hom), by derived-category transport along the dense-subsite equivalence - the named documentation Prop HyperHdRSpaceAgreement of DeRhamSheaf.lean now carries a proof term (retired from named Prop to theorem); this is site bookkeeping about one and the same algebraic object, and bears on no Betti-de Rham, analytic-algebraic, or Hodge-theoretic comparison"
+    - source: "sheaf cohomology with constant rational coefficients is a rational vector space (classical)"
+      lean: "HodgePilot.BettiQModule.instModuleRatBettiQ, HodgePilot.BettiQModule.hodgeShapeOfInputs_iff_span"
+      module: "HodgePilot/BettiQModule.lean"
+      status: "proved"
+      note: "the Q-module structure on the sheaf-Betti carrier via functoriality of Sheaf.H at multiplication on the constant sheaf, and the proof that the shipped denominator-cleared integer form of both conjecture shapes is equivalent to Q-span membership; the shapes remain parameterized over a cycle-class input and are not the Hodge conjecture"
+    - source: "complex manifolds are locally contractible (classical topology; local convexity of chart targets)"
+      lean: "HodgePilot.LocallyContractible.stronglyLocallyContractibleSpace_sPointsSmooth, HodgePilot.LocallyContractible.stronglyLocallyContractibleSpace_cPoints"
+      module: "HodgePilot/LocallyContractible.lean"
+      status: "proved"
+      note: "the analytic point-space of a smooth C-scheme of relative dimension d is strongly locally contractible (hence locally path-connected), by transporting local contractibility of normed spaces along the glued charts; a topological statement about the carrier only - no cohomological consequence and no sheaf-vs-singular comparison of any kind is claimed (that comparison remains a planned, separately staged campaign)"
+    - source: "the degree-n term of the de Rham complex presents the n-th exterior power of the Kahler differentials (Hartshorne II.8; Matsumura, Commutative Ring Theory, sections 25-26)"
+      lean: "HodgePilot.DeRham.exteriorPowerEquiv, HodgePilot.DeRham.exteriorPowerEquiv_symm_ιMulti, HodgePilot.DeRham.toExterior_d_mk_single"
+      module: "HodgePilot/DeRhamExterior.lean"
+      status: "proved"
+      note: "an explicit B-linear equivalence DR A B n = exterior power of the Kahler module, for every commutative A-algebra B and every degree n, with explicit inverse and both round trips, compatible with the shipped degree-at-most-1 identifications and with the differential in wedge form on generators; an internal ring-level identification between two presentations of the same classical object - no analytic, topological, or Hodge-theoretic content"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
