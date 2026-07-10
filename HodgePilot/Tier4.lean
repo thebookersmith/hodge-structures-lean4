@@ -78,6 +78,9 @@ import HodgePilot.GeneratedSub
 import HodgePilot.HodgeFlagAffine
 import HodgePilot.ChartsResolution
 import HodgePilot.PolarizationTensor
+import HodgePilot.HodgeFlagCertified
+import HodgePilot.ComodEquiv
+import HodgePilot.SingularDegreeZero
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -3287,3 +3290,70 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.HodgeStructCat.Polarizable.word
 #print axioms HodgePilot.forall_word_polarizable
 #print axioms HodgePilot.word_isSemisimpleObject
+#print axioms HodgePilot.HodgeFlagCertified.uLegSpace_augmentSingleCharts
+#print axioms HodgePilot.HodgeFlagCertified.IsHodgeClassAffineCertified
+#print axioms HodgePilot.HodgeFlagCertified.isHodgeClassAffineCertified_def
+#print axioms HodgePilot.HodgeFlagCertified.isHodgeClassAffineCertified_iff_isHodgeClassAffine
+#print axioms HodgePilot.HodgeFlagCertified.junctionChartsToBetti
+#print axioms HodgePilot.HodgeFlagCertified.junctionChartsToBetti_apply
+#print axioms HodgePilot.HodgeFlagCertified.analyticDeRhamChartsEquiv_junctionChartsToBetti
+#print axioms HodgePilot.HodgeFlagCertified.junctionChartsToBettiFromSite
+#print axioms HodgePilot.HodgeFlagCertified.isHodgeClassAffineCertified_iff_mem_junctionChartsToBetti
+#print axioms HodgePilot.HodgeFlagCertified.hodgeShapeAffineCertifiedOfInput
+#print axioms HodgePilot.HodgeFlagCertified.hodgeShapeAffineCertifiedOfInput_iff_hodgeShapeAffineOfInput
+#print axioms HodgePilot.HodgeFlagCertified.IsHodgeClassProperCertified
+#print axioms HodgePilot.HodgeFlagCertified.isHodgeClassProperCertified_iff_isHodgeClassOfInputsProper
+#print axioms HodgePilot.HodgeFlagCertified.hodgeShapeProperCertifiedOfInput
+#print axioms HodgePilot.pairLeft
+#print axioms HodgePilot.pairLeft_tmul
+#print axioms HodgePilot.pairLeft_comp_rTensor
+#print axioms HodgePilot.sum_dual_apply_smul_apply'
+#print axioms HodgePilot.hodgeClassSubmodule
+#print axioms HodgePilot.mem_hodgeClassSubmodule_iff
+#print axioms HodgePilot.hodgeClass_map
+#print axioms HodgePilot.pairLeft_wordCoaction
+#print axioms HodgePilot.intertwiner_matrixCoeff
+#print axioms HodgePilot.SingularDegreeZero.locallyConstant_apply_eq_of_joined
+#print axioms HodgePilot.SingularDegreeZero.locallyConstantEquivZerothHomotopy
+#print axioms HodgePilot.SingularDegreeZero.opensIncl
+#print axioms HodgePilot.SingularDegreeZero.locConstPresheaf
+#print axioms HodgePilot.SingularDegreeZero.isSheaf_locConstPresheaf
+#print axioms HodgePilot.SingularDegreeZero.locConstSheaf
+#print axioms HodgePilot.SingularDegreeZero.constPresheaf
+#print axioms HodgePilot.SingularDegreeZero.constToLocConst
+#print axioms HodgePilot.SingularDegreeZero.bijective_stalkMap_constToLocConst
+#print axioms HodgePilot.SingularDegreeZero.constantSheafToLocConst
+#print axioms HodgePilot.SingularDegreeZero.constantSheafPresheaf
+#print axioms HodgePilot.SingularDegreeZero.constantSheafUnit
+#print axioms HodgePilot.SingularDegreeZero.constantSheafToLocConstHom
+#print axioms HodgePilot.SingularDegreeZero.unit_comp_constantSheafToLocConstHom
+#print axioms HodgePilot.SingularDegreeZero.bijective_stalkMap_constantSheafToLocConstHom
+#print axioms HodgePilot.SingularDegreeZero.bijective_constantSheafToLocConst_app_top
+#print axioms HodgePilot.SingularDegreeZero.constantSheafSectionsEquivTop
+#print axioms HodgePilot.SingularDegreeZero.topSubtypeEquiv
+#print axioms HodgePilot.SingularDegreeZero.constantSheafSectionsEquiv
+#print axioms HodgePilot.SingularDegreeZero.bettiZeroEquivLocallyConstant
+#print axioms HodgePilot.SingularDegreeZero.bettiZeroEquivZerothHomotopy
+#print axioms HodgePilot.SingularDegreeZero.Qcoef
+#print axioms HodgePilot.SingularDegreeZero.dualComplex
+#print axioms HodgePilot.SingularDegreeZero.dualSc
+#print axioms HodgePilot.SingularDegreeZero.dualHomologyIsoSc
+#print axioms HodgePilot.SingularDegreeZero.dualSc_f_eq_zero
+#print axioms HodgePilot.SingularDegreeZero.range_moduleCatToCycles_eq_bot
+#print axioms HodgePilot.SingularDegreeZero.homologyClassMap
+#print axioms HodgePilot.SingularDegreeZero.epi_homologyClassMap
+#print axioms HodgePilot.SingularDegreeZero.d_comp_homologyClassMap
+#print axioms HodgePilot.SingularDegreeZero.homologyClassMap_comp_homologyι
+#print axioms HodgePilot.SingularDegreeZero.dualDescend
+#print axioms HodgePilot.SingularDegreeZero.bijective_dualDescend
+#print axioms HodgePilot.SingularDegreeZero.dualHomologyZeroEquiv
+#print axioms HodgePilot.SingularDegreeZero.homCongrQ
+#print axioms HodgePilot.SingularDegreeZero.coproductHomAddEquiv
+#print axioms HodgePilot.SingularDegreeZero.endQcoefEquiv
+#print axioms HodgePilot.SingularDegreeZero.singularChains
+#print axioms HodgePilot.SingularDegreeZero.singularCohomologyZeroEquiv
+#print axioms HodgePilot.SingularDegreeZero.comparisonDegreeZero
+#print axioms HodgePilot.SingularDegreeZero.nonempty_comparisonDegreeZero
+#print axioms HodgePilot.SingularDegreeZero.comparisonDegreeZeroSPoints
+#print axioms HodgePilot.SingularDegreeZero.comparisonDegreeZeroCPoints
+#print axioms HodgePilot.SingularDegreeZero.nonempty_comparisonDegreeZeroCPoints

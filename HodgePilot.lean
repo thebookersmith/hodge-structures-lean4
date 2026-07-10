@@ -87,3 +87,6 @@ import HodgePilot.GeneratedSub
 import HodgePilot.HodgeFlagAffine
 import HodgePilot.ChartsResolution
 import HodgePilot.PolarizationTensor
+import HodgePilot.HodgeFlagCertified
+import HodgePilot.ComodEquiv
+import HodgePilot.SingularDegreeZero
