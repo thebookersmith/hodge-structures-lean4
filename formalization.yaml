@@ -523,6 +523,36 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.ContractibleSingular.isZero_singularCohomology_of_contractible"
+    file: "HodgePilot/ContractibleSingular.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ContractibleSingular.contractibleCohomologyZeroEquiv"
+    file: "HodgePilot/ContractibleSingular.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.Analytic.instParacompactSpaceCPoints"
+    file: "HodgePilot/CPointsMetrizable.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.Osgood.osgood"
+    file: "HodgePilot/Osgood.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.unitProj_naturality"
+    file: "HodgePilot/ComodEquiv.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.hodgeClassFunctional_matrixCoeff"
+    file: "HodgePilot/ComodEquiv.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -582,7 +612,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3033 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3113 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -903,6 +933,27 @@ alignment:
       module: "HodgePilot/ComodEquiv.lean"
       status: "proved"
       note: "salvaged first step of the staged Stage-6 fullness route: weight-0 rational Hodge classes form a submodule preserved by every morphism, and a linear map of tensor-word fibers intertwining the tautological coactions satisfies the matrix-coefficient relations of a word-object morphism; NO fullness, essential surjectivity, equivalence, or reconstruction statement is proved or claimed - those remain the staged later units"
+
+    - source: "the singular cohomology of a contractible space with rational coefficients is computed: the coefficient module in degree zero, zero above (Hatcher, Algebraic Topology, Ch. 2, via homotopy invariance of singular chains)"
+      lean: "HodgePilot.ContractibleSingular.isZero_singularCohomology_of_contractible, HodgePilot.ContractibleSingular.contractibleCohomologyZeroEquiv, HodgePilot.ContractibleSingular.isZero_singularCohomology_ball, HodgePilot.ContractibleSingular.ballCohomologyZeroEquiv"
+      module: "HodgePilot/ContractibleSingular.lean"
+      status: "proved"
+      note: "genuine singular-cochain carrier only (the house Q-dual of the pin's singular chains); instantiated on nonempty convex sets in real topological vector spaces and positive-radius balls in real normed spaces; no sheaf-side object appears in the module and the two-carriers discipline is untouched - nothing here identifies sheaf cohomology with singular cohomology in any degree"
+    - source: "the analytic point-space of a finite-type C-algebra is metrizable, Hausdorff, and paracompact (classical point-set topology, via a generator-evaluation embedding into C^N and metrizability of subspaces; paracompactness of (pseudo-e-)metric spaces)"
+      lean: "HodgePilot.Analytic.metrizableSpace_of_evalGen, HodgePilot.Analytic.instMetrizableSpaceCPoints, HodgePilot.Analytic.instParacompactSpaceCPoints, HodgePilot.Analytic.instParacompactSpaceSPointsAffine"
+      module: "HodgePilot/CPointsMetrizable.lean"
+      status: "proved"
+      note: "pure point-set topology at affine finite-type scope (the scheme-level transport consumes only the affine homeomorphism, no smoothness); no cohomology statement of any kind is made in the module"
+    - source: "Osgood's lemma: a continuous function on an open subset of C^n that is holomorphic in each variable separately is jointly analytic (Osgood 1899; Hormander, An Introduction to Complex Analysis in Several Variables, the continuity-assuming form of Thm 2.2.8)"
+      lean: "HodgePilot.Osgood.osgood, HodgePilot.Osgood.osgood_polydisc, HodgePilot.Osgood.hasFPowerSeriesOnBall_of_separately_differentiableOn, HodgePilot.Osgood.torusIntegral_sub_inv_smul_of_separately_differentiableOn"
+      module: "HodgePilot/Osgood.lean"
+      status: "proved"
+      note: "valued in any complete normed C-vector space, with the Osgood-hypothesis polydisc Cauchy integral formula, coefficient expansion, and power-series statements at polydisc scope; Hartogs' theorem (removal of the continuity hypothesis) is explicitly disclaimed and not attempted"
+    - source: "hodge-class submodule projectors and word-level class functionals of the staged comparison route: polarization-orthogonal projection onto weight-0 rational Hodge classes is natural in the object, and the induced functional on word objects satisfies the matrix-coefficient identities (Deligne-Milne framework, construction level)"
+      lean: "HodgePilot.unitProj, HodgePilot.unitProj_naturality, HodgePilot.wordProj, HodgePilot.hodgeClassFunctional, HodgePilot.hodgeClassFunctional_matrixCoeff, HodgePilot.hodgeClass_word_empty_top"
+      module: "HodgePilot/ComodEquiv.lean"
+      status: "proved"
+      note: "the revived staged ladder toward the memo's Stage-6 route: base-change bound, hodge-class subobject, kill lemmas, unit projector with full two-sided naturality (via polarization transpose and Hodge-Riemann orthogonality), word-level polarizations/projectors/functionals, and the empty-word calibrations; NO fullness, essential surjectivity, equivalence, or reconstruction statement is proved or claimed - those remain the staged later units"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
