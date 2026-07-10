@@ -96,9 +96,12 @@ and the canonicity reading of the inputs.  The relation of
 as strong as those named unproved `Prop`s plus the canonicity of the
 constructed inputs, and no stronger.  `e` is consumed as a plain chain
 map: this file's rung is *inputs constructed, `e` uncertified at this
-scope* — the certification of the chartwise augmentation as a resolution
-is a separate mission and is deliberately not consumed here even if
-available.  Nothing here makes the Hodge conjecture statable.
+scope*.  The certification of the chartwise augmentation as a resolution
+is `HodgePilot.ChartsResolution.quasiIso_augmentSingleCharts` (committed);
+it is deliberately not consumed here, and the sibling
+`HodgePilot.HodgeFlagCertified` is the file that consumes it, spelling the
+predicate through the certified equivalence.  Nothing here makes the Hodge
+conjecture statable.
 
 ## Claim discipline
 
@@ -2082,11 +2085,12 @@ as strong as the named unproved `Prop`s P1 and P2 of
 `HodgePilot.HodgePredicate` (P3 is proved in
 `HodgePilot.DeRhamSpaceAgree` and not used here) plus the canonicity of
 the constructed inputs, and no stronger.  In particular **no claim is
-made that `e` is a quasi-isomorphism** (the resolution proven in this
-development is the model-space statement of
-`HodgePilot.PolydiscResolution`, on `ℂⁿ` and nothing broader; the
-chartwise certification is a separate mission and is not consumed here),
-and **no claim is made that any of the maps involved is an isomorphism**.
+made *in this file* that `e` is a quasi-isomorphism (the model-space
+resolution is the statement of `HodgePilot.PolydiscResolution`, on `ℂⁿ`;
+the chartwise certification at this scope is
+`HodgePilot.ChartsResolution.quasiIso_augmentSingleCharts`, committed and
+consumed by the sibling `HodgePilot.HodgeFlagCertified`, not here), and
+**no claim is made that any of the maps involved is an isomorphism**.
 Nothing here makes the Hodge conjecture statable. -/
 def IsHodgeClassAffine [IsAffine X] [SmoothOfRelativeDimension d sX] (p : ℕ)
     (c : bettiQ (TopCat.of (SPoints sX)) (2 * p)) : Prop :=
