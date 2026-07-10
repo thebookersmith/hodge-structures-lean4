@@ -553,6 +553,36 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.PointEvalOpen.toSpace_mem_basicOpen_iff_open"
+    file: "HodgePilot/PointEvalOpen.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.DeRham.d_drWedge"
+    file: "HodgePilot/DeRhamWedge.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.toComodFullAtPolarizableWords"
+    file: "HodgePilot/ComodFull.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.toComod_full_of_polarizable"
+    file: "HodgePilot/ComodFull.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.SingularResolution.exactAt_sheafifiedCochainComplex"
+    file: "HodgePilot/SingularResolution.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.AcyclicDescent.spaceDescentEquiv"
+    file: "HodgePilot/AcyclicDescent.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -612,7 +642,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3113 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3271 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -954,6 +984,32 @@ alignment:
       module: "HodgePilot/ComodEquiv.lean"
       status: "proved"
       note: "the revived staged ladder toward the memo's Stage-6 route: base-change bound, hodge-class subobject, kill lemmas, unit projector with full two-sided naturality (via polarization transpose and Hodge-Riemann orthogonality), word-level polarizations/projectors/functionals, and the empty-word calibrations; NO fullness, essential surjectivity, equivalence, or reconstruction statement is proved or claimed - those remain the staged later units"
+
+    - source: "evaluation of scheme sections over opens at scheme-theoretic points, with non-vanishing on basic opens (Hartshorne II.2; EGA I, sections and points)"
+      lean: "HodgePilot.PointEvalOpen.sPointEvalOpen, HodgePilot.PointEvalOpen.sPointEvalOpen_res_le, HodgePilot.PointEvalOpen.sPointEvalOpen_top, HodgePilot.PointEvalOpen.toSpace_mem_basicOpen_iff_open"
+      module: "HodgePilot/PointEvalOpen.lean"
+      status: "proved"
+      note: "rung P1 of the proper-scope assembly campaign: the C-algebra character evaluating sections over any Zariski open containing the point, compatible with restriction and the global evaluation, plus the basic-open non-vanishing bridge; evaluation and topology statements only - nothing here constructs the proper-scope forms input, and nothing here makes the Hodge conjecture statable"
+    - source: "the graded wedge multiplication with Leibniz rule on the exterior powers of the module of Kaehler differentials (Hartshorne II.8; Matsumura, Commutative Ring Theory, sections 25-26)"
+      lean: "HodgePilot.DeRham.drWedge, HodgePilot.DeRham.drWedge_gen, HodgePilot.DeRham.d_drWedge, HodgePilot.DeRham.drCongr"
+      module: "HodgePilot/DeRhamWedge.lean"
+      status: "proved"
+      note: "ring-level graded wedge on the presented de Rham carrier, identified degreewise with the pin's exterior-algebra multiplication, with the Z-signed Leibniz rule; antisymmetry (drWedge_swap) deferred with a priced diagnosis; no product on any (hyper)cohomology carrier is constructed, claimed, or implied, and nothing here makes the Hodge conjecture statable"
+    - source: "fullness of the comparison functor from the generated subcategory into finite-dimensional comodules over the coefficient coalgebra, at polarizable words (Deligne-Milne, Tannakian Categories, framework at construction level; via Hodge piece projections implemented as coalgebra functionals)"
+      lean: "HodgePilot.toComodFullAtPolarizableWords, HodgePilot.toComod_full_of_polarizable, HodgePilot.pieceFunctional, HodgePilot.intertwiner_maps_pieces"
+      module: "HodgePilot/ComodFull.lean"
+      status: "proved"
+      note: "retires the named Prop ToComodFullAtPolarizableWords of GeneratedSub.lean at exactly its stated per-word-polarizability scope and no broader; the proof implements each Hodge piece projection as a C-valued functional on the coefficient coalgebra and shows every coaction intertwiner commutes with them; NO essential surjectivity, NO equivalence, and NO reconstruction statement is proved or claimed - those remain the staged later units; the Mumford-Tate caveat propagates verbatim"
+    - source: "the constant sheaf on a locally contractible space is resolved by the termwise-sheafified singular cochain complex (Warner, Foundations of Differentiable Manifolds and Lie Groups, Ch. 5; Godement, Topologie algebrique et theorie des faisceaux)"
+      lean: "HodgePilot.SingularResolution.sheafifiedCochainComplex, HodgePilot.SingularResolution.augmentationSheaf, HodgePilot.SingularResolution.exactAt_sheafifiedCochainComplex, HodgePilot.SingularResolution.stalk_augmentationSheaf_injective"
+      module: "HodgePilot/SingularResolution.lean"
+      status: "proved"
+      note: "stalkwise exactness of the sheafified singular cochain complex in ALL POSITIVE degrees at strongly-locally-contractible scope, plus stalk-injectivity of the augmentation on any space; the degree-0 spot exactness of the augmented complex is named OPEN in the module docstring (not declared as a Prop); nothing here identifies sheaf cohomology with singular cohomology in any degree - the two-carriers discipline is untouched and P4 remains a planned campaign"
+    - source: "an acyclic resolution computes sheaf cohomology: the edge identification of the cohomology of global sections of a complex of acyclic objects with the derived-functor cohomology of the resolved object (Godement; Warner Ch. 5, the acyclic-resolution theorem; here via iterated dimension shifting on Ext)"
+      lean: "HodgePilot.AcyclicDescent.Decomp.edgeHomologyEquiv, HodgePilot.AcyclicDescent.sectionsHomologyEquiv, HodgePilot.AcyclicDescent.descentEquiv, HodgePilot.AcyclicDescent.spaceDescentEquiv"
+      module: "HodgePilot/AcyclicDescent.lean"
+      status: "proved"
+      note: "generic over any abelian category with HasExt: acyclicity is CARRIED as Subsingleton hypotheses on the terms' cohomology (a hypothesis, not proven for any sheaf here), the augmentation as a mono with exact augmented complex; instantiated at abelian sheaves on a topological space with stalkwise-exactness inputs at the TopCat spelling; nothing here identifies sheaf cohomology with singular cohomology in any degree, and nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:

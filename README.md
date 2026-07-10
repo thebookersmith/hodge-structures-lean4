@@ -150,7 +150,7 @@ The library has grown well beyond the original pilot. The tour below is
 organized by layer; for the exhaustive, per-declaration statement of scope and
 fidelity, read [`formalization.yaml`](formalization.yaml). A single headline
 figure: as of the latest audit witness in [`audit/`](audit/), the library
-comprises **3,113 kernel-audited declarations** across over ninety files,
+comprises **3,271 kernel-audited declarations** across one hundred files,
 all on the standard three axioms with zero sorries. That number grows; the
 `audit/` logs and `formalization.yaml` are the live source of truth, and this
 README hardcodes no other counts.
