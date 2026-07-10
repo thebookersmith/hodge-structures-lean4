@@ -3,27 +3,42 @@ message: "If you use this software, please cite it as below."
 title: "Pure Hodge Structures in Lean 4"
 type: software
 authors:
-  - family-names: Booker
+  - family-names: Smith
+    given-names: Booker
     email: bookers7@gmail.com
 license: Apache-2.0
 repository-code: "https://github.com/thebookersmith/pure-hodge-structures-lean4"
 date-released: "2026-07-03"
 abstract: >-
-  A Lean 4 / Mathlib formalization of pure rational Hodge structures,
-  including a semilinear conjugation operator on complexified vector
-  spaces, the QHodgeStructure record (a (p,q)-indexed internal direct-sum
-  decomposition with conjugation symmetry), Tate structures, a weight-one
-  example, morphisms and the category of Hodge structures, integral Hodge
-  structures, and the Hodge filtration with the two classical structure
-  theorems: the decomposition-filtration equivalence H^{p,q} = F^p meet
-  conj(F^q) and Deligne's opposedness (IsCompl) condition. To our
-  knowledge, based on a search conducted 2026-07-01, this is the first
-  formalization of pure Hodge structures in any proof assistant. Developed
-  through human-AI collaboration: substantial portions of the Lean code
-  were written by Claude (Anthropic) under human direction, with every
-  declaration checked by the Lean kernel and axiom-audited via
-  `#print axioms`. See the repository README for the full AI-disclosure
-  statement.
+  A Lean 4 / Mathlib formalization of pure rational Hodge structures and the
+  supporting algebraic and analytic geometry. The pure-Hodge-structure core
+  provides a semilinear conjugation operator on complexified vector spaces, the
+  QHodgeStructure record (a (p,q)-indexed internal direct-sum decomposition with
+  conjugation symmetry), Tate and weight-one examples, the Hodge filtration with
+  the classical decomposition-filtration equivalence in both directions,
+  polarizations (Hodge-Riemann relations), integral Hodge structures, and a
+  tensor tower (tensor, dual, internal Hom, rigidity) assembling into bundled
+  Mathlib category instances: an abelian instance at every weight, and, at weight
+  0, a rigid symmetric monoidal category with a faithful exact fiber functor to
+  rational vector spaces -- the ingredients of a neutral Tannakian category (no
+  reconstruction or duality theorem is claimed). Supporting layers include a
+  coefficient Hopf algebra with its affine group scheme; algebraic cycles,
+  divisors, and Chow groups; algebraic and sheaf-level de Rham cohomology with a
+  Hodge filtration by brutal truncation; the analytic topology on the C-points of
+  C-algebras; holomorphic sheaf theory; singular and constant-sheaf cohomology on
+  the analytic point-spaces (as deliberately distinct carriers, with no agreement
+  asserted); a first Chern class map into the first Hodge-filtration step of de
+  Rham hypercohomology; and a constructed junction morphism between the de Rham
+  and analytic sides (iso-ness not claimed; no comparison theorem). To our
+  knowledge, based on a search first conducted 2026-07-01, this is the first
+  formalization of pure Hodge structures in any proof assistant. Developed through
+  human-directed, AI-assisted formalization: the Lean code was developed with
+  Claude (Anthropic) under human direction, with every declaration checked by the
+  Lean kernel and axiom-audited via `#print axioms` (standard three axioms only,
+  no sorries), full-build witness logs committed per HEAD, and the headline
+  results additionally certified against pure Mathlib via a Challenge/Solution
+  device. See the repository README for the full non-claims and tool-disclosure
+  statements, and formalization.yaml for the authoritative per-claim scope.
 keywords:
   - Lean 4
   - Mathlib
@@ -31,4 +46,7 @@ keywords:
   - Hodge theory
   - Hodge structures
   - algebraic geometry
+  - de Rham cohomology
+  - rigid symmetric monoidal categories
+  - fiber functors
   - interactive theorem proving
