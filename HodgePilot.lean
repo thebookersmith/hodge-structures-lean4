@@ -98,3 +98,7 @@ import HodgePilot.DeRhamWedge
 import HodgePilot.ComodFull
 import HodgePilot.SingularResolution
 import HodgePilot.AcyclicDescent
+import HodgePilot.LocalChartRealize
+import HodgePilot.DeRhamWedgeChain
+import HodgePilot.SingularFineness
+import HodgePilot.SingularResolutionZero
