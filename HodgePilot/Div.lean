@@ -91,7 +91,12 @@ unconditional divisor `div w f (support_divFun_finite …)` and package
 The order-of-vanishing infrastructure this file consumes (`Ring.ord`,
 `Ring.ordFrac`, Stacks 02MD) is due to **Raphael Douglas Giles**, and the
 cycle carrier is his `Function.locallyFinsupp` design (with Stefan Kebekus);
-see `HodgePilot/Cycle.lean`.
+see `HodgePilot/Cycle.lean`. A scheme-level order of vanishing for elements of
+the function field of a locally Noetherian *integral* scheme at
+codimension-one points (`AlgebraicGeometry.Scheme.ord`, PR #29774) was merged
+2026-07-02, after this file shipped; `ordAt` here is the covering-pair/
+subvariety generalization (rational functions in `κ(w)` for arbitrary `w`,
+arbitrary Noetherian ambient scheme), built on the same `Ring.ordFrac`.
 -/
 
 open AlgebraicGeometry CategoryTheory Order TopologicalSpace

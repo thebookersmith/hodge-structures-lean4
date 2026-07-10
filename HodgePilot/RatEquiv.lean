@@ -55,7 +55,10 @@ Same as `HodgePilot/Div.lean`: `x ≤ y ↔ y ⤳ x` (generic points at the top)
 The order-of-vanishing infrastructure (`Ring.ord`, `Ring.ordFrac`, Stacks
 02MD) is due to **Raphael Douglas Giles**, and the cycle carrier is his
 `Function.locallyFinsupp` design (with Stefan Kebekus); see
-`HodgePilot/Cycle.lean` and `HodgePilot/Div.lean`.
+`HodgePilot/Cycle.lean` and `HodgePilot/Div.lean`. The carrier and weighted
+pushforward were merged as Mathlib PRs **#26304** (merged 2026-06-05) and
+**#37901** (merged 2026-06-25); the order-of-vanishing infrastructure was
+merged as **#29774** (merged 2026-07-02).
 -/
 
 open AlgebraicGeometry CategoryTheory Order TopologicalSpace
@@ -74,6 +77,12 @@ attribute [local instance] Classical.decEq
 ## The order of vanishing of a unit is trivial
 -/
 
+-- DEDUP at bump: duplicates the pin's `Ring.ordFrac_of_isUnit`
+-- (`RingTheory/OrderOfVanishing/Noetherian.lean:155`), which already covers
+-- this fact under `[IsDomain R]` (a fraction field forces a domain, so the
+-- weaker `[Nontrivial R]` hypothesis here is not load-bearing). Swap the one
+-- call site (`ordAt_residue_stalkSpecializes_of_isUnit`) to the upstream name
+-- and delete this lemma at next cleanup.
 /-- `Ring.ordFrac` of (the image in the fraction field of) a unit of `R` is
 `1`: units have trivial order of vanishing. -/
 lemma ordFrac_algebraMap_eq_one_of_isUnit {R : Type u} [CommRing R]

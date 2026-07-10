@@ -44,11 +44,17 @@ order-of-vanishing infrastructure the follow-up stages consume
 (`Ring.ord`/`Ring.ordFrac`) are due to **Raphael Douglas Giles** (with Stefan
 Kebekus for `locallyFinsupp` itself) and are already in Mathlib at our pin;
 this file deliberately builds the graded layer on exactly his carrier shape.
+The carrier and weighted pushforward were merged as Mathlib PRs **#26304**
+(merged 2026-06-05) and **#37901** (merged 2026-06-25, adding
+`Mathlib/AlgebraicGeometry/AlgebraicCycle/Basic.lean`, commit `d31b5731`); the
+order-of-vanishing infrastructure was merged as **#29774** (merged 2026-07-02).
 
 Two declarations (`Scheme.Hom.residueDegree` and the shape of `Cycle.map`)
 are **vendored** from Raphael Douglas Giles's `AlgebraicGeometry.AlgebraicCycle`
-work (Mathlib ≥ 4.32): the vendored copies are deleted, and replaced by the
-upstream names, at the next Mathlib bump.
+work; `Scheme.Hom.residueDegree` is on Mathlib master now
+(`Mathlib/AlgebraicGeometry/ResidueField.lean:147`), in Mathlib master since
+2026-06 (PR #37901 chain); DELETE at the first bump past manifest
+fabf563a's successor, replacing the vendored copies with the upstream names.
 
 ## Design notes
 
