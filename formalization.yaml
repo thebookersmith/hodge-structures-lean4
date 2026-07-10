@@ -393,6 +393,26 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.PolydiscCauchy.analyticOnNhd_polydisc"
+    file: "HodgePilot/PolydiscCauchy2.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ChartsGlue.isManifold_sPointsSmooth"
+    file: "HodgePilot/ChartsGlue.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.JunctionForms.junctionForms"
+    file: "HodgePilot/JunctionForms.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.mumfordTateGroup"
+    file: "HodgePilot/MumfordTate.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -452,11 +472,8 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 2284 declarations axiom-audited in CI (standard three
+    Kernel-checked; 2371 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
-    and Linux CI; the alignment table below is complete through the modules
-    of 2026-07-08 and is being extended to the 2026-07-09 modules (the
-    per-declaration main_results list is current through Junction).
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
     Lean 4"). Challenge.lean (imports Mathlib only; sorry placeholders) and
@@ -567,6 +584,117 @@ alignment:
       module: "HodgePilot/Hyper.lean"
       status: "proved"
       note: "derived-category ShiftedHom definition, provably extending Mathlib's sheaf cohomology via Ext.homEquiv; filtration by brutal truncation with the naive/brutal qualifier throughout; exactness at the middle term of a termwise SES; no degeneration or Hodge-theoretic content claimed"
+
+    - source: "algebraic de Rham hypercohomology of a scheme, as a sheaf-theoretic construction (Grothendieck, On the de Rham cohomology of algebraic varieties, Publ. Math. IHÉS 29 (1966); sheaf condition cf. Hartshorne II.1.22 / Stacks Project 01AC gluing pattern)"
+      lean: "HodgePilot.DeRhamSheaf.isSheaf_presheafSite, HodgePilot.DeRhamSheaf.hyperHdR, HodgePilot.DeRhamSheaf.hodgeFiltrationDR"
+      module: "HodgePilot/DeRhamSheaf.lean"
+      status: "proved"
+      note: "degree-p de Rham presheaf on the small affine Zariski site is a genuine sheaf (no sheafification), proved from the DeRhamLocalize localization theorem; scheme-level de Rham hypercohomology and its naive (brutal-truncation) filtration F^p; two named documentation Props (HyperHdRSpaceAgreement, BettiDeRhamComparison) are stated, never proved, never used; no degeneration, no Hodge decomposition, no comparison theorem with any other cohomology theory"
+    - source: "quasi-isomorphisms of complexes of sheaves are detected on stalks (classical sheaf theory); the holomorphic de Rham complex of abelian sheaves on C^n (Grothendieck 1966, analytic analogue)"
+      lean: "HodgePilot.StalkDetect.quasiIso_of_stalkwise_quasiIso, HodgePilot.StalkDetect.holomorphicDeRhamComplexN, HodgePilot.StalkDetect.augment"
+      module: "HodgePilot/StalkDetect.lean"
+      status: "proved"
+      note: "stalkwise quasi-isomorphism detection packaged from Riou's points-of-sites machinery; the holomorphic de Rham complex of abelian sheaves on C^n with augmentation from the constant sheaf; no exactness, no resolution statement, no Poincare lemma beyond HolomorphicSheaf's one-variable result, no comparison of any kind asserted"
+    - source: "the constant sheaf C on the complex plane is resolved by the holomorphic de Rham complex, one complex variable (classical Poincare lemma / de Rham resolution, analytic side; cf. Grothendieck 1966 for the algebraic analogue)"
+      lean: "HodgePilot.DiscResolution.quasiIso_resolutionMap, HodgePilot.DiscResolution.analyticDeRhamEquiv"
+      module: "HodgePilot/DiscResolution.lean"
+      status: "proved"
+      note: "n=1 only, on the full plane (model space Fin 1 -> C): sheaf cohomology H^m(C, C) is identified with hypercohomology of the holomorphic de Rham complex, via the one-variable holomorphic Poincare lemma and stalkwise quasi-isomorphism detection; no comparison of any kind with any algebraic or singular theory; both sides are analytic-side sheaf-theoretic objects on the same space"
+    - source: "exactness and additivity of sheaf pullback for constant-sheaf cohomology (classical sheaf theory)"
+      lean: "HodgePilot.PullbackExact.pullbackPreservesFiniteLimits, HodgePilot.PullbackExact.pullbackConstantSheafIso, HodgePilot.PullbackExact.bettiMap"
+      module: "HodgePilot/PullbackExact.lean"
+      status: "proved"
+      note: "instance packaging (PreservesFiniteLimits/Colimits, Additive) for TopCat.Sheaf.pullback plus the pullback-of-constant-sheaf-is-constant-sheaf identification (uniqueness of left adjoints) and the induced Betti (sheaf-cohomology-of-constant-sheaf) pullback maps; constructed additive maps only, no isomorphism claimed for any cohomology comparison"
+    - source: "transport of hypercohomology along an exact additive functor, instantiated at sheaf pullback (classical derived-category functoriality)"
+      lean: "HodgePilot.HyperPullback.hyperHMapOf, HodgePilot.HyperPullback.sheafPullbackHyperHMap"
+      module: "HodgePilot/HyperPullback.lean"
+      status: "proved"
+      note: "generic transport of hypercohomology classes along any exact additive functor F between abelian categories with chosen derived categories, filtered for the brutal-truncation filtration, instantiated at sheaf pullback along a continuous map; every constructed map is additive, no isomorphism claimed"
+    - source: "pullback functoriality for sheaf cohomology and hypercohomology of a constant sheaf (classical sheaf theory)"
+      lean: "HodgePilot.PullbackCohomology.pullbackH, HodgePilot.PullbackCohomology.bettiMap, HodgePilot.PullbackCohomology.hyperHPullback"
+      module: "HodgePilot/PullbackCohomology.lean"
+      status: "proved"
+      note: "pullback maps on Ext-based sheaf cohomology and on hypercohomology of complexes of abelian sheaves along a continuous map, plus the sheaf-Betti pullback compatible with ℚ->ℂ coefficient change; the identity/composition functoriality laws in arbitrary degree are explicitly NOT proved at this Mathlib pin (Ext.mapExactFunctor lacks the needed compatibilities); no isomorphism or comparison of any kind asserted; Betti names only sheaf cohomology of the constant sheaf"
+    - source: "a first Chern class map via the logarithmic differential (classical construction, dlog route; cf. Griffiths-Harris Principles of Algebraic Geometry, Ch. 1 for the classical c_1 via dlog)"
+      lean: "HodgePilot.DLog.dlog, HodgePilot.DLog.dlogHom, HodgePilot.CycleClassOne.chernOneF"
+      module: "HodgePilot/DLog.lean, HodgePilot/CycleClassOne.lean"
+      status: "proved"
+      note: "ring-level dlog u = u^{-1} . du as a group homomorphism into 1-forms with d(dlog u) = 0, assembled through the units sheaf and the de Rham sheaf into chernOneF : H^1(X, O_X^*) ->+ F^1 hyperH^2_dR(X), landing in the naive filtration step F^1 by construction; to our knowledge the first map of cycle-class kind into a cohomology theory in a proof assistant; no Picard group is constructed and no identification with Pic(X) or CH^1 is claimed (the pin has no scheme-level Pic); no comparison theorem of any kind; naive (brutal-truncation) filtration only, no Hodge decomposition"
+    - source: "the Cauchy integral formula on closed polydiscs in C^n (classical several-complex-variables analysis; cf. Hormander, An Introduction to Complex Analysis in Several Variables, §2.2)"
+      lean: "HodgePilot.PolydiscCauchy.torusIntegral_sub_inv_smul, HodgePilot.PolydiscCauchy.inv_smul_torusIntegral_sub_inv"
+      module: "HodgePilot/PolydiscCauchy.lean"
+      status: "proved"
+      note: "the polydisc Cauchy integral formula in torus-integral (distinguished-boundary) form, for jointly (Fréchet) complex-differentiable functions valued in any complete normed C-vector space, every dimension n; integral-formula content only — no power series, no Osgood's lemma, no separate-vs-joint analyticity statement, no Cauchy inequalities, no several-variables Poincare lemma; no comparison-type statement of any kind"
+    - source: "the Cauchy power-series expansion and Cauchy inequalities on closed polydiscs in C^n (classical several-complex-variables analysis; cf. Hormander §2.2, Griffiths-Harris Ch. 0 §1)"
+      lean: "HodgePilot.PolydiscCauchy.hasSum_cauchyCoeff_smul, HodgePilot.PolydiscCauchy.norm_cauchyCoeff_le, HodgePilot.PolydiscCauchy.analyticOnNhd_polydisc"
+      module: "HodgePilot/PolydiscCauchy2.lean"
+      status: "proved"
+      note: "the multivariable Cauchy coefficient expansion of a jointly complex-differentiable function on a closed polydisc, the Cauchy inequalities, and joint analyticity of such a function at every point of the open polydisc; series-expansion content only — no Osgood's lemma, no separately-holomorphic-implies-jointly-analytic statement, no Hartogs-type theorem, no several-variables Poincare lemma; no comparison-type statement of any kind"
+    - source: "the sheaf of holomorphic functions and holomorphic forms on C^n, and the one-variable holomorphic Poincare lemma (classical complex analysis; Morera-based primitives, cf. Griffiths-Harris Ch. 0 §2)"
+      lean: "HodgePilot.holomorphicSheaf, HodgePilot.exists_primitive_form"
+      module: "HodgePilot/HolomorphicSheaf.lean"
+      status: "proved"
+      note: "the sheaf of C-analytic functions on C^n via Mathlib's smoothness-generic structure-sheaf machinery instantiated at analyticity omega, with the differential d on holomorphic p-forms (d . d = 0 on analytic forms), and the one-variable holomorphic Poincare lemma (every analytic 1-form on a disc in C is d of a holomorphic 0-form); one complex variable or dimension-generic calculus only — no several-complex-variables claim; exactness in degrees >= 1 for n >= 2 variables is explicitly out of scope"
+    - source: "the affine group scheme of a commutative Hopf algebra, functor of points (Waterhouse, Introduction to Affine Group Schemes, ch. 3; via Mathlib's commHopfAlgCatEquivCogrpCommAlgCat equivalence)"
+      lean: "HodgePilot.coeffGroupScheme, HodgePilot.coeffPointsFunctor, HodgePilot.coeffPointsMulEquiv"
+      module: "HodgePilot/CoeffGroupScheme.lean"
+      status: "proved"
+      note: "the affine group scheme associated to the coefficient Hopf algebra of a weight-0 rational Hodge structure, in Mathlib's group-object spelling (a group object in the opposite of commutative Q-algebras, via the pin's Hopf-algebra <-> affine-group-scheme equivalence); its functor of points is a group under convolution for every commutative Q-algebra B, functorially; no Tannaka reconstruction, no equivalence of categories, no comparison with tensor-automorphisms of the fiber functor, and no classical name for this group scheme is claimed"
+    - source: "anchor computations for an affine group scheme: the trivial group and the multiplicative group G_m (classical; Waterhouse ch. 2)"
+      lean: "HodgePilot.unitCoeffAlgEquiv, HodgePilot.unitCoeffBialgEquiv, HodgePilot.laurentPointsUnitsEquiv, HodgePilot.gmGroupScheme"
+      module: "HodgePilot/CoeffAnchors.lean"
+      status: "proved"
+      note: "the coefficient Hopf algebra of the weight-0 unit object (Tate structure Q(0)) is computed to be Q itself, with trivial group of points; the coordinate ring of G_m (LaurentPolynomial, the pin's own Hopf algebra) has group of points identified with the unit group B^x, functorially; identification of the coefficient Hopf algebra of a general Tate structure Q(m) or a CM-type weight-0 anchor against these targets is explicitly staged as future work, not claimed here; no Tannaka reconstruction or Mumford-Tate claim"
+    - source: "the analytic topology on the C-points of a scheme, glued from affine charts (Serre, Geometrie algebrique et geometrie analytique, Ann. Inst. Fourier 6 (1956), §§1-2, as historical source for the construction)"
+      lean: "HodgePilot.Analytic.instTopSPoints, HodgePilot.Analytic.continuous_probe, HodgePilot.Analytic.affineSPointsHomeomorph"
+      module: "HodgePilot/AnalyticGlue.lean"
+      status: "proved"
+      note: "extends the affine analytic topology of HodgePilot.Analytic to an arbitrary scheme over C via the final topology from all affine charts (open immersions Spec A -> X), with continuity of points-maps induced by arbitrary C-morphisms, charts as open embeddings, and the affine-case comparison a homeomorphism; topological layer only — no analytic-space or manifold structure, no comparison theorem of any kind"
+    - source: "smooth affine C-schemes are complex manifolds, glued from localizations (classical; smoothness via Mathlib's RingHom.Locally / IsStandardSmoothOfRelativeDimension characterization)"
+      lean: "HodgePilot.ChartsSmoothAffine.isManifold_smoothAffine, HodgePilot.ChartsSmoothAffine.isManifold_smoothAffineScheme"
+      module: "HodgePilot/ChartsSmoothAffine.lean"
+      status: "proved"
+      note: "for a smooth affine C-scheme of pure relative dimension d, the analytic space of its C-points is a d-dimensional C-analytic (omega) manifold, charts transported from standard-smooth localization patches via the slice-chart inverse-function-theorem mechanism; relative dimension = rank of the Kaehler module Omega^1, explicitly not a Krull-dimension claim; no analytic-space or structure-sheaf refinement, no statement about non-affine or non-smooth schemes, no relation to any cohomological structure"
+    - source: "the C-points of a standard smooth presentation form a complex manifold (classical; the affine anchor case, cf. ChartsSmoothAffine for the glued generalization)"
+      lean: "HodgePilot.ChartsStandardSmooth.isManifold_cpoints, HodgePilot.ChartsStandardSmooth.instIsManifoldAffine, HodgePilot.ChartsStandardSmooth.instIsManifoldGm"
+      module: "HodgePilot/ChartsStandardSmooth.lean"
+      status: "proved"
+      note: "for a C-algebra with one global submersive presentation, the C-analytic (omega) manifold structure on its C-points, modeled on C^d with d the relative dimension (rank of Kaehler Omega^1, explicitly not Krull dimension); instantiated on affine n-space A^n and on the multiplicative group G_m; charted-space and IsManifold instances only, no analytic-space or structure-sheaf refinement, no relation to any cohomological structure"
+    - source: "slice charts via the analytic inverse function theorem (classical; standard submersion-chart construction, cf. Griffiths-Harris Ch. 0 §1)"
+      lean: "HodgePilot.SliceChart.sliceChartOfSubmersive, HodgePilot.SliceChart.sliceChart"
+      module: "HodgePilot/SliceChart.lean"
+      status: "proved"
+      note: "for a presubmersive presentation with invertible algebraic Jacobian at a C-point, the slice chart through that point, built from Mathlib's inverse function theorem fed by the Jacobian bridge; individual charts only — no ChartedSpace structure, no atlas, no IsManifold instance, no cross-chart compatibility statement (that is ChartsStandardSmooth/ChartsSmoothAffine); no dimension statement beyond indexing by the complementary variables, explicitly not a Krull-dimension claim"
+    - source: "the algebraic-to-analytic Jacobian bridge: Frechet calculus of polynomial maps at C-points (classical multivariate calculus)"
+      lean: "HodgePilot.JacobianBridge.hasStrictFDerivAt_extendedMap_equiv, HodgePilot.JacobianBridge.extendedMap"
+      module: "HodgePilot/JacobianBridge.lean"
+      status: "proved"
+      note: "connects Mathlib's algebraic Jacobian (via MvPolynomial.pderiv, for a presubmersive presentation) to the Frechet-analytic inverse function theorem: if the algebraic Jacobian is invertible at a C-point, the strict Frechet derivative of the extended presentation map is a continuous linear equivalence; multivariate-polynomial calculus and a Jacobian-invertibility transfer only — no manifold, no chart, no analytic-space structure, no statement about smooth varieties, and the inverse function theorem itself is not invoked here"
+    - source: "the junction: transport of algebraic de Rham hypercohomology toward the analytic point-space, along the comparison map (classical target of the Betti-de Rham comparison; no comparison theorem constructed)"
+      lean: "HodgePilot.Junction.deRhamJunctionAn, HodgePilot.Junction.junctionToBettiOfInputs, HodgePilot.Junction.deRhamJunctionPullbackAn"
+      module: "HodgePilot/Junction.lean"
+      status: "proved"
+      note: "transport of hypercohomology classes from the Zariski shore (algebraic de Rham hypercohomology, space-side presentation) to the analytic shore, along the continuous comparison map pi from the analytic point-space to the Zariski space, composed with pullback-adjunction counit; junctionToBettiOfInputs additionally takes two explicit hypothesis inputs (a chain map u : forms -> pushforward K, and a quasi-isomorphism e : constant sheaf -> K) that are NOT constructed here and NOT claimed to exist for any A — they name exactly what future chartwise-forms and analytic-Poincare-resolution campaigns must supply; every constructed map is a plain additive map, no isomorphism or comparison theorem of any kind is stated, implied, or approached; Betti names only sheaf cohomology of the constant sheaf"
+    - source: "the comparison morphism on global algebraic de Rham forms into the holomorphic de Rham complex, affine N-space (classical target of Grothendieck's algebraic-analytic comparison, 1966; no comparison theorem constructed)"
+      lean: "HodgePilot.ComparisonAffine.drRealize, HodgePilot.ComparisonAffine.comparisonChainMapN, HodgePilot.ComparisonAffine.comparisonHyperH"
+      module: "HodgePilot/ComparisonAffine.lean"
+      status: "proved"
+      note: "for affine N-space over C, a morphism of complexes of abelian sheaves on C^N from the constant-sheaf complex at the global algebraic de Rham complex to the holomorphic de Rham complex, generator-level (evaluation of presented forms realized as wedges of differentials, well defined because evaluation kills the presentation's four defining relations), with the induced map on hypercohomology compatible with the naive filtrations on both sides; constructs morphisms only — no claim that any constructed map is an isomorphism or quasi-isomorphism; the classical algebraic/holomorphic de Rham comparison theorem is explicitly not formalized, assumed, stated, or implied"
+    - source: "the complex-analytic manifold structure on the C-points of a smooth variety, chart-theoretic layer (Serre, Geometrie algebrique et geometrie analytique, Ann. Inst. Fourier 6 (1956), sections 1-2, at the level of manifold structure only)"
+      lean: "HodgePilot.ChartsGlue.isManifold_sPointsSmooth, HodgePilot.ChartsGlue.chartedSpaceSPointsSmooth, HodgePilot.ChartsGlue.analyticAt_glueChart_trans"
+      module: "HodgePilot/ChartsGlue.lean"
+      status: "proved"
+      note: "gluing the affine-stage charts over affine opens: for any scheme X whose structure morphism to Spec C is smooth of relative dimension d, the analytic point-space SPoints is a d-dimensional C-analytic (omega) manifold; d is relative dimension throughout, no Krull-dimension statement; charted-space and IsManifold structures only, no analytic-space or structure-sheaf refinement, no cohomological structure, no comparison theorem of any kind"
+    - source: "the realization of algebraic differential forms as holomorphic forms on affine N-space, transported into hypercohomology along the analytic-to-Zariski comparison map (construction-level background: Grothendieck, On the de Rham cohomology of algebraic varieties, Publ. Math. IHES 29 (1966) — the comparison THEOREM is not formalized, stated, or approached)"
+      lean: "HodgePilot.JunctionForms.formsInput, HodgePilot.JunctionForms.junctionForms, HodgePilot.JunctionForms.junctionFormsToBettiOfInput"
+      module: "HodgePilot/JunctionForms.lean"
+      status: "proved"
+      note: "the compiled global-forms comparison chain map on affine N-space, transported to the pushforward form the junction template consumes, and the junction instantiated at it: a constructed additive map from hypercohomology (on the Zariski space) of the constant-sheaf complex at the global algebraic de Rham complex to hypercohomology of the holomorphic de Rham complex; the continuation to constant-sheaf cohomology is conditional on a named analytic input (the N-variable holomorphic Poincare resolution) that is hypothesized, never asserted; no map is claimed to be an isomorphism or quasi-isomorphism; no comparison theorem of any kind; nothing here makes the Hodge conjecture statable"
+    - source: "the Mumford-Tate group of a rational Hodge structure (classical definition: Mumford 1966; Deligne-Milne-Ogus-Shih, LNM 900, I section 3), rendered here by a coefficient-Hopf-algebra definition, not the classical Deligne-torus definition"
+      lean: "HodgePilot.mumfordTateGroup, HodgePilot.mumfordTateHopf, HodgePilot.mumfordTateGroupUnitIso, HodgePilot.not_mumfordTateIsGm_unit"
+      module: "HodgePilot/MumfordTate.lean"
+      status: "proved"
+      note: "definition module: the affine group scheme of the coefficient Hopf algebra of the tensor-word diagram of a weight-0 rational Hodge structure, named the Mumford-Tate group scheme strictly in the design-memo sense; agreement with the classical Mumford-Tate group (Zariski closure of the Deligne-torus image) is NOT proven and not asserted anywhere; calibrations: the trivial anchor is a theorem (the unit object yields the trivial group scheme), the multiplicative anchor is a named comparison Prop that provably FAILS on the unit object (the definition separates the two anchors); no Tannaka reconstruction, no equivalence of categories, no comparison with fiber-functor automorphisms"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
