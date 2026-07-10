@@ -29,8 +29,12 @@ classical reading of the membership predicate as the rational
 Theory and Complex Algebraic Geometry I* (2002), §8.3 and Ch. 11) — and,
 at this rung, that reading additionally requires the hypothesized inputs
 `u`, `e` to be the canonical comparison and augmentation data, which are
-not constructed here.  None of P1–P5 is proved in this repository, none is
-assumed, and none is used in any definition or proof.
+not constructed here.  Per-`Prop` status: P3 is now proved (in
+`HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement`) and still used
+nowhere; P1, P2, P4 and P5 are open (P1's model-space case on `ℂⁿ` is
+proved separately — see the P1 entry below — but P1 as a named per-space
+`Prop` is undeclared); none of P1–P5 is assumed, and none is used in any
+definition or proof.
 
 ## Main definitions
 
@@ -95,9 +99,12 @@ spelling would render the *integral* analogue of the classical statement,
 which is classically FALSE (Atiyah–Hirzebruch, *Analytic cycles on complex
 manifolds*, Topology 1 (1962); Kollár's counterexamples for the curve
 case of degree obstructions).  On the classical carriers (torsion-free,
-divisible) the `m`-form and ℚ-span membership agree; a ℚ-module structure
-on the Betti carrier making the span form available verbatim is a priced
-hardening stage, after which the `m`-form is kept as an equivalent lemma.
+divisible) the `m`-form and ℚ-span membership agree; the ℚ-module
+structure on the Betti carrier making the span form available verbatim is
+shipped in `HodgePilot.BettiQModule.instModuleRatBettiQ`, and the
+equivalence of the `m`-form with ℚ-span membership is proved there in
+`hodgeShapeOfInputs_iff_span` and `hodgeShapeOfInputsProper_iff_span` (the
+`m`-form is kept as the equivalent lemma).
 
 ## Two carriers named "Betti"
 
@@ -130,8 +137,9 @@ sheaf-condition content) remains THE algebraic de Rham cohomology of this
 development; the predicate below is stated on the space-side presentation
 `DeRhamSheaf.hyperHdRSpace` because that is where the continuous map `π`
 lives.  The group-level agreement of the two carriers is precisely P3 —
-stated in `DeRhamSheaf`, never proved, and **not used here**: the
-predicate simply reads the space-side carrier.
+stated in `DeRhamSheaf`, proved in
+`HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement`, and still used
+nowhere here: the predicate simply reads the space-side carrier.
 
 ## Normalization
 
@@ -151,11 +159,12 @@ used with its additive structure only, the filtration is an
 `AddSubgroup`, and no ℚ- or ℂ-module structure is claimed for any carrier
 in this file.
 
-## The named unproved `Prop`s (each cited; none proved, assumed, or used)
+## The named `Prop`s (each cited; P3 proved; P1–P2, P4–P5 open; none used)
 
 Five classical statements govern the classical reading of these shapes.
 Two are stated in this repository as named `Prop`s (in
-`HodgePilot.DeRhamSheaf`); three are planned names, not yet declared
+`HodgePilot.DeRhamSheaf`) — of these, P3 now carries a proof term in
+`HodgePilot.DeRhamSpaceAgree`; three are planned names, not yet declared
 anywhere.  None is used in any definition or proof; the names below occur
 in this file only inside documentation.
 
@@ -165,9 +174,11 @@ in this file only inside documentation.
   Poincaré statement.  Classical: Griffiths–Harris, *Principles of
   Algebraic Geometry*, Ch. 0 §2; Voisin I, §2.3.  In this repository the
   one-variable case is a proven theorem
-  (`HodgePilot.DiscResolution.analyticDeRhamEquiv`); no several-variable
-  case is proven or claimed, which is why the input `e` below is a plain
-  chain map.
+  (`HodgePilot.DiscResolution.analyticDeRhamEquiv`), and the model-space
+  case on `ℂⁿ` for every `n` and every degree is proved in
+  `HodgePilot.PolydiscResolution.quasiIso_resolutionMap`; nonetheless P1
+  as a per-space named `Prop` remains undeclared and unused, and the input
+  `e` below remains a plain chain map.
 * **P2 — `DeRhamComparisonIso`** (planned; not yet declared): the
   statement that the junction composite is bijective — the
   analytic–algebraic comparison statement.  Classical: Grothendieck, *On
@@ -177,9 +188,10 @@ in this file only inside documentation.
   it exists in this development beyond constructed maps whose bijectivity
   is nowhere claimed.
 * **P3 — `HodgePilot.DeRhamSheaf.HyperHdRSpaceAgreement`** (stated there;
-  never proved, never used): the site-level and space-level de Rham
-  hypercohomologies agree.  Classical: cohomology along a dense-subsite
-  equivalence (SGA 4 III; Stacks Project, comparison-of-sites lemmas).
+  proved in `HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement`; still
+  used nowhere): the site-level and space-level de Rham hypercohomologies
+  agree.  Classical: cohomology along a dense-subsite equivalence (SGA 4
+  III; Stacks Project, comparison-of-sites lemmas).
 * **P4 — `SingularSheafComparison`** (planned; not yet declared): on the
   analytic point-space, sheaf cohomology of the constant sheaf `ℚ` agrees
   with singular cohomology.  Classical for locally contractible spaces:
@@ -273,8 +285,9 @@ unifies with the inferred site of `DeRhamSheaf.hyperHdRSpace` and
 `AddSubgroup` mapping applies.  Site-vs-space policy (module docstring):
 the site-level `DeRhamSheaf.hodgeFiltrationDR` remains the primary object;
 the group-level agreement of the two presentations is the named `Prop` P3
-(`DeRhamSheaf.HyperHdRSpaceAgreement`) — stated there, never proved, and
-**not used here**.  This is the filtration underlying the classical Hodge
+(`DeRhamSheaf.HyperHdRSpaceAgreement`) — stated there, proved in
+`HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement`, and still **not used
+here**.  This is the filtration underlying the classical Hodge
 filtration; **no** degeneration or Hodge-theoretic statement is made or
 implied. -/
 def dRSpaceFiltrationC (p n : ℤ) :
@@ -332,9 +345,10 @@ quasi-isomorphism hypothesis) — and nothing asserts that any such
 
 This definition is **not** the classical Hodge condition: its relation to
 the classical rational-`F^p` condition on weight-`2p` classes is exactly
-as strong as the named unproved `Prop`s P1–P3 of the module docstring
-(plus the canonicity of the hypothesized inputs) and no stronger.  No
-claim is made that any of the maps involved is an isomorphism. -/
+as strong as P1 and P2 of the module docstring (P3 is proved in
+`HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement` and not used here),
+plus the canonicity of the hypothesized inputs, and no stronger.  No claim
+is made that any of the maps involved is an isomorphism. -/
 def IsHodgeClassOfInputs
     (K : CochainComplex (Sheaf (Opens.grothendieckTopology (anTop A))
       AddCommGrpCat.{0}) ℤ)
@@ -460,9 +474,10 @@ end ProperShape
 
 /-! ## 5. Named-`Prop` receipts
 
-The named unproved `Prop`s of the module docstring are used **nowhere** in
-this file: `DeRhamSheaf.HyperHdRSpaceAgreement` (P3) and
-`DeRhamSheaf.BettiDeRhamComparison` (P5) are stated in
+The named `Prop`s of the module docstring are used **nowhere** in
+this file: `DeRhamSheaf.HyperHdRSpaceAgreement` (P3, proved in
+`HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement`) and
+`DeRhamSheaf.BettiDeRhamComparison` (P5, unproved) are stated in
 `HodgePilot.DeRhamSheaf` and are referenced in this file only inside
 documentation; `HolomorphicPoincareResolution` (P1), `DeRhamComparisonIso`
 (P2) and `SingularSheafComparison` (P4) are planned names that are not yet

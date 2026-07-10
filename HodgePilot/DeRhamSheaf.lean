@@ -37,10 +37,12 @@ machinery of `HodgePilot.Hyper`.
   on the underlying topological space of `X`, along the dense-subsite
   equivalence `sheafEquiv` (object-level transport; the additivity of
   `sheafEquiv.functor` is proved here);
-* named documentation `Prop`s (stated, **never used**, and nowhere claimed
-  as theorems): `HyperHdRSpaceAgreement` (agreement of site-level and
-  space-level hypercohomology) and `BettiDeRhamComparison` (the Betti–de
-  Rham comparison for a smooth affine ℂ-algebra).
+* named documentation `Prop`s (stated here, **never used**):
+  `HyperHdRSpaceAgreement` (agreement of site-level and space-level
+  hypercohomology) — now proved one module over, in
+  `HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement`, and still used
+  nowhere — and `BettiDeRhamComparison` (the Betti–de Rham comparison for
+  a smooth affine ℂ-algebra) — unproved and used nowhere.
 
 ## The sheaf condition
 
@@ -778,7 +780,10 @@ end Hypercohomology
 The dense-subsite equivalence `sheafEquiv` moves the de Rham sheaves and
 their complex to the category of sheaves on the underlying topological space
 of `X`.  This is object-level transport; the induced comparison of
-hypercohomology groups is the *deferred* `HyperHdRSpaceAgreement` below. -/
+hypercohomology groups is the `HyperHdRSpaceAgreement` `Prop` below, now
+proved one module over in
+`HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement` and still used
+nowhere. -/
 
 section Space
 
@@ -811,13 +816,14 @@ noncomputable abbrev hyperHdRSpace (n : ℤ) : Type _ :=
   Hyper.sheafHyperH _ (Hyper.zConstSheaf _)
     (Hyper.reindexZ (deRhamSheafComplexSpaceN φ)) n
 
-/-- **Named documentation `Prop` (stated, never proved, never used)**: the
-site-level and space-level de Rham hypercohomologies agree.  This is the
-expected compatibility along the dense-subsite equivalence (R4 of the
-comparison design); the `Ext`-level transport `Functor.mapExtAddHom` along
-`sheafEquiv.functor` is available at this Mathlib, and the full
-hypercohomology-level agreement is deliberately deferred.  Nothing in this
-development assumes or uses this `Prop`. -/
+/-- **Named documentation `Prop` (stated here, proved one module over,
+never used)**: the site-level and space-level de Rham hypercohomologies
+agree.  This is the expected compatibility along the dense-subsite
+equivalence (R4 of the comparison design); the `Ext`-level transport
+`Functor.mapExtAddHom` along `sheafEquiv.functor` is available at this
+Mathlib, and the full hypercohomology-level agreement now carries a proof
+term in `HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement`.  Nothing in
+this development assumes or uses this `Prop`. -/
 def HyperHdRSpaceAgreement : Prop :=
   ∀ n : ℤ, Nonempty (hyperHdR φ n ≃+ hyperHdRSpace φ n)
 

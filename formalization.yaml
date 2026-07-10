@@ -463,6 +463,26 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.ComparisonLocalize.localizedRealize"
+    file: "HodgePilot/ComparisonLocalize.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ComparisonLocalize.IsHodgeClassAnDR"
+    file: "HodgePilot/ComparisonLocalize.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.AnalyticFormsCharts.analyticDeRhamComplexChartsZ"
+    file: "HodgePilot/AnalyticFormsCharts.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.toComod"
+    file: "HodgePilot/GeneratedSub.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -522,7 +542,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 2599 declarations axiom-audited in CI (standard three
+    Kernel-checked; 2781 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -642,7 +662,7 @@ alignment:
       lean: "HodgePilot.DeRhamSheaf.isSheaf_presheafSite, HodgePilot.DeRhamSheaf.hyperHdR, HodgePilot.DeRhamSheaf.hodgeFiltrationDR"
       module: "HodgePilot/DeRhamSheaf.lean"
       status: "proved"
-      note: "degree-p de Rham presheaf on the small affine Zariski site is a genuine sheaf (no sheafification), proved from the DeRhamLocalize localization theorem; scheme-level de Rham hypercohomology and its naive (brutal-truncation) filtration F^p; two named documentation Props (HyperHdRSpaceAgreement, BettiDeRhamComparison) are stated, never proved, never used; no degeneration, no Hodge decomposition, no comparison theorem with any other cohomology theory"
+      note: "degree-p de Rham presheaf on the small affine Zariski site is a genuine sheaf (no sheafification), proved from the DeRhamLocalize localization theorem; scheme-level de Rham hypercohomology and its naive (brutal-truncation) filtration F^p; two named documentation Props (HyperHdRSpaceAgreement, BettiDeRhamComparison) are stated here and used nowhere - HyperHdRSpaceAgreement now carries a proof term in DeRhamSpaceAgree.hyperHdRSpaceAgreement (proved one module over), BettiDeRhamComparison remains unproved; no degeneration, no Hodge decomposition, no comparison theorem with any other cohomology theory"
     - source: "quasi-isomorphisms of complexes of sheaves are detected on stalks (classical sheaf theory); the holomorphic de Rham complex of abelian sheaves on C^n (Grothendieck 1966, analytic analogue)"
       lean: "HodgePilot.StalkDetect.quasiIso_of_stalkwise_quasiIso, HodgePilot.StalkDetect.holomorphicDeRhamComplexN, HodgePilot.StalkDetect.augment"
       module: "HodgePilot/StalkDetect.lean"
@@ -795,6 +815,22 @@ alignment:
       module: "HodgePilot/DeRhamExterior.lean"
       status: "proved"
       note: "an explicit B-linear equivalence DR A B n = exterior power of the Kahler module, for every commutative A-algebra B and every degree n, with explicit inverse and both round trips, compatible with the shipped degree-at-most-1 identifications and with the differential in wedge form on generators; an internal ring-level identification between two presentations of the same classical object - no analytic, topological, or Hodge-theoretic content"
+
+    - source: "realization of localized algebraic differential forms as holomorphic forms on non-vanishing loci, and the comparison morphism at the genuine algebraic de Rham sheaf source on affine N-space (construction level; background Grothendieck, Publ. Math. IHES 29 (1966) - the comparison THEOREM is not formalized, stated, or approached)"
+      lean: "HodgePilot.ComparisonLocalize.localizedRealize, HodgePilot.ComparisonLocalize.dSection_localizedRealize, HodgePilot.ComparisonLocalize.locChainMapN, HodgePilot.ComparisonLocalize.junctionDRToBetti, HodgePilot.ComparisonLocalize.IsHodgeClassAnDR"
+      module: "HodgePilot/ComparisonLocalize.lean"
+      status: "proved"
+      note: "the localized-realization joint: DR-of-localizations lift to holomorphic forms on non-vanishing loci (IsLocalizedModule.lift, characterizing identity carried as a lemma, d-compatibility by a denominator-clearing uniqueness argument), assembled cover-densely into a chain map whose source is the genuine algebraic de Rham sheaf complex on affine N-space, fed through the junction, continued to constant-sheaf cohomology through the model-scope resolution, and instantiated as the Hodge-class predicate at the de Rham-sheaf source (IsHodgeClassAnDR) - retiring the wave-9 global-forms source calibration; every constructed map is an additive map or chain map with iso-ness explicitly disclaimed; no comparison theorem of any kind; nothing here makes the Hodge conjecture statable"
+    - source: "the analytic de Rham complex of abelian sheaves on the point-space of a smooth C-scheme, assembled chartwise from the model complex (construction level; chart-theoretic continuation of Serre, GAGA, sections 1-2)"
+      lean: "HodgePilot.AnalyticFormsCharts.formSheafChartsAb, HodgePilot.AnalyticFormsCharts.analyticDeRhamComplexChartsZ, HodgePilot.AnalyticFormsCharts.augmentSingleCharts, HodgePilot.AnalyticFormsCharts.chartSectionEquiv"
+      module: "HodgePilot/AnalyticFormsCharts.lean"
+      status: "proved"
+      note: "atlas-compatible families of model-sheaf sections over the glued charts of a smooth C-scheme's analytic point-space form sheaves; the chartwise analytic de Rham complex with differential gated through the pin's pullback of exterior derivatives, and its degree-zero augmentation from the constant sheaf as a plain chain map; NO exactness, resolution, or quasi-isomorphism statement is made for this complex here (its certification is a separately staged unit), and no comparison of any kind with any algebraic or singular theory"
+    - source: "the tensor subcategory generated by an object, with its comparison functor to finite-dimensional comodules over the coefficient Hopf algebra (Deligne-Milne, Tannakian Categories, framework at construction level; no reconstruction theorem)"
+      lean: "HodgePilot.GeneratedSub, HodgePilot.toComod, HodgePilot.toComod_faithful, HodgePilot.ToComodFullAtPolarizableWords, HodgePilot.mumfordTateWordGenerated_unit"
+      module: "HodgePilot/GeneratedSub.lean"
+      status: "proved"
+      note: "the retract-of-finite-biproducts-of-words subcategory generated by a weight-0 rational Hodge structure, comodule structures transported onto retracts, the comparison functor commuting with the forgetful functors on the nose, faithful unconditionally; fullness is stated at explicit per-word polarizability hypothesis scope only (never category-level semisimplicity); the Mumford-Tate name carries its definitional caveat wherever it appears; the generation Prop's first calibration instance is proved for the unit object; no Tannaka reconstruction, no equivalence of categories claimed"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:

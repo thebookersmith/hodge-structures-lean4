@@ -57,8 +57,9 @@ isomorphism**, and no comparison theorem of any kind is stated, implied, or
 approached.  The source of the de Rham instantiations is the *space-side*
 presentation `hyperHdRSpace` of the de Rham hypercohomology; its agreement
 with the site-level `hyperHdR` is the named documentation `Prop`
-`HodgePilot.DeRhamSheaf.HyperHdRSpaceAgreement` (stated there, never proved,
-never used — and not used here either).  The hypotheses `u` and `e` of the
+`HodgePilot.DeRhamSheaf.HyperHdRSpaceAgreement` (stated there, proved in
+`HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement`, never used — and not
+used here either).  The hypotheses `u` and `e` of the
 conditional definitions are *inputs*, not theorems: nothing here asserts
 their existence for any `A`; they name precisely what the chartwise-forms
 and analytic-resolution campaigns must construct.  The word *Betti* is, as

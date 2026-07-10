@@ -200,7 +200,8 @@ here asserts its existence.  A constructed additive map; **no claim is made that
 it is an isomorphism**.  The source is the *space-side* presentation
 `hyperHdRSpace`; its agreement with the site-level `hyperHdR` is the named
 documentation `Prop` `HodgePilot.DeRhamSheaf.HyperHdRSpaceAgreement` (stated
-elsewhere, never proved, never used, and not used here). -/
+elsewhere, proved in `HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement`,
+never used, and not used here). -/
 theorem deRhamJunctionAn_exists
     (A : Type) [CommRing A] [Algebra ℂ A]
     (K : CochainComplex (Sheaf (Opens.grothendieckTopology (anTop A))

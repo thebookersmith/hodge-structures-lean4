@@ -336,7 +336,9 @@ memo, and NO build-report prose. Checklist, chapter and verse:
    carries its characterizing identity as a compiled lemma.
 6. **Hypotheses semantics.** Pin's `Smooth` (smooth of some relative dimension?
    check the class's definition against EGA IV 17) and `IsProper` (separated +
-   universally closed + finite type — EGA II 5.4); the proper-vs-projective
+   universally closed + locally of finite type — the pin class; extensionally
+   equivalent to EGA II 5.4's finite-type condition since the pin proves
+   universally closed ⟹ quasi-compact); the proper-vs-projective
    docstring (A8) present and accurate.
 7. **The conjecture shape.** Quantifier audit (A6): the denominator-cleared
    ℚ-span form; `m ≠ 0`; parameterization over `cyc` with the NOT-the-conjecture

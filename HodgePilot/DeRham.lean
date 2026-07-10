@@ -68,14 +68,13 @@ degeneration statements are formalized or claimed.
 
 ## Credits
 
-## Credits
-
 The design builds directly on Mathlib's Kähler differential presentation
 (`KaehlerDifferential.kerTotal`, by A. Cavalleri and A. Yang) and, for the
 degree-≤1 comparison, on the `quotKerTotalEquiv` API. The homological
 packaging uses J. Riou's `ShortComplex`/homology framework, and the exterior
-power API of S. Morel and J. Riou informs the (separately staged)
-identification of higher-degree terms with `⋀[B]^n Ω[B⁄A]`.
+power API of S. Morel and J. Riou informs the identification of
+higher-degree terms with `⋀[B]^n Ω[B⁄A]`, staged and shipped in
+`HodgePilot.DeRhamExterior` (`DeRham.exteriorPowerEquiv`).
 
 This file's design is independent: the pinned Mathlib (manifest `fabf563a`)
 contains no algebraic de Rham complex or algebraic de Rham cohomology in any

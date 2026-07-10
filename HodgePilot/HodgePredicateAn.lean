@@ -34,8 +34,9 @@ What this file is entitled to claim, in full: *the common-target
 Hodge-class predicate fully instantiated on affine `N`-space over `ℂ` at
 the global-forms source: every object and every map in the membership is
 constructed, and the classical isomorphism statements that would certify a
-classical reading are named unproved `Prop`s (in
-`HodgePilot.HodgePredicate` and `HodgePilot.DeRhamSheaf`), used nowhere.*
+classical reading are named `Prop`s (in `HodgePilot.HodgePredicate` and
+`HodgePilot.DeRhamSheaf`) — P1, P2, P4, P5 open and P3 proved one module
+over in `HodgePilot.DeRhamSpaceAgree` — used nowhere.*
 Affine `N`-space has no interesting Hodge classes classically — its
 positive-degree rational cohomology vanishes — so this rung is an
 engineering receipt for the statement pipeline, **not a mathematical
@@ -119,11 +120,16 @@ The predicate consumes it as a **plain chain map** — quasi-isomorphy is
 neither hypothesized nor asserted anywhere in this file.  Whether this map
 is a quasi-isomorphism is precisely the several-variable holomorphic
 Poincaré statement — P1 of the named-`Prop`s block of
-`HodgePilot.HodgePredicate`, neither proven nor claimed nor used here; the
-one-variable analogue, on the model space of the plane, is a proven
-theorem at its own scope (`DiscResolution.quasiIso_resolutionMap`,
-consumed by `DiscResolution.analyticDeRhamEquiv`), and nothing here
-extends it to any `N > 1`.
+`HodgePilot.HodgePredicate`.  P1 as a named per-space `Prop` is undeclared
+and unused here; but on the model space `ℂᴺ` for every `N` this
+quasi-isomorphism is a proved theorem
+(`PolydiscResolution.quasiIso_resolutionMap`, upgrading the one-variable
+`DiscResolution.quasiIso_resolutionMap`), and a certified twin of
+`augmentSingle N` — of the *same type* — carrying that quasi-isomorphism
+certificate is shipped as `PolydiscResolution.analyticResolutionInput`.
+That certified twin is deliberately **not** consumed at this rung: the
+predicate here takes `augmentSingle N` as a **plain chain map**, so no
+quasi-isomorphism is claimed, hypothesized, or used in this file.
 
 ## Quantifier discipline (the `m`-form is the ℚ-span reading)
 
@@ -136,11 +142,15 @@ class": it must never be "simplified" to `∃ z, c = cyc z`, which on these
 classical statement — classically FALSE (Atiyah–Hirzebruch, *Analytic
 cycles on complex manifolds*, Topology 1 (1962); Kollár's degree
 counterexamples).  On the classical carriers (torsion-free and divisible)
-the `m`-form and ℚ-span membership agree; a ℚ-module structure on the
-Betti carrier making the span form available verbatim is the priced
-hardening stage SA.H1, after which the `m`-form is kept as a
-proven-equivalent lemma.  The docstring of `hodgeShapeAnOfInput` restates
-this discipline.
+the `m`-form and ℚ-span membership agree; the ℚ-module structure on the
+Betti carrier making the span form available verbatim is shipped in
+`HodgePilot.BettiQModule.instModuleRatBettiQ`, and the equivalence of the
+`m`-form with ℚ-span membership is proved there for the abstract and
+proper shapes (`hodgeShapeOfInputs_iff_span`,
+`hodgeShapeOfInputsProper_iff_span`).  No `iff_span` twin for the
+`An`-shape `hodgeShapeAnOfInput` exists yet, so here the `m`-form remains
+the ℚ-span reading directly.  The docstring of `hodgeShapeAnOfInput`
+restates this discipline.
 
 ## The cycle-class input
 
@@ -223,11 +233,15 @@ single/reindexing identifications; receipt: `augmentSingle_f_zero`).  A
 constructed chain map, consumed below as a **plain chain map**: **no claim
 is made that it is a quasi-isomorphism** — that statement is the
 several-variable holomorphic Poincaré statement, P1 of
-`HodgePilot.HodgePredicate`'s named-`Prop`s block, neither proven nor
-claimed nor used in this repository; its one-variable analogue is proven
-at its own scope in `HodgePilot.DiscResolution`
-(`quasiIso_resolutionMap`, on the model space of the plane), and nothing
-here extends that theorem to any `N > 1`. -/
+`HodgePilot.HodgePredicate`'s named-`Prop`s block, undeclared as a named
+per-space `Prop` and used nowhere in this file.  On the model space `ℂᴺ`
+that quasi-isomorphism is nonetheless a proved theorem for every `N`
+(`HodgePilot.PolydiscResolution.quasiIso_resolutionMap`, upgrading the
+one-variable `HodgePilot.DiscResolution.quasiIso_resolutionMap`), and a
+certified twin of this map of the same type — carrying that
+quasi-isomorphism certificate — is shipped as
+`HodgePilot.PolydiscResolution.analyticResolutionInput`; it is
+deliberately not consumed here. -/
 def augmentSingle :
     (CochainComplex.singleFunctor
         (Sheaf (Opens.grothendieckTopology (TopCat.of (Fin N → ℂ)))
@@ -303,9 +317,10 @@ statement pipeline, not a mathematical flag.
 
 This definition is **not** the classical Hodge condition: its relation to
 the classical rational-`F^p` condition on weight-`2p` classes is exactly
-as strong as the named unproved `Prop`s of `HodgePilot.HodgePredicate`
-(P1–P3), *plus* the global-forms-vs-localized-forms calibration of the
-module docstring, and no stronger.  No claim is made that any of the maps
+as strong as P1 and P2 of `HodgePilot.HodgePredicate` (P3 is proved in
+`HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement` and not used here),
+*plus* the global-forms-vs-localized-forms calibration of the module
+docstring, and no stronger.  No claim is made that any of the maps
 involved is an isomorphism. -/
 def IsHodgeClassAn (p : ℕ) (c : bettiQ (TopCat.of (Fin N → ℂ)) (2 * p)) : Prop :=
   uLegAn N (2 * p) c ∈
