@@ -413,6 +413,26 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.CartierClass.cdivCycleClass"
+    file: "HodgePilot/CartierClass.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgePredicate.IsHodgeClassOfInputs"
+    file: "HodgePilot/HodgePredicate.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgePredicate.hodgeShapeOfInputs"
+    file: "HodgePilot/HodgePredicate.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.PolydiscPoincare.exists_primitive_form_polydisc"
+    file: "HodgePilot/PolydiscPoincare.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -472,7 +492,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 2371 declarations axiom-audited in CI (standard three
+    Kernel-checked; 2481 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -695,6 +715,22 @@ alignment:
       module: "HodgePilot/MumfordTate.lean"
       status: "proved"
       note: "definition module: the affine group scheme of the coefficient Hopf algebra of the tensor-word diagram of a weight-0 rational Hodge structure, named the Mumford-Tate group scheme strictly in the design-memo sense; agreement with the classical Mumford-Tate group (Zariski closure of the Deligne-torus image) is NOT proven and not asserted anywhere; calibrations: the trivial anchor is a theorem (the unit object yields the trivial group scheme), the multiplicative anchor is a named comparison Prop that provably FAILS on the unit object (the definition separates the two anchors); no Tannaka reconstruction, no equivalence of categories, no comparison with fiber-functor automorphisms"
+
+    - source: "Cartier divisors and the divisor class map into H^1(X, O_X^*) via the units-of-rational-functions short exact sequence (Hartshorne, Algebraic Geometry, II.6, Cartier-divisor layer; connecting homomorphism as in Grothendieck-style sheaf cohomology)"
+      lean: "HodgePilot.CartierClass.CDiv, HodgePilot.CartierClass.cdivClass, HodgePilot.CartierClass.divOf, HodgePilot.CartierClass.cdivClass_eq_zero_iff, HodgePilot.CartierClass.cdivCycleClass"
+      module: "HodgePilot/CartierClass.lean"
+      status: "proved"
+      note: "for an integral scheme: the skyscraper sheaf of units of the function field, the short exact sequence O_X^* -> K^* -> K^*/O_X^*, Cartier divisors CDiv X = H^0(X, K^*/O_X^*) with the Ext-connecting class map cdivClass into H^1(X, O_X^*), divisors of rational functions with cdivClass(divOf f) = 0 and the exactness iff (a divisor class is trivial in H^1 iff it is the divisor of a rational function), and the composite cdivCycleClass = chernOneF . cdivClassAffine into F^1 of degree-2 de Rham hypercohomology on the affine site; no Picard group is constructed and no identification with Pic(X) or CH^1 is claimed; the Cartier-vs-Weil relationships are stated only as named unproved Props (CartierWeilComparison, WeilCartierOnRegular), used nowhere; no comparison theorem of any kind"
+    - source: "the SHAPE of the Hodge-class condition and of the Hodge-conjecture statement, rendered over constructed carriers with the remaining analytic inputs as named hypotheses (calibration targets: Deligne, The Hodge conjecture, Clay Millennium problem description; Voisin, Hodge Theory and Complex Algebraic Geometry I)"
+      lean: "HodgePilot.HodgePredicate.uLeg, HodgePilot.HodgePredicate.dRSpaceFiltration, HodgePilot.HodgePredicate.IsHodgeClassOfInputs, HodgePilot.HodgePredicate.hodgeShapeOfInputs"
+      module: "HodgePilot/HodgePredicate.lean"
+      status: "proved"
+      note: "definitions only, and deliberately so: a Hodge-class membership predicate whose u-leg (coefficient change + degree bridge along a hypothesized augmentation input) and v-leg (the junction transport along a hypothesized forms input) are fully constructed, and a conjecture shape parameterized over a cycle-class input cyc (a PARAMETER, never an existence-Prop) in the denominator-cleared form (exists m /= 0 and a cycle z with m-scaled class equal to cyc z) - the rational-span rendering that avoids stating the integral Hodge conjecture (classically false: Atiyah-Hirzebruch, Kollar); the two analytic inputs are hypotheses of definitions, never asserted to exist; the shipped cycleClass of RatEquiv has a different source type and is explicitly NOT the parameter; affine and smooth-proper section shapes; nothing here is the Hodge conjecture, no instantiation is claimed to exist, and nothing here makes the Hodge conjecture statable"
+    - source: "the holomorphic Poincare lemma on polydiscs in several complex variables: closed holomorphic p-forms (p >= 1) on a polydisc have holomorphic primitives (Griffiths-Harris, Principles of Algebraic Geometry, Ch. 0 sec. 2, several-variables analytic layer; series/differentiability substrate cf. Hormander sec. 2.2)"
+      lean: "HodgePilot.PolydiscPoincare.radialContract, HodgePilot.PolydiscPoincare.analyticOnNhd_radialContract, HodgePilot.PolydiscPoincare.extDeriv_radialContract_of_closed, HodgePilot.PolydiscPoincare.exists_primitive_form_polydisc, HodgePilot.PolydiscPoincare.const_of_extDeriv_eq_zero_ball, HodgePilot.PolydiscPoincare.analyticOnNhd_of_differentiableOn"
+      module: "HodgePilot/PolydiscPoincare.lean"
+      status: "proved"
+      note: "every closed jointly-analytic form of positive degree on an open polydisc, sup-norm ball, or disc-star-shaped open subset of C^n has a jointly-analytic primitive, in every dimension and every positive degree (values in any complete normed C-space), via a radial homotopy operator differentiated under the integral, with the degree-0 kernel locally constant and the standalone bridge that differentiable functions on open subsets of C^n are jointly analytic; to our knowledge the first several-complex-variables exactness theorem in a proof assistant; exactness is claimed exactly at this generality - no sheaf or stalk statement, no resolution claim (a later stage), no Osgood/Hartogs (hypotheses are joint), no comparison-type statement of any kind"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
