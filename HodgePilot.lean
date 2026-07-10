@@ -81,3 +81,6 @@ import HodgePilot.DeRhamSpaceAgree
 import HodgePilot.BettiQModule
 import HodgePilot.LocallyContractible
 import HodgePilot.DeRhamExterior
+import HodgePilot.ComparisonLocalize
+import HodgePilot.AnalyticFormsCharts
+import HodgePilot.GeneratedSub
