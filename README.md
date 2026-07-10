@@ -325,6 +325,17 @@ against [`comparator.json`](comparator.json) — gives an adversarial, kernel-le
 certificate that the project proves exactly what these pure-Mathlib statements
 say. If it did not, `Solution` would fail to build.
 
+The extension pair `ChallengeExt.lean` / `SolutionExt.lean` (paired by
+[`comparator_ext.json`](comparator_ext.json)) does the same for the geometry
+headline flags — the c₁ map into F¹, the manifold theorems (affine and
+all-smooth-scheme), the one-variable resolution, and the junction shapes with
+their named-hypothesis inputs carried as explicit binders. These statements
+reference project-constructed carriers, so, unlike `Challenge.lean`, the
+extension imports `HodgePilot`: the certified claim is "the shipped declaration
+inhabits this stated type" (existence flags in `Nonempty` form), which is the
+maximal faithfulness available for objects Mathlib does not yet contain. Each
+statement carries its full non-claims calibration in its docstring.
+
 **If you are reviewing this repository for correctness**, the artifacts to check
 first are: the axiom audit in `HodgePilot/Tier4.lean` and the witness logs in
 `audit/`; the CI status; and `Solution.lean` / `comparator.json`. Read the

@@ -1,0 +1,14 @@
+{
+    "challenge_module": "ChallengeExt",
+    "solution_module": "SolutionExt",
+    "theorem_names": [
+        "ChallengeExt.chernOneF_exists",
+        "ChallengeExt.manifold_smoothAffineScheme",
+        "ChallengeExt.manifold_sPointsSmooth",
+        "ChallengeExt.analyticDeRhamEquiv_exists",
+        "ChallengeExt.deRhamJunctionAn_exists",
+        "ChallengeExt.junctionToBettiOfInputs_exists"
+    ],
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+    "enable_nanoda": false
+}

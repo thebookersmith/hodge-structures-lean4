@@ -497,7 +497,10 @@ review:
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
     Lean 4"). Challenge.lean (imports Mathlib only; sorry placeholders) and
-    Solution.lean (identical statements proved from the project) restate the
+    Solution.lean (identical statements proved from the project), with the
+    geometry-flag extension pair ChallengeExt.lean/SolutionExt.lean (imports
+    HodgePilot; existence flags in Nonempty form; paired by
+    comparator_ext.json), restate the
     headline claims in pure Mathlib; comparator.json is the
     leanprover/comparator configuration covering the sorry-free challenge
     theorems, including the supporting lattice lemma biSup_inf_biSup_le.
