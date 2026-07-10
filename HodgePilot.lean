@@ -75,3 +75,7 @@ import HodgePilot.MumfordTate
 import HodgePilot.CartierClass
 import HodgePilot.HodgePredicate
 import HodgePilot.PolydiscPoincare
+import HodgePilot.HodgePredicateAn
+import HodgePilot.PolydiscResolution
+import HodgePilot.DeRhamSpaceAgree
+import HodgePilot.BettiQModule

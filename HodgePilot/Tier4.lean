@@ -66,6 +66,10 @@ import HodgePilot.MumfordTate
 import HodgePilot.CartierClass
 import HodgePilot.HodgePredicate
 import HodgePilot.PolydiscPoincare
+import HodgePilot.HodgePredicateAn
+import HodgePilot.PolydiscResolution
+import HodgePilot.DeRhamSpaceAgree
+import HodgePilot.BettiQModule
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -2790,3 +2794,60 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.PolydiscPoincare.exists_primitive_form_ball
 #print axioms HodgePilot.PolydiscPoincare.exists_primitive_form_locally
 #print axioms HodgePilot.PolydiscPoincare.const_of_extDeriv_eq_zero_ball
+#print axioms HodgePilot.HodgePredicateAn.augmentSingle
+#print axioms HodgePilot.HodgePredicateAn.augmentSingle_f_zero
+#print axioms HodgePilot.HodgePredicateAn.uLegAn
+#print axioms HodgePilot.HodgePredicateAn.globalFormsFiltration
+#print axioms HodgePilot.HodgePredicateAn.IsHodgeClassAn
+#print axioms HodgePilot.HodgePredicateAn.isHodgeClassAn_def
+#print axioms HodgePilot.HodgePredicateAn.instIsNoetherianRingPolyCarrier
+#print axioms HodgePilot.HodgePredicateAn.hodgeShapeAnOfInput
+#print axioms HodgePilot.PolydiscResolution.stalk_augment_stalkConstIso_inv
+#print axioms HodgePilot.PolydiscResolution.stalk_augment_injective
+#print axioms HodgePilot.PolydiscResolution.stalk_exact_deg0
+#print axioms HodgePilot.PolydiscResolution.stalk_exact_pos
+#print axioms HodgePilot.PolydiscResolution.resolutionMap
+#print axioms HodgePilot.PolydiscResolution.resolutionMap_f_zero
+#print axioms HodgePilot.PolydiscResolution.stalkReindex
+#print axioms HodgePilot.PolydiscResolution.stalkSingle0
+#print axioms HodgePilot.PolydiscResolution.stalk_d
+#print axioms HodgePilot.PolydiscResolution.stalk_resolutionMap_f_zero
+#print axioms HodgePilot.PolydiscResolution.quasiIso_stalk_resolutionMap
+#print axioms HodgePilot.PolydiscResolution.quasiIso_resolutionMap
+#print axioms HodgePilot.PolydiscResolution.analyticDeRhamEquiv
+#print axioms HodgePilot.PolydiscResolution.analyticDeRhamEquiv_apply
+#print axioms HodgePilot.PolydiscResolution.analyticResolutionInput
+#print axioms HodgePilot.PolydiscResolution.quasiIso_analyticResolutionInput
+#print axioms HodgePilot.PolydiscResolution.junctionFormsToBetti
+#print axioms HodgePilot.DeRhamSpaceAgree.homAddEquivOfIsos
+#print axioms HodgePilot.DeRhamSpaceAgree.homAddEquivOfFullyFaithful
+#print axioms HodgePilot.DeRhamSpaceAgree.locMorphism_isLocalizedEquivalence
+#print axioms HodgePilot.DeRhamSpaceAgree.mapDerivedCategory_isEquivalence
+#print axioms HodgePilot.DeRhamSpaceAgree.mapDerivedCategoryFullyFaithful
+#print axioms HodgePilot.DeRhamSpaceAgree.mapDCSingleObjIso
+#print axioms HodgePilot.DeRhamSpaceAgree.mapDCShiftQIso
+#print axioms HodgePilot.DeRhamSpaceAgree.hyperHEquiv
+#print axioms HodgePilot.DeRhamSpaceAgree.hyperHCongr
+#print axioms HodgePilot.DeRhamSpaceAgree.mapExtendXIso
+#print axioms HodgePilot.DeRhamSpaceAgree.mapExtendXIso_d
+#print axioms HodgePilot.DeRhamSpaceAgree.mapExtendIso
+#print axioms HodgePilot.DeRhamSpaceAgree.mapReindexZIso
+#print axioms HodgePilot.DeRhamSpaceAgree.siteToSpaceEquiv
+#print axioms HodgePilot.DeRhamSpaceAgree.siteToSpaceEquiv_functor_additive
+#print axioms HodgePilot.DeRhamSpaceAgree.zConstSheafSpaceIso
+#print axioms HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceEquiv
+#print axioms HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement
+#print axioms HodgePilot.BettiQModule.qCoeffHom
+#print axioms HodgePilot.BettiQModule.qCoeffHom_one
+#print axioms HodgePilot.BettiQModule.qCoeffHom_mul
+#print axioms HodgePilot.BettiQModule.qCoeffHom_add
+#print axioms HodgePilot.BettiQModule.qSheafHom
+#print axioms HodgePilot.BettiQModule.qSheafHom_one
+#print axioms HodgePilot.BettiQModule.qSheafHom_mul
+#print axioms HodgePilot.BettiQModule.qSheafHom_add
+#print axioms HodgePilot.BettiQModule.instSMulRatBettiQ
+#print axioms HodgePilot.BettiQModule.smul_def
+#print axioms HodgePilot.BettiQModule.instModuleRatBettiQ
+#print axioms HodgePilot.BettiQModule.exists_zsmul_eq_iff_mem_span
+#print axioms HodgePilot.BettiQModule.hodgeShapeOfInputs_iff_span
+#print axioms HodgePilot.BettiQModule.hodgeShapeOfInputsProper_iff_span
