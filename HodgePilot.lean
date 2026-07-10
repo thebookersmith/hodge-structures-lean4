@@ -72,3 +72,6 @@ import HodgePilot.PolydiscCauchy
 import HodgePilot.JunctionForms
 import HodgePilot.ChartsGlue
 import HodgePilot.MumfordTate
+import HodgePilot.CartierClass
+import HodgePilot.HodgePredicate
+import HodgePilot.PolydiscPoincare
