@@ -93,3 +93,8 @@ import HodgePilot.SingularDegreeZero
 import HodgePilot.ContractibleSingular
 import HodgePilot.CPointsMetrizable
 import HodgePilot.Osgood
+import HodgePilot.PointEvalOpen
+import HodgePilot.DeRhamWedge
+import HodgePilot.ComodFull
+import HodgePilot.SingularResolution
+import HodgePilot.AcyclicDescent

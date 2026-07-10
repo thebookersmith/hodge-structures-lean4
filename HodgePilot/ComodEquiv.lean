@@ -56,16 +56,16 @@ Main results:
 
 ## What is NOT claimed (standing claim ceilings)
 
-* **Fullness of the comparison functor is NOT proven here.** The staged
-  `Prop` `ToComodFullAtPolarizableWords` of `GeneratedSub.lean` remains a
-  named, unproven, never-used statement. Of the polarization-side devices
-  of the memo's route, this module supplies ONLY the sub-Hodge-structure of
-  rational Hodge classes, the kill lemmas, the polarization-orthogonal
-  unit/word projectors with their naturality, and the descended class
-  functional on `mtCoalgebra V`; the remaining devices — the encode/decode
-  steps through the antipode and every functor-level statement built from
-  them — are NOT on disk. Only `toComod_faithful` (shipped in
-  `GeneratedSub.lean`) holds unconditionally.
+* **Fullness of the comparison functor is NOT proven in this module.** The
+  staged `Prop` `ToComodFullAtPolarizableWords` of `GeneratedSub.lean` is
+  proven in the sibling `HodgePilot.ComodFull` (at exactly its stated
+  polarizable-words scope, and no broader); THIS module supplies ONLY the
+  sub-Hodge-structure of rational Hodge classes, the kill lemmas, the
+  polarization-orthogonal unit/word projectors with their naturality, and
+  the descended class functional on `mtCoalgebra V` — the sibling's proof
+  uses its own piece functionals and does not consume this module's ladder.
+  `toComod_faithful` (shipped in `GeneratedSub.lean`) holds
+  unconditionally.
 * The essential surjectivity of `toComod V` onto any subcategory of
   `FComodCat ℚ (mtCoalgebra V)` is not proven and not claimed, nor are the
   memo's two R3 lemmas (`exists_mono_biproduct_regular`,

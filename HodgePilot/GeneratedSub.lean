@@ -44,21 +44,21 @@ rational Hodge structure `V` we construct
 ## What is NOT claimed (calibration; standing claim ceilings)
 
 * **No Tannaka reconstruction, no equivalence of categories.** This module
-  constructs a functor and proves it faithful; essential surjectivity and
-  fullness (memo Stage 6) are not attempted. The two Stage-6 lemmas are
-  recorded as TODO statements only (memo §11 R3 discipline):
+  constructs a functor and proves it faithful; essential surjectivity (memo
+  Stage 6, E2–E4) is not attempted. The two Stage-6 lemmas are recorded as
+  TODO statements only (memo §11 R3 discipline):
   TODO (Stage 6, not proven here): every finite-dimensional
   `mtCoalgebra V`-comodule embeds, as a comodule, in a finite biproduct of
   copies of the regular comodule `ComodCat.regular ℚ (mtCoalgebra V)`.
   TODO (Stage 6, not proven here): the regular comodule decomposes into
   finite biproducts of the tautological word comodules.
-* **Fullness is staged, not proven.** The scout (wave-10 briefs §1.2) surfaced
-  that the memo's semisimple shortcut assumes tensor/dual stability of
-  polarizations ("words of a polarizable `V` are polarizable"), which is not
-  on disk (unit B8.5). Accordingly the fullness statement appears ONLY as the
-  named, unproven, never-used `Prop` `ToComodFullAtPolarizableWords`, at the
-  honest hypothesis scope (per-word polarizability); no proof is claimed for
-  any `V`, and no category-level semisimplicity is asserted anywhere.
+* **Fullness is proven at exactly the polarizable-words scope, and no
+  broader.** The named `Prop` `ToComodFullAtPolarizableWords` (stated below
+  at the honest hypothesis scope: per-word polarizability) is PROVED in
+  `HodgePilot.ComodFull` (`toComodFullAtPolarizableWords`), which retires
+  it; no essential surjectivity, no equivalence, and no category-level
+  semisimplicity is asserted anywhere, and no fullness is claimed for any
+  scope beyond the stated hypotheses.
 * **"Mumford–Tate" caveat, propagated verbatim from `MumfordTate.lean`:** the
   agreement of `mumfordTateGroup V` with the *classical* Mumford–Tate group
   (smallest ℚ-algebraic subgroup of `GL(V)` through the Deligne torus) is not
@@ -687,12 +687,15 @@ section FullnessStaged
 
 variable (V : HodgeStructCat.{0} 0)
 
-/-- **Staged fullness statement — a named `Prop` only; NO PROOF IS CLAIMED
-anywhere in this development.** Under per-word polarizability hypotheses, the
-comparison functor is full. The intended proof (reconstruction memo §4(c)(3))
-decomposes both sides into simple objects via the polarization splitting
-theorem and matches Hom-spaces by Schur's lemma; it is gated on the B8.5
-polarization-stability gap and is deliberately not attempted here. -/
+/-- **Staged fullness statement — PROVED at exactly this scope in
+`ComodFull.lean` (`toComodFullAtPolarizableWords`), which retires this
+`Prop`.** Under per-word polarizability hypotheses, the comparison functor
+is full. (The proof there implements the Hodge piece projections as
+`ℂ`-valued functionals on the coefficient coalgebra descended along the
+coend, rather than the reconstruction memo §4(c)(3) Schur/isotypic route.)
+No essential surjectivity, no equivalence of categories, and no Tannaka-type
+or reconstruction-type statement is proved or claimed there or here; the
+Mumford–Tate caveat of `MumfordTate.lean` applies verbatim. -/
 def ToComodFullAtPolarizableWords : Prop :=
   (∀ p : ℕ × ℕ, (word V p).Polarizable) →
     ∀ (X Y : GeneratedSub V) (φ : (toComod V).obj X ⟶ (toComod V).obj Y),
