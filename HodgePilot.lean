@@ -84,3 +84,6 @@ import HodgePilot.DeRhamExterior
 import HodgePilot.ComparisonLocalize
 import HodgePilot.AnalyticFormsCharts
 import HodgePilot.GeneratedSub
+import HodgePilot.HodgeFlagAffine
+import HodgePilot.ChartsResolution
+import HodgePilot.PolarizationTensor
