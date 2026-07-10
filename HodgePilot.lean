@@ -79,3 +79,5 @@ import HodgePilot.HodgePredicateAn
 import HodgePilot.PolydiscResolution
 import HodgePilot.DeRhamSpaceAgree
 import HodgePilot.BettiQModule
+import HodgePilot.LocallyContractible
+import HodgePilot.DeRhamExterior

@@ -70,6 +70,8 @@ import HodgePilot.HodgePredicateAn
 import HodgePilot.PolydiscResolution
 import HodgePilot.DeRhamSpaceAgree
 import HodgePilot.BettiQModule
+import HodgePilot.LocallyContractible
+import HodgePilot.DeRhamExterior
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -2851,3 +2853,64 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.BettiQModule.exists_zsmul_eq_iff_mem_span
 #print axioms HodgePilot.BettiQModule.hodgeShapeOfInputs_iff_span
 #print axioms HodgePilot.BettiQModule.hodgeShapeOfInputsProper_iff_span
+#print axioms HodgePilot.LocallyContractible.slcOfNormed
+#print axioms HodgePilot.LocallyContractible.slcOfNormedComplex
+#print axioms HodgePilot.LocallyContractible.slcModel
+#print axioms HodgePilot.LocallyContractible.slcOfIsOpen
+#print axioms HodgePilot.LocallyContractible.slcOfIsOpenModel
+#print axioms HodgePilot.LocallyContractible.stronglyLocallyContractibleSpace_of_locally
+#print axioms HodgePilot.LocallyContractible.stronglyLocallyContractibleSpace_sPointsSmooth
+#print axioms HodgePilot.LocallyContractible.locPathConnectedSpace_sPointsSmooth
+#print axioms HodgePilot.LocallyContractible.locallyContractibleSpace_sPointsSmooth
+#print axioms HodgePilot.LocallyContractible.stronglyLocallyContractibleSpace_sPoints_affine
+#print axioms HodgePilot.LocallyContractible.stronglyLocallyContractibleSpace_cPoints
+#print axioms HodgePilot.LocallyContractible.locPathConnectedSpace_cPoints
+#print axioms HodgePilot.LocallyContractible.locallyContractibleSpace_cPoints
+#print axioms HodgePilot.DeRham.hom_ext
+#print axioms HodgePilot.DeRham.genWedge
+#print axioms HodgePilot.DeRham.genWedge_comp_update
+#print axioms HodgePilot.DeRham.genWedge_update_add
+#print axioms HodgePilot.DeRham.genWedge_update_mul
+#print axioms HodgePilot.DeRham.genWedge_update_algebraMap
+#print axioms HodgePilot.DeRham.genWedge_eq_zero
+#print axioms HodgePilot.DeRham.toExteriorFree
+#print axioms HodgePilot.DeRham.toExteriorFree_single
+#print axioms HodgePilot.DeRham.rel_le_ker_toExteriorFree
+#print axioms HodgePilot.DeRham.toExterior
+#print axioms HodgePilot.DeRham.toExterior_mk_single
+#print axioms HodgePilot.DeRham.toExterior_gen
+#print axioms HodgePilot.DeRham.consAux
+#print axioms HodgePilot.DeRham.consAux_single
+#print axioms HodgePilot.DeRham.rel_le_ker_consAux
+#print axioms HodgePilot.DeRham.consMap
+#print axioms HodgePilot.DeRham.consMap_mk_single
+#print axioms HodgePilot.DeRham.consMap_gen
+#print axioms HodgePilot.DeRham.consHom
+#print axioms HodgePilot.DeRham.consHom_single
+#print axioms HodgePilot.DeRham.kerTotal_le_ker_consHom
+#print axioms HodgePilot.DeRham.consQ
+#print axioms HodgePilot.DeRham.consQ_D
+#print axioms HodgePilot.DeRham.consQ₂
+#print axioms HodgePilot.DeRham.consQ₂_apply
+#print axioms HodgePilot.DeRham.consQ₂_add_swap
+#print axioms HodgePilot.DeRham.consQ₂_self
+#print axioms HodgePilot.DeRham.alphaMulti
+#print axioms HodgePilot.DeRham.alphaMulti_zero_apply
+#print axioms HodgePilot.DeRham.alphaMulti_succ_apply
+#print axioms HodgePilot.DeRham.consQ_alphaMulti_eq_zero
+#print axioms HodgePilot.DeRham.alphaMulti_eq_zero_of_eq
+#print axioms HodgePilot.DeRham.alphaAlt
+#print axioms HodgePilot.DeRham.alphaAlt_coe
+#print axioms HodgePilot.DeRham.alphaMulti_apply_D
+#print axioms HodgePilot.DeRham.ofExterior
+#print axioms HodgePilot.DeRham.ofExterior_ιMulti
+#print axioms HodgePilot.DeRham.ofExterior_comp_toExterior
+#print axioms HodgePilot.DeRham.multilinearMap_ext_D
+#print axioms HodgePilot.DeRham.toExterior_alphaMulti
+#print axioms HodgePilot.DeRham.toExterior_comp_ofExterior
+#print axioms HodgePilot.DeRham.exteriorPowerEquiv
+#print axioms HodgePilot.DeRham.exteriorPowerEquiv_mk_single
+#print axioms HodgePilot.DeRham.exteriorPowerEquiv_gen
+#print axioms HodgePilot.DeRham.exteriorPowerEquiv_symm_ιMulti
+#print axioms HodgePilot.DeRham.oneEquiv_exteriorPowerEquiv
+#print axioms HodgePilot.DeRham.toExterior_d_mk_single
