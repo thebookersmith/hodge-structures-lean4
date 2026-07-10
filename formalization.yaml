@@ -503,6 +503,26 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.HodgeFlagCertified.IsHodgeClassAffineCertified"
+    file: "HodgePilot/HodgeFlagCertified.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgeFlagCertified.junctionChartsToBetti"
+    file: "HodgePilot/HodgeFlagCertified.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.SingularDegreeZero.comparisonDegreeZeroSPoints"
+    file: "HodgePilot/SingularDegreeZero.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.intertwiner_matrixCoeff"
+    file: "HodgePilot/ComodEquiv.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -562,7 +582,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 2966 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3033 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -867,6 +887,22 @@ alignment:
       module: "HodgePilot/PolarizationTensor.lean"
       status: "proved"
       note: "the tensor product of polarizations is a polarization on the tensor product (orthogonality across convolution pieces, positivity by orthonormalization per summand with the i^(p-q) bookkeeping), the dual polarization exists, and consequently every tensor word of a polarizable weight-0 rational Hodge structure is polarizable and a semisimple object - discharging, per object, the fullness hypotheses staged by GeneratedSub; all statements are per-object under explicit polarizability hypotheses; no category-level semisimplicity is asserted anywhere"
+
+    - source: "the Hodge-class membership condition at smooth-affine scope with the analytic side certified (Deligne, The Hodge Conjecture, Clay problem description; Voisin I, Ch. 11)"
+      lean: "HodgePilot.HodgeFlagCertified.IsHodgeClassAffineCertified, HodgePilot.HodgeFlagCertified.junctionChartsToBetti, HodgePilot.HodgeFlagCertified.hodgeShapeAffineCertifiedOfInput, HodgePilot.HodgeFlagCertified.IsHodgeClassProperCertified"
+      module: "HodgePilot/HodgeFlagCertified.lean"
+      status: "proved"
+      note: "the smooth-affine Hodge-class predicate with every object and every map constructed AND the augmentation input proven to be a quasi-isomorphism at this scope (ChartsResolution.quasiIso_augmentSingleCharts) - the Betti-side leg factors through a proven additive equivalence, the junction continues to constant-sheaf cohomology, and what remains for the classical reading is exactly the named Prop P2 (the algebraic-analytic comparison isomorphism, unproved, used nowhere) plus canonicity of the constructed inputs; iso-ness of the junction composite is never claimed; the conjecture shape stays parameterized over a cycle-class input; nothing here makes the Hodge conjecture statable"
+    - source: "sheaf cohomology of a constant sheaf agrees with singular cohomology in degree zero on locally path-connected spaces (classical; Bredon, Sheaf Theory, Ch. III; via locally constant functions and path components)"
+      lean: "HodgePilot.SingularDegreeZero.bettiZeroEquivLocallyConstant, HodgePilot.SingularDegreeZero.singularCohomologyZeroEquiv, HodgePilot.SingularDegreeZero.comparisonDegreeZero, HodgePilot.SingularDegreeZero.comparisonDegreeZeroSPoints"
+      module: "HodgePilot/SingularDegreeZero.lean"
+      status: "proved"
+      note: "the project's first comparison-of-carriers theorem, DEGREE ZERO ONLY: on the analytic point-space of a smooth C-scheme (locally path-connected by LocallyContractible.lean), degree-0 Ext-based sheaf cohomology of the constant sheaf and degree-0 singular cohomology are both identified with locally constant functions / functions on path components, and the resulting additive equivalence is constructed; P4 (the comparison in all degrees) remains a planned, undeclared, separately-priced campaign; the two-carriers discipline holds everywhere else in the library"
+    - source: "morphism-side vocabulary for the staged comparison of the generated subcategory with comodules: rational Hodge classes form functorial submodules, and coaction intertwiners satisfy the matrix-coefficient relations (Deligne-Milne framework, construction level)"
+      lean: "HodgePilot.hodgeClassSubmodule, HodgePilot.hodgeClass_map, HodgePilot.intertwiner_matrixCoeff"
+      module: "HodgePilot/ComodEquiv.lean"
+      status: "proved"
+      note: "salvaged first step of the staged Stage-6 fullness route: weight-0 rational Hodge classes form a submodule preserved by every morphism, and a linear map of tensor-word fibers intertwining the tautological coactions satisfies the matrix-coefficient relations of a word-object morphism; NO fullness, essential surjectivity, equivalence, or reconstruction statement is proved or claimed - those remain the staged later units"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
