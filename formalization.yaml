@@ -583,6 +583,36 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.LocalChartRealize.chartRealizeOpen"
+    file: "HodgePilot/LocalChartRealize.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.LocalChartRealize.analyticAt_chartEvOpen"
+    file: "HodgePilot/LocalChartRealize.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.DeRhamWedgeChain.wedgeSheafZ_d"
+    file: "HodgePilot/DeRhamWedgeChain.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.SingularFineness.keep_finpartition"
+    file: "HodgePilot/SingularFineness.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.SingularResolutionZero.mono_augmentationSheaf"
+    file: "HodgePilot/SingularResolutionZero.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.SingularResolutionZero.conditionalSpaceDescentEquiv"
+    file: "HodgePilot/SingularResolutionZero.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -642,7 +672,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3271 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3397 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1010,6 +1040,27 @@ alignment:
       module: "HodgePilot/AcyclicDescent.lean"
       status: "proved"
       note: "generic over any abelian category with HasExt: acyclicity is CARRIED as Subsingleton hypotheses on the terms' cohomology (a hypothesis, not proven for any sheaf here), the augmentation as a mono with exact augmented complex; instantiated at abelian sheaves on a topological space with stalkwise-exactness inputs at the TopCat spelling; nothing here identifies sheaf cohomology with singular cohomology in any degree, and nothing here makes the Hodge conjecture statable"
+
+    - source: "chart-local realization of sections over Zariski opens as analytic functions, with evaluation, gradient, algebraic-form, and exterior-derivative compatibility (Hartshorne II.8; Serre, GAGA, section-level constructions only)"
+      lean: "HodgePilot.LocalChartRealize.chartEvOpen, HodgePilot.LocalChartRealize.analyticAt_chartEvOpen, HodgePilot.LocalChartRealize.chartRealizeOpen, HodgePilot.LocalChartRealize.dSection_chartRealizeOpen"
+      module: "HodgePilot/LocalChartRealize.lean"
+      status: "proved"
+      note: "rung P2 of the proper-scope assembly campaign: the affine realization calculus re-keyed at sections over ARBITRARY Zariski opens of a smooth C-scheme, chart-locally, with the analyticity of local-section evaluation proven (patch-open and basic-open halves); no comparison theorem is stated, implied, or approached; nothing here constructs the proper-scope forms input, and nothing here makes the Hodge conjecture statable"
+    - source: "the wedge multiplication of differential forms at sheaf level, termwise, with the signed Leibniz rule (Hartshorne II.8; graded-commutative multiplication of the de Rham complex, termwise constructions only)"
+      lean: "HodgePilot.DeRhamWedgeChain.wedgePresheafZ, HodgePilot.DeRhamWedgeChain.wedgePresheafZ_d, HodgePilot.DeRhamWedgeChain.wedgeSheafZ, HodgePilot.DeRhamWedgeChain.wedgeSheafZ_d"
+      module: "HodgePilot/DeRhamWedgeChain.lean"
+      status: "proved"
+      note: "rung A2 of the general-p cycle-class route at deliverable (b): the termwise sheaf-level wedge with the Z-signed Leibniz identity, at universe 0 on the affine Zariski site; the full chain-map packaging is gated on additivity instances for the localized tensor (a named, priced gap); no product on any (hyper)cohomology carrier is constructed, claimed, or implied, and nothing here makes the Hodge conjecture statable"
+    - source: "set-indicator partition endomorphisms of the singular cochain presheaves (the first-vertex weighting of Warner, Foundations, Ch. 5, at construction level: endomorphisms and finite partition identities only)"
+      lean: "HodgePilot.SingularFineness.partitionEndo, HodgePilot.SingularFineness.keep_finpartition, HodgePilot.SingularFineness.partApp_disjoint, HodgePilot.SingularFineness.partitionEndoSheaf_pair"
+      module: "HodgePilot/SingularFineness.lean"
+      status: "proved"
+      note: "stage S5a of the P4 campaign: restriction-natural first-vertex partition endomorphisms with componentwise vanishing over disjoint opens, and exactly-one-per-simplex finite-sum identities at chain, presheaf, and sheafified levels; no acyclicity of anything is claimed anywhere; nothing here identifies sheaf cohomology with singular cohomology in any degree, and nothing here makes the Hodge conjecture statable"
+    - source: "the augmentation of the sheafified singular cochain complex is a monomorphism, and the augmented complex is exact at the zeroth spot on locally contractible spaces (Warner, Foundations, Ch. 5, the degree-zero case; constant functions on path-connected sets)"
+      lean: "HodgePilot.SingularResolutionZero.mono_augmentationSheaf, HodgePilot.SingularResolutionZero.exists_eq_smul_unitCochainHom, HodgePilot.SingularResolutionZero.stalkFunctor_map_exact_augmentedShortComplex, HodgePilot.SingularResolutionZero.conditionalSpaceDescentEquiv"
+      module: "HodgePilot/SingularResolutionZero.lean"
+      status: "proved"
+      note: "stage S3.5 of the P4 campaign, closing both binders required by the descent assembly: monomorphy of the augmentation on any space (stalk detection) and the degree-0 spot exactness at strongly-locally-contractible scope (a zero-coboundary 0-cochain is locally a scalar multiple of the unit cochain, via the path-to-1-simplex argument); conditionalSpaceDescentEquiv assembles the full descent CONDITIONAL on the Gamma-acyclicity of the sheafified cochain sheaves, which is CARRIED as a hypothesis (stage S5, not proven here); the sheafified complex's global sections are not singular cochains, no identification with singular cohomology is stated or implied in any degree, and nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
