@@ -60,6 +60,9 @@ import HodgePilot.PullbackCohomology
 import HodgePilot.SliceChart
 import HodgePilot.CycleClassOne
 import HodgePilot.PolydiscCauchy
+import HodgePilot.JunctionForms
+import HodgePilot.ChartsGlue
+import HodgePilot.MumfordTate
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -2587,3 +2590,90 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.PolydiscCauchy.analyticAt_of_differentiableOn_closedPolydisc
 #print axioms HodgePilot.PolydiscCauchy.analyticAt_of_mem_polydisc
 #print axioms HodgePilot.PolydiscCauchy.analyticOnNhd_polydisc
+#print axioms HodgePilot.JunctionForms.reindexZCompatF
+#print axioms HodgePilot.JunctionForms.reindexZCompatF_natCast
+#print axioms HodgePilot.JunctionForms.reindexZCompatHom
+#print axioms HodgePilot.JunctionForms.modelToAn
+#print axioms HodgePilot.JunctionForms.modelToZariski
+#print axioms HodgePilot.JunctionForms.zarTop
+#print axioms HodgePilot.JunctionForms.zarSite
+#print axioms HodgePilot.JunctionForms.instAdditivePushforwardModel
+#print axioms HodgePilot.JunctionForms.zarConstComplexN
+#print axioms HodgePilot.JunctionForms.zarConstComplexN_X
+#print axioms HodgePilot.JunctionForms.zarConstComplexN_d
+#print axioms HodgePilot.JunctionForms.zarConstComplex
+#print axioms HodgePilot.JunctionForms.zarComparisonPresheaf
+#print axioms HodgePilot.JunctionForms.zarComparisonSheaf
+#print axioms HodgePilot.JunctionForms.zarComparisonPresheaf_square
+#print axioms HodgePilot.JunctionForms.zarComparisonSheaf_square
+#print axioms HodgePilot.JunctionForms.zarComparisonChainMapN
+#print axioms HodgePilot.JunctionForms.zarComparisonChainMapN_f
+#print axioms HodgePilot.JunctionForms.formsInput
+#print axioms HodgePilot.JunctionForms.pushforwardComparison
+#print axioms HodgePilot.JunctionForms.junctionForms
+#print axioms HodgePilot.JunctionForms.junctionFormsToBettiOfInput
+#print axioms HodgePilot.ChartsGlue.comap_apply
+#print axioms HodgePilot.ChartsGlue.exists_probe_eq
+#print axioms HodgePilot.ChartsGlue.exists_probe_factor
+#print axioms HodgePilot.ChartsGlue.SPatch
+#print axioms HodgePilot.ChartsGlue.probeOPH
+#print axioms HodgePilot.ChartsGlue.probeOPH_apply
+#print axioms HodgePilot.ChartsGlue.probeOPH_source
+#print axioms HodgePilot.ChartsGlue.probeOPH_target
+#print axioms HodgePilot.ChartsGlue.probeOPH_symm_probe
+#print axioms HodgePilot.ChartsGlue.glueChart
+#print axioms HodgePilot.ChartsGlue.glueChart_def
+#print axioms HodgePilot.ChartsGlue.glueChart_apply
+#print axioms HodgePilot.ChartsGlue.glueChart_symm_apply
+#print axioms HodgePilot.ChartsGlue.glueChart_source
+#print axioms HodgePilot.ChartsGlue.glueChart_target
+#print axioms HodgePilot.ChartsGlue.probe_mem_glueChart_source
+#print axioms HodgePilot.ChartsGlue.mem_glueChart_source_center
+#print axioms HodgePilot.ChartsGlue.mem_glueChart_trans_source
+#print axioms HodgePilot.ChartsGlue.analyticAt_transition_eval
+#print axioms HodgePilot.ChartsGlue.analyticAt_glueChart_trans
+#print axioms HodgePilot.ChartsGlue.SPatchAssignment
+#print axioms HodgePilot.ChartsGlue.chartedSpaceSPoints
+#print axioms HodgePilot.ChartsGlue.isManifold_sPoints
+#print axioms HodgePilot.ChartsGlue.smoothOfRelativeDimension_chartRing
+#print axioms HodgePilot.ChartsGlue.exists_sPatch_probe_eq
+#print axioms HodgePilot.ChartsGlue.sPatchAssignmentOfSmooth
+#print axioms HodgePilot.ChartsGlue.chartedSpaceSPointsSmooth
+#print axioms HodgePilot.ChartsGlue.isManifold_sPointsSmooth
+#print axioms HodgePilot.ChartsGlue.exists_chartedSpace_isManifold_sPoints
+#print axioms HodgePilot.ChartsGlue.isManifold_sPoints_affine
+#print axioms HodgePilot.groupSchemeIsoOfBialgEquiv
+#print axioms HodgePilot.pointsMulEquivOfGrpIso
+#print axioms HodgePilot.mumfordTateHopf
+#print axioms HodgePilot.mumfordTateHopf_def
+#print axioms HodgePilot.mumfordTateGroup
+#print axioms HodgePilot.mumfordTateGroup_eq_coeffGroupScheme
+#print axioms HodgePilot.mumfordTateGroup_def
+#print axioms HodgePilot.mumfordTateGroup_X
+#print axioms HodgePilot.inverse_mumfordTateGroup
+#print axioms HodgePilot.MumfordTatePoints
+#print axioms HodgePilot.mumfordTateRatPoints
+#print axioms HodgePilot.mumfordTatePointsMulEquiv
+#print axioms HodgePilot.MumfordTatePoints.ext_matrixCoeff
+#print axioms HodgePilot.mumfordTatePointsFunctor
+#print axioms HodgePilot.mumfordTatePointsFunctor_obj
+#print axioms HodgePilot.trivialGroupScheme
+#print axioms HodgePilot.trivialGroupScheme_X
+#print axioms HodgePilot.trivialGroupScheme_X_eq_tensorUnit
+#print axioms HodgePilot.trivialGroupSchemeIsoGrpTrivial
+#print axioms HodgePilot.trivialGroupScheme_points_subsingleton
+#print axioms HodgePilot.mumfordTateHopfUnitIso
+#print axioms HodgePilot.mumfordTateGroupUnitIso
+#print axioms HodgePilot.mumfordTateGroupUnitIsoGrpTrivial
+#print axioms HodgePilot.mumfordTatePoints_unit_eq_one
+#print axioms HodgePilot.mumfordTateGroup_unit_points_subsingleton
+#print axioms HodgePilot.MumfordTateIsTrivial
+#print axioms HodgePilot.MumfordTateIsGm
+#print axioms HodgePilot.mumfordTateIsTrivial_unit
+#print axioms HodgePilot.nonempty_iso_trivial_of_isTrivial
+#print axioms HodgePilot.nonempty_iso_gm_of_isGm
+#print axioms HodgePilot.mumfordTatePoints_units_of_isGm
+#print axioms HodgePilot.bialgEquiv_rat_laurent_false
+#print axioms HodgePilot.not_mumfordTateIsGm_of_isTrivial
+#print axioms HodgePilot.not_mumfordTateIsGm_unit
+#print axioms HodgePilot.MumfordTateWordGenerated

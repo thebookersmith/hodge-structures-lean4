@@ -69,3 +69,6 @@ import HodgePilot.PullbackCohomology
 import HodgePilot.SliceChart
 import HodgePilot.CycleClassOne
 import HodgePilot.PolydiscCauchy
+import HodgePilot.JunctionForms
+import HodgePilot.ChartsGlue
+import HodgePilot.MumfordTate
