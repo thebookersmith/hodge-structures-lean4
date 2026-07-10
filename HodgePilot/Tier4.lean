@@ -81,6 +81,9 @@ import HodgePilot.PolarizationTensor
 import HodgePilot.HodgeFlagCertified
 import HodgePilot.ComodEquiv
 import HodgePilot.SingularDegreeZero
+import HodgePilot.ContractibleSingular
+import HodgePilot.CPointsMetrizable
+import HodgePilot.Osgood
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -3357,3 +3360,83 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.SingularDegreeZero.comparisonDegreeZeroSPoints
 #print axioms HodgePilot.SingularDegreeZero.comparisonDegreeZeroCPoints
 #print axioms HodgePilot.SingularDegreeZero.nonempty_comparisonDegreeZeroCPoints
+#print axioms HodgePilot.ContractibleSingular.Qcoef
+#print axioms HodgePilot.ContractibleSingular.singularChains
+#print axioms HodgePilot.ContractibleSingular.dualComplex
+#print axioms HodgePilot.ContractibleSingular.dualHomotopyEquiv
+#print axioms HodgePilot.ContractibleSingular.instTotallyDisconnectedSpaceUnit
+#print axioms HodgePilot.ContractibleSingular.pointSpace
+#print axioms HodgePilot.ContractibleSingular.pointModule
+#print axioms HodgePilot.ContractibleSingular.pointChainsHomotopyEquiv
+#print axioms HodgePilot.ContractibleSingular.isZero_dualSingle_X
+#print axioms HodgePilot.ContractibleSingular.exactAt_dualSingle
+#print axioms HodgePilot.ContractibleSingular.dualSingleHomologyDataZero
+#print axioms HodgePilot.ContractibleSingular.dualSingleHomologyZeroIso
+#print axioms HodgePilot.ContractibleSingular.coproductHomAddEquiv
+#print axioms HodgePilot.ContractibleSingular.endQcoefEquiv
+#print axioms HodgePilot.ContractibleSingular.dualPointModuleEquiv
+#print axioms HodgePilot.ContractibleSingular.contraction
+#print axioms HodgePilot.ContractibleSingular.toPoint
+#print axioms HodgePilot.ContractibleSingular.fromPoint
+#print axioms HodgePilot.ContractibleSingular.homotopyToFromId
+#print axioms HodgePilot.ContractibleSingular.homotopyFromToId
+#print axioms HodgePilot.ContractibleSingular.cohomologyIsoPoint
+#print axioms HodgePilot.ContractibleSingular.pointCohomologyIso
+#print axioms HodgePilot.ContractibleSingular.isZero_singularCohomology_of_contractible
+#print axioms HodgePilot.ContractibleSingular.contractibleCohomologyZeroEquiv
+#print axioms HodgePilot.ContractibleSingular.isZero_singularCohomology_convex
+#print axioms HodgePilot.ContractibleSingular.convexCohomologyZeroEquiv
+#print axioms HodgePilot.ContractibleSingular.isZero_singularCohomology_ball
+#print axioms HodgePilot.ContractibleSingular.ballCohomologyZeroEquiv
+#print axioms HodgePilot.Analytic.metrizableSpace_of_evalGen
+#print axioms HodgePilot.Analytic.instMetrizableSpaceCPoints
+#print axioms HodgePilot.Analytic.instParacompactSpaceCPoints
+#print axioms HodgePilot.Analytic.instT2SpaceSPointsAffine
+#print axioms HodgePilot.Analytic.instMetrizableSpaceSPointsAffine
+#print axioms HodgePilot.Analytic.instParacompactSpaceSPointsAffine
+#print axioms HodgePilot.Osgood.isOpen_polydisc
+#print axioms HodgePilot.Osgood.update_mem_closedPolydisc
+#print axioms HodgePilot.Osgood.separately_differentiableOn_of_differentiableAt
+#print axioms HodgePilot.Osgood.torusIntegral_sub_inv_smul_of_separately_differentiableOn
+#print axioms HodgePilot.Osgood.hasSum_torusIntegral_pow_kernel_smul_of_cauchy
+#print axioms HodgePilot.Osgood.hasSum_cauchyCoeff_smul_of_cauchy
+#print axioms HodgePilot.Osgood.hasFPowerSeriesOnBall_polydiscSeries_of_cauchy
+#print axioms HodgePilot.Osgood.hasSum_cauchyCoeff_smul_of_separately_differentiableOn
+#print axioms HodgePilot.Osgood.hasFPowerSeriesOnBall_of_separately_differentiableOn
+#print axioms HodgePilot.Osgood.analyticAt_center_of_separately_differentiableOn
+#print axioms HodgePilot.Osgood.osgood
+#print axioms HodgePilot.Osgood.osgood_polydisc
+#print axioms HodgePilot.baseChange_hodgeClassSubmodule_le
+#print axioms HodgePilot.hodgeClassSub
+#print axioms HodgePilot.hodgeClassSub_toSubmodule
+#print axioms HodgePilot.H_eq_bot_of_hodgeClass_top
+#print axioms HodgePilot.hom_eq_zero_of_classes
+#print axioms HodgePilot.hodgeClassObj
+#print axioms HodgePilot.classCorestrict
+#print axioms HodgePilot.unitProj
+#print axioms HodgePilot.unitProj_apply_eq
+#print axioms HodgePilot.unitProj_apply_mem
+#print axioms HodgePilot.sub_unitProj_mem
+#print axioms HodgePilot.unitProj_apply_of_mem
+#print axioms HodgePilot.hodgeClass_orthoComplement_eq_bot
+#print axioms HodgePilot.H_hodgeClassObj_eq_bot
+#print axioms HodgePilot.formTranspose
+#print axioms HodgePilot.formTranspose_apply
+#print axioms HodgePilot.baseChangeℂ_formTranspose
+#print axioms HodgePilot.formTranspose_mem_hodgeClass
+#print axioms HodgePilot.unitProj_naturality
+#print axioms HodgePilot.unitPolarization
+#print axioms HodgePilot.tensorPowPolarization
+#print axioms HodgePilot.wordPolarization
+#print axioms HodgePilot.wordProj
+#print axioms HodgePilot.wordProj_naturality
+#print axioms HodgePilot.classLeg
+#print axioms HodgePilot.classLeg_dinatural
+#print axioms HodgePilot.hodgeClassFunctional
+#print axioms HodgePilot.hodgeClassFunctional_comp_matrixCoeff
+#print axioms HodgePilot.hodgeClassFunctional_matrixCoeff
+#print axioms HodgePilot.hodgeClass_unit_top
+#print axioms HodgePilot.hodgeClass_top_of_iso
+#print axioms HodgePilot.hodgeClass_word_empty_top
+#print axioms HodgePilot.H_word_empty_zero_top
+#print axioms HodgePilot.hodgeClassFunctional_one

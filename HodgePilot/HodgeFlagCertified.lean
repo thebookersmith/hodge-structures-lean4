@@ -402,7 +402,11 @@ not affineness).  The forms input `u` remains a **hypothesis** at proper
 scope: it is constructed only at affine scope
 (`HodgeFlagAffine.formsInputCharts` consumes the section-ring
 localization of a basic open of an affine scheme), and nothing here
-asserts that such a `u` exists for any proper `X`. -/
+asserts that such a `u` exists for any proper `X`.  Properness throughout
+is `AlgebraicGeometry.IsProper`, the EGA-II weakening of the classical
+statement's *projectivity* hypothesis (this pin has no scheme
+projectivity predicate; the calibration lives in
+`HodgePilot.HodgePredicate`). -/
 
 section ProperCertified
 
@@ -421,8 +425,10 @@ smoothness only, so it holds at proper scope; the identification with the
 `uLegSpace`-spelled shape is
 `isHodgeClassProperCertified_iff_isHodgeClassOfInputsProper`).  The
 smoothness hypothesis is load-bearing (consumed by the certification); the
-properness hypothesis is the classical statement's hypothesis, carried and
-used by nothing in the body.  **The forms input `u` remains a
+properness hypothesis is this pin's weakening of the classical statement's
+*projectivity* hypothesis (the pin has no scheme projectivity predicate —
+see the proper-vs-projective calibration in `HodgePilot.HodgePredicate`),
+carried and used by nothing in the body.  **The forms input `u` remains a
 hypothesis**: nothing asserts it exists for any proper `X`, and **no claim
 is made that any map involved is an isomorphism** (P2 and the canonicity
 of `u` are exactly what separates this shape from the classical

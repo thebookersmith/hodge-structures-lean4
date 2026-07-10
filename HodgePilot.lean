@@ -90,3 +90,6 @@ import HodgePilot.PolarizationTensor
 import HodgePilot.HodgeFlagCertified
 import HodgePilot.ComodEquiv
 import HodgePilot.SingularDegreeZero
+import HodgePilot.ContractibleSingular
+import HodgePilot.CPointsMetrizable
+import HodgePilot.Osgood
