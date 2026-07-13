@@ -227,7 +227,7 @@ status:
     file: "HodgePilot/AbelianInstance.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.HodgeStructCat.symmetricCategory"
     file: "HodgePilot/Symmetric.lean"
     sorry_count: 0
@@ -252,12 +252,12 @@ status:
     file: "HodgePilot/Semisimple.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.Scheme.ChowGroup"
     file: "HodgePilot/RatEquiv.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.HodgeFamily.rigidCategory"
     file: "HodgePilot/GradedFinRigid.lean"
     sorry_count: 0
@@ -272,7 +272,7 @@ status:
     file: "HodgePilot/Tannakian.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.HodgeFamily.toModuleCat_preservesHomology"
     file: "HodgePilot/GradedFinExact.lean"
     sorry_count: 0
@@ -292,7 +292,7 @@ status:
     file: "HodgePilot/DeRham.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.SingularCohomology.singularCohomologyFunctor"
     file: "HodgePilot/SingularCohomology.lean"
     sorry_count: 0
@@ -352,7 +352,7 @@ status:
     file: "HodgePilot/HolomorphicSheaf.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator.json"
   - declaration: "HodgePilot.DLog.dlogSite"
     file: "HodgePilot/DLog.lean"
     sorry_count: 0
@@ -367,12 +367,12 @@ status:
     file: "HodgePilot/CycleClassOne.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.DiscResolution.analyticDeRhamEquiv"
     file: "HodgePilot/DiscResolution.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.SliceChart.sliceChartOfSubmersive"
     file: "HodgePilot/SliceChart.lean"
     sorry_count: 0
@@ -382,17 +382,17 @@ status:
     file: "HodgePilot/ChartsStandardSmooth.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator.json"
   - declaration: "HodgePilot.Junction.deRhamJunctionAn"
     file: "HodgePilot/Junction.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.Junction.junctionToBettiOfInputs"
     file: "HodgePilot/Junction.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.PolydiscCauchy.analyticOnNhd_polydisc"
     file: "HodgePilot/PolydiscCauchy2.lean"
     sorry_count: 0
@@ -402,7 +402,7 @@ status:
     file: "HodgePilot/ChartsGlue.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.JunctionForms.junctionForms"
     file: "HodgePilot/JunctionForms.lean"
     sorry_count: 0
@@ -487,7 +487,7 @@ status:
     file: "HodgePilot/HodgeFlagAffine.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.ChartsResolution.quasiIso_augmentSingleCharts"
     file: "HodgePilot/ChartsResolution.lean"
     sorry_count: 0
@@ -507,7 +507,7 @@ status:
     file: "HodgePilot/HodgeFlagCertified.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.HodgeFlagCertified.junctionChartsToBetti"
     file: "HodgePilot/HodgeFlagCertified.lean"
     sorry_count: 0
@@ -542,7 +542,7 @@ status:
     file: "HodgePilot/Osgood.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator.json"
   - declaration: "HodgePilot.unitProj_naturality"
     file: "HodgePilot/ComodEquiv.lean"
     sorry_count: 0
@@ -572,7 +572,7 @@ status:
     file: "HodgePilot/ComodFull.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.SingularResolution.exactAt_sheafifiedCochainComplex"
     file: "HodgePilot/SingularResolution.lean"
     sorry_count: 0
@@ -620,6 +620,31 @@ status:
     comparator_config: ""
   - declaration: "HodgePilot.ProperFormsAssembly.secRealizeFamilyHom"
     file: "HodgePilot/ProperFormsAssembly.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ContentAnchor.laurentAnchorClass_ne_zero"
+    file: "HodgePilot/ContentAnchor.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ContentAnchor.nontrivial_gmSectionsH1"
+    file: "HodgePilot/ContentAnchor.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ExtSplice.spliceHom"
+    file: "HodgePilot/ExtSplice.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgeFlagProper.formsInputProper"
+    file: "HodgePilot/HodgeFlagProper.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.HodgeFlagProper.IsHodgeClassProper"
+    file: "HodgePilot/HodgeFlagProper.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
@@ -686,7 +711,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3420 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3505 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -980,7 +1005,7 @@ alignment:
       lean: "HodgePilot.HodgeFlagAffine.localizedRealizeChart, HodgePilot.HodgeFlagAffine.formsInputCharts, HodgePilot.HodgeFlagAffine.junctionCharts, HodgePilot.HodgeFlagAffine.IsHodgeClassAffine, HodgePilot.HodgeFlagAffine.hodgeShapeAffineOfInput"
       module: "HodgePilot/HodgeFlagAffine.lean"
       status: "proved"
-      note: "the chart-local localized realization on every standard-smooth glued patch of a general C-scheme, assembled cover-densely into the comparison chain map from the genuine algebraic de Rham sheaf complex of an affine C-scheme into the pushforward of the chartwise analytic complex, the junction instantiated at it, and the Hodge-class predicate with every object and every map constructed - the augmentation input consumed as a plain chain map with its certification deliberately not consumed here (shipped separately in ChartsResolution); the classical reading remains exactly the named Props P2 (P1 retired at this scope by ChartsResolution) plus canonicity; no isomorphism or comparison theorem of any kind; nothing here makes the Hodge conjecture statable"
+      note: "the chart-local localized realization on every standard-smooth glued patch of a general C-scheme, assembled cover-densely into the comparison chain map from the genuine algebraic de Rham sheaf complex of an affine C-scheme into the pushforward of the chartwise analytic complex, the junction instantiated at it, and the Hodge-class predicate with every object and every map constructed - the augmentation input consumed as a plain chain map with its certification deliberately not consumed here (shipped separately in ChartsResolution); the classical reading remains exactly the named Props P2 and P6 (Hodge-de Rham degeneration; P1 retired at this scope by ChartsResolution) plus canonicity; no isomorphism or comparison theorem of any kind; nothing here makes the Hodge conjecture statable"
     - source: "the constant sheaf C on the analytic point-space of a smooth C-scheme is resolved by the chartwise analytic de Rham complex (classical Poincare lemma in sheaf form, transported through charts; analytic analogue of Grothendieck, Publ. Math. IHES 29 (1966))"
       lean: "HodgePilot.ChartsResolution.chartStalkEquiv, HodgePilot.ChartsResolution.quasiIso_augmentSingleCharts, HodgePilot.ChartsResolution.chartsResolutionInput, HodgePilot.ChartsResolution.analyticDeRhamChartsEquiv"
       module: "HodgePilot/ChartsResolution.lean"
@@ -996,7 +1021,7 @@ alignment:
       lean: "HodgePilot.HodgeFlagCertified.IsHodgeClassAffineCertified, HodgePilot.HodgeFlagCertified.junctionChartsToBetti, HodgePilot.HodgeFlagCertified.hodgeShapeAffineCertifiedOfInput, HodgePilot.HodgeFlagCertified.IsHodgeClassProperCertified"
       module: "HodgePilot/HodgeFlagCertified.lean"
       status: "proved"
-      note: "the smooth-affine Hodge-class predicate with every object and every map constructed AND the augmentation input proven to be a quasi-isomorphism at this scope (ChartsResolution.quasiIso_augmentSingleCharts) - the Betti-side leg factors through a proven additive equivalence, the junction continues to constant-sheaf cohomology, and what remains for the classical reading is exactly the named Prop P2 (the algebraic-analytic comparison isomorphism, unproved, used nowhere) plus canonicity of the constructed inputs; iso-ness of the junction composite is never claimed; the conjecture shape stays parameterized over a cycle-class input; nothing here makes the Hodge conjecture statable"
+      note: "the smooth-affine Hodge-class predicate with every object and every map constructed AND the augmentation input proven to be a quasi-isomorphism at this scope (ChartsResolution.quasiIso_augmentSingleCharts) - the Betti-side leg factors through a proven additive equivalence, the junction continues to constant-sheaf cohomology, and what remains for the classical reading is exactly the named Props P2 (the algebraic-analytic comparison isomorphism, unproved, used nowhere) and P6 (Hodge-de Rham degeneration, ditto) plus canonicity of the constructed inputs; iso-ness of the junction composite is never claimed; the conjecture shape stays parameterized over a cycle-class input; nothing here makes the Hodge conjecture statable"
     - source: "sheaf cohomology of a constant sheaf agrees with singular cohomology in degree zero on locally path-connected spaces (classical; Bredon, Sheaf Theory, Ch. III; via locally constant functions and path components)"
       lean: "HodgePilot.SingularDegreeZero.bettiZeroEquivLocallyConstant, HodgePilot.SingularDegreeZero.singularCohomologyZeroEquiv, HodgePilot.SingularDegreeZero.comparisonDegreeZero, HodgePilot.SingularDegreeZero.comparisonDegreeZeroSPoints"
       module: "HodgePilot/SingularDegreeZero.lean"
@@ -1081,6 +1106,22 @@ alignment:
       module: "HodgePilot/ProperFormsAssembly.lean"
       status: "proved"
       note: "rung P3 of the proper-scope assembly campaign: per-chart section realization keyed at the unit section of an arbitrary Zariski open (the landed P2 calculus makes the memo's pointwise-choice and cross-ring-diamond machinery structurally unnecessary - documented, not silently dropped), with restriction naturality, d-intertwine, the cross-chart IsCompat cocycle at scheme generality, and the assembled additive family map; nothing here constructs the proper-scope forms input (that is the P4 instantiation, not shipped), and nothing here makes the Hodge conjecture statable"
+
+    - source: "the algebraic de Rham cohomology of the multiplicative group Gm is nontrivial in degree 1, with dz/z a nonzero witness class (classical residue computation; cf. Grothendieck, Publ. Math. IHES 29 (1966), and Hartshorne, Publ. Math. IHES 45 (1975))"
+      lean: "HodgePilot.ContentAnchor.residue_d, HodgePilot.ContentAnchor.residue_dlog_tUnit, HodgePilot.ContentAnchor.dlog_tUnit_not_exact, HodgePilot.ContentAnchor.unitCohomologyClass, HodgePilot.ContentAnchor.laurentAnchorClass_ne_zero, HodgePilot.ContentAnchor.nontrivial_laurentH1, HodgePilot.ContentAnchor.gmChartLaurentEquiv, HodgePilot.ContentAnchor.nontrivial_gmSectionsH1"
+      module: "HodgePilot/ContentAnchor.lean"
+      status: "proved"
+      note: "the tower's first positive-degree content calibration: an algebraic residue on Laurent polynomials (coefficientwise Euler derivation lifted through Kahler differentials, T^0-coefficient extraction) vanishes on exact forms and sends dlog of the coordinate unit to 1, so the class of dz/z is nonzero in the degree-1 kernel-mod-image de Rham carrier over every nontrivial commutative base (instantiated at Q and C); transported to the standard-smooth chart ring C[x,y]/(xy-1) by a constructed algebra equivalence and realized on the global sections of the tower's own de Rham presheaf on Spec Gm; no hypercohomology-level or Betti-side nontriviality is claimed (explicitly negated in-module), and no chernOneF nonvanishing is claimed (classically Pic(Gm) = 0: the Gm content lives in H1, where it is proven); nothing here makes the Hodge conjecture statable"
+    - source: "the Hodge-class membership condition at smooth-proper scope: every constituent constructed on a C-scheme whose structure morphism is smooth of relative dimension d and proper (calibration targets: Deligne, The Hodge Conjecture, Clay problem description; Voisin I, Ch. 11)"
+      lean: "HodgePilot.HodgeFlagProper.comparisonPresheafChartsProper, HodgePilot.HodgeFlagProper.comparisonSheafChartsProper, HodgePilot.HodgeFlagProper.chartsChainMapNProper, HodgePilot.HodgeFlagProper.formsInputProper, HodgePilot.HodgeFlagProper.IsHodgeClassProper, HodgePilot.HodgeFlagProper.hodgeShapeProperOfInput"
+      module: "HodgePilot/HodgeFlagProper.lean"
+      status: "proved"
+      note: "the closing of the proper-scope wall: the per-chart section realizations of ProperFormsAssembly assembled through the whisker/dense-subsite-adjunction pattern into the comparison chain map at scheme generality, and the certified proper predicate instantiated at it - the forms input u, a named hypothesis at every previous proper rung, is now a constructed object, with the analytic input certified at exactly the ChartsResolution.quasiIso_augmentSingleCharts scope; the classical reading remains exactly the named Props P2 and P6 (Hodge-de Rham degeneration) plus canonicity, and no stronger; properness is the pin's weakening of the classical projectivity hypothesis (the pin has no scheme projectivity predicate), carried and consumed by nothing in the body; no isomorphism or quasi-isomorphism claim of any kind; nothing here makes the Hodge conjecture statable"
+    - source: "pullback of a short exact sequence along a map into its third object, the Yoneda-composite extension class, and the additive splice of degree-1 classes against a fixed extension class (Yoneda Ext calculus; cf. Mac Lane, Homology, Ch. III)"
+      lean: "HodgePilot.ExtSplice.pbSES, HodgePilot.ExtSplice.pbSES_shortExact, HodgePilot.ExtSplice.pbExtClass_eq, HodgePilot.ExtSplice.extClass_eq_zero_of_splitting, HodgePilot.ExtSplice.spliceClass, HodgePilot.ExtSplice.spliceHom, HodgePilot.ExtSplice.spliceClass_eq_zero_of_splitting"
+      module: "HodgePilot/ExtSplice.lean"
+      status: "proved"
+      note: "generic homological statements in an abelian category with HasExt, and nothing else: the pullback of a short exact sequence along a map into its third object is short exact with extension class the Yoneda composite of that map with the original class; degree-1 classes splice additively with a fixed extension class into degree 2 (spliceHom, an AddMonoidHom); splittings make both the class and the splice vanish; no (hyper)cohomology pairing of any kind is constructed, claimed, or implied - in particular no cup product; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
