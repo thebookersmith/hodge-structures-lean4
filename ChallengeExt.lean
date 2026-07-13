@@ -4,23 +4,31 @@ import HodgePilot
 /-! # Challenge extension: the headline flags
 
 Extends the falsifiability device (`Challenge.lean` / `Solution.lean` /
-`comparator.json`) with the headline results shipped since the initial
-four-theorem set (Deligne 1.2.5, opposedness, the lattice lemma, tensor
-products). Statements here carry `sorry`; `SolutionExt.lean` states the
-identical theorems witnessed by the shipped declarations;
-`comparator_ext.json` pairs them.
+`comparator.json`) with the headline results that have no pure-Mathlib
+spelling: the geometry flags A–D (the c₁ map, the two manifold theorems, the
+n = 1 resolution, the junction shapes) and the flags E–K (the abelian
+instance, the neutral-Tannakian ingredient list at weight 0, the categorical
+splitting, the Chow group's defining relation, the algebraic de Rham `H⁰`
+computations, E1-fullness of the comparison functor at polarizable words,
+and the certified marriage). Statements here carry `sorry`;
+`SolutionExt.lean` states the identical theorems witnessed by the shipped
+declarations; `comparator_ext.json` pairs them.
 
 ## Device-faithfulness note
 
-The initial four challenges restate their claims in **pure Mathlib** (only
-`import Mathlib`), because their subject — bigradings of `ℂ ⊗[ℚ] V` — is
-expressible with Mathlib primitives alone.  The flags below are about
-**objects the project constructs** (`unitsAffineH`, `hyperHdR`,
-`hodgeFiltrationDR`, `CPoints`, `SPoints`, `IsManifold` on the ℂ-points
-atlases, `anTop`, `bettiC`, the analytic/algebraic de Rham complexes, the
-junction template).  None of these has a pure-Mathlib spelling — they are
-precisely the project's new-to-the-ecosystem content.  So, unlike Challenges
-1–4, these challenge statements **must import `HodgePilot`**: the honest
+The pure-Mathlib challenges of `Challenge.lean` (Challenges 1–8) restate
+their claims in **pure Mathlib** (only `import Mathlib`), because their
+subjects — bigradings of `ℂ ⊗[ℚ] V`, polarization data, functions on `ℂⁿ`,
+ℂ-points of a Mathlib presentation — are expressible with Mathlib
+primitives alone.  The flags below are about **objects the project
+constructs** (`unitsAffineH`, `hyperHdR`, `hodgeFiltrationDR`, `CPoints`,
+`SPoints`, `IsManifold` on the ℂ-points atlases, `anTop`, `bettiC`, the
+analytic/algebraic de Rham complexes, the junction template, the category
+`HodgeStructCat`, the cycle/Chow tower, the Hodge-class predicates, the
+comparison functor `toComod`).  None of these has a pure-Mathlib spelling —
+they are precisely the project's new-to-the-ecosystem content.  So, unlike
+the pure-Mathlib challenges, these challenge statements **must import
+`HodgePilot`**: the honest
 device shape here is "the shipped declaration inhabits this stated type",
 certified by a `theorem` whose statement is (definitionally) the shipped
 declaration's type and whose `SolutionExt` witness is the shipped declaration
@@ -45,12 +53,15 @@ footprint.
 
 noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory MonoidalCategory Limits AlgebraicGeometry
 open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.DeRhamSheaf HodgePilot.Hyper HodgePilot.StalkDetect HodgePilot.Junction
   HodgePilot.DLog HodgePilot.CycleClassOne HodgePilot.ChartsSmoothAffine
   HodgePilot.ChartsGlue HodgePilot.DiscResolution
+  HodgePilot.HodgeFlagCertified HodgePilot.HodgeFlagAffine
 open scoped Manifold ContDiff
+
+universe u v
 
 namespace ChallengeExt
 
@@ -244,6 +255,213 @@ theorem junctionToBettiOfInputs_exists
           (bettiSheafC (anTop A)) ⟶ K)
     [QuasiIso e] (n : ℕ) :
     Nonempty (hyperHdRSpace (cRingHom (structMor A)) (n : ℤ) →+ bettiC (anTop A) n) :=
+  sorry
+
+/-! ## Flag E — the abelian instance (`AbelianInstance.lean`)
+
+Source: `HodgePilot.HodgeStructCat.abelian`.
+-/
+
+/-- **Challenge E** (the abelian instance). The category `HodgeStructCat n`
+of pure rational Hodge structures of weight `n` — objects: finite-dimensional
+ℚ-vector spaces with an internal, weight-`n`-supported,
+conjugation-symmetric bigrading of the complexification; morphisms: ℚ-linear
+maps whose complexification preserves every piece — is an abelian category,
+at every weight and universe.
+
+WHAT IS CLAIMED: exactly the existence (in `Nonempty` form, since `Abelian`
+carries data) of an `Abelian` instance on the project's category.  WHAT IS
+NOT CLAIMED: no semisimplicity of the category (see Flag G for the honest
+splitting content), and no statement about any category Mathlib itself
+defines. -/
+theorem hodgeStructCat_abelian_exists (n : ℤ) :
+    Nonempty (Abelian (HodgeStructCat.{u} n)) :=
+  sorry
+
+/-! ## Flag F — the neutral-Tannakian ingredient list at weight `0`
+(`Tannakian.lean` and its imports)
+
+Source: `HodgePilot.HodgeStructCat.neutralTannakian` — unbundled here into
+Mathlib vocabulary, because the `NeutralTannakianCategory` class itself is
+the project's proposal (pinned Mathlib has no Tannakian-category class).
+-/
+
+/-- **Challenge F** (the neutral-Tannakian ingredient list at weight `0`,
+Deligne–Milne Def. 2.19, unbundled into pure-Mathlib vocabulary over the
+project's category). The category of pure rational Hodge structures of
+weight `0` is abelian and `ℚ`-linear, symmetric monoidal with `ℚ`-bilinear
+tensor product, rigid; the endomorphisms of its unit object are exactly the
+scalars `ℚ`; and it admits a fiber functor to `ModuleCat ℚ` — a faithful,
+additive, `ℚ`-linear, exact, braided monoidal functor.
+
+WHAT IS CLAIMED: exactly this conjunction (instances in `Nonempty` form).
+WHAT IS NOT CLAIMED: **no Tannaka reconstruction or duality theorem** — the
+existence of the ingredient list is certified, not any consequence Deligne–
+Milne draw from it; Mathlib has no Tannakian-category class, and the
+project's proposed class packaging this list is deliberately NOT used in
+this statement. -/
+theorem tannakian_ingredients_weight_zero :
+    Nonempty (Abelian (HodgeStructCat.{0} 0)) ∧
+    Nonempty (CategoryTheory.Linear ℚ (HodgeStructCat.{0} 0)) ∧
+    Nonempty (SymmetricCategory (HodgeStructCat.{0} 0)) ∧
+    Nonempty (MonoidalPreadditive (HodgeStructCat.{0} 0)) ∧
+    Nonempty (MonoidalLinear ℚ (HodgeStructCat.{0} 0)) ∧
+    Nonempty (RigidCategory (HodgeStructCat.{0} 0)) ∧
+    Function.Bijective (algebraMap ℚ (End (𝟙_ (HodgeStructCat.{0} 0)))) ∧
+    ∃ F : HodgeStructCat.{0} 0 ⥤ ModuleCat.{0} ℚ,
+      Nonempty F.Braided ∧ Nonempty F.Faithful ∧ Nonempty F.Additive ∧
+        Nonempty (F.Linear ℚ) ∧ Nonempty (PreservesFiniteLimits F) ∧
+        Nonempty (PreservesFiniteColimits F) :=
+  sorry
+
+/-! ## Flag G — the splitting theorem, categorical packaging
+(`Semisimple.lean`)
+
+Source: `HodgePilot.Polarization.splitIso`.  The rational-complementarity
+content of the splitting theorem is restated in **pure Mathlib** as
+Challenge 5 of `Challenge.lean`; this flag certifies its categorical
+packaging on the project's carriers.
+-/
+
+/-- **Challenge G** (the splitting theorem, packaged in the abelian
+category). For a polarized pure rational Hodge structure `(h, P)` of weight
+`n` and a sub-Hodge-structure `N`, the direct sum of the induced structures
+on `N` and on its polarization-orthogonal complement is isomorphic to `h` in
+`HodgeStructCat n`.
+
+WHAT IS CLAIMED: the existence of this isomorphism (`Nonempty` form).  WHAT
+IS NOT CLAIMED: **no category-level semisimplicity** is asserted (Mathlib's
+pinned version has no semisimple-category API); the honest semisimplicity
+content is exactly this splitting, whose rational core is Challenge 5 of the
+pure-Mathlib pair. -/
+theorem polarization_splitIso_exists {n : ℤ} {V : Type u}
+    [AddCommGroup V] [Module ℚ V] [Module.Finite ℚ V]
+    {h : QHodgeStructure n V} (P : Polarization h) (N : SubHodge h) :
+    Nonempty (HodgeStructCat.of
+        (↥N.toSubmodule × ↥(P.orthoComplement N).toSubmodule)
+        ((h.sub N).prod (h.sub (P.orthoComplement N)))
+      ≅ HodgeStructCat.of V h) :=
+  sorry
+
+/-! ## Flag H — the Chow group and its defining relation (`RatEquiv.lean`)
+
+Sources: `HodgePilot.Scheme.ChowGroup`, `HodgePilot.Scheme.cycleClass_divCycle`.
+-/
+
+/-- **Challenge H** (the Chow group's defining relation). On a Noetherian
+scheme `X`, the class map `Z^p(X) →+ CH^p(X)` into the project's Chow group
+`ChowGroup X p = Z^p(X) ⧸ Rat^p(X)` kills the divisor of every nonzero
+rational function `f ∈ κ(w)` at a point `w` of codimension `p − 1` — the
+zero-equivalence theorem, i.e. the defining relation of `CH^p(X)`.
+
+WHAT IS CLAIMED: exactly this vanishing, for the project's `divCycle`
+(the unconditional divisor, with Stacks-31.26.4-style finite support proved
+on any Noetherian `X`), `cyclesOfCodim` and `rationallyTrivial`.  WHAT IS
+NOT CLAIMED, copied from `RatEquiv.lean`'s own discipline: **no proper
+pushforward** (Fulton Prop. 1.4 is an explicitly named *unproved* statement
+in the source, `ProperPushforwardDiv`), no intersection theory, and no
+relation of the Chow group to any cohomology (the c₁ target of Flag A is not
+a Chow group; no cycle class map on `CH^p` is constructed for `p > 1`). -/
+theorem chow_cycleClass_divCycle {X : Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] {p : ℕ∞}
+    {w : X} {f : X.residueField w} (hf : f ≠ 0)
+    (hw : Scheme.codim w + 1 = p)
+    (hmem : Scheme.divCycle w f hf ∈ Scheme.cyclesOfCodim X p) :
+    Scheme.cycleClass X p ⟨Scheme.divCycle w f hf, hmem⟩ = 0 :=
+  sorry
+
+/-! ## Flag I — algebraic de Rham cohomology and its `H⁰` computations
+(`DeRham.lean`)
+
+Sources: `HodgePilot.deRhamCohomology`, `HodgePilot.deRhamH0Iso`,
+`HodgePilot.deRhamH0PolynomialIso`.
+-/
+
+/-- **Challenge I1** (`H⁰_dR` is the kernel of the universal derivation).
+For any commutative algebra `B` over a commutative ring `A`, the degree-zero
+cohomology of the project's algebraic de Rham complex is the kernel of
+Mathlib's universal derivation `D : B → Ω[B⁄A]` — the closed 0-forms.
+
+WHAT IS CLAIMED: the existence of this `A`-module isomorphism (`Nonempty`
+form).  WHAT IS NOT CLAIMED, copied from `DeRham.lean`'s claim discipline:
+everything is ring-level ("affine"); **no Hodge-theoretic content, no
+comparison with singular/analytic cohomology, no smoothness and no
+degeneration statement** is formalized or claimed. -/
+theorem deRhamH0_kerD_exists (A : Type u) (B : Type v) [CommRing A]
+    [CommRing B] [Algebra A B] :
+    Nonempty (deRhamCohomology A B 0
+      ≅ ModuleCat.of A (LinearMap.ker (KaehlerDifferential.D A B).toLinearMap)) :=
+  sorry
+
+/-- **Challenge I2** (`H⁰_dR(A[X]/A) ≅ A`). Over an add-torsion-free
+commutative ring `A`, the degree-zero algebraic de Rham cohomology of the
+polynomial algebra `A[X]` is `A` itself: the only polynomials with vanishing
+exterior differential are the constants.
+
+Same claim ceilings as Challenge I1. -/
+theorem deRhamH0_polynomial_exists (A : Type u) [CommRing A]
+    [IsAddTorsionFree A] :
+    Nonempty (deRhamCohomology A (Polynomial A) 0 ≅ ModuleCat.of A A) :=
+  sorry
+
+/-! ## Flag J — fullness of the comparison functor at polarizable words
+(`ComodFull.lean`)
+
+Source: `HodgePilot.toComod_full_of_polarizable` (Stage-6 item E1, which
+proved and retired the named `Prop` `ToComodFullAtPolarizableWords`).
+-/
+
+/-- **Challenge J** (E1: fullness of the comparison functor for polarizable
+`V`). For a polarizable weight-`0` Hodge structure `V`, every morphism of
+transported comodules between members of the tensor subcategory `⟨V⟩`
+generated by `V` is the image of a morphism of `⟨V⟩` under the comparison
+functor `toComod V`.
+
+WHAT IS CLAIMED: exactly this fullness (with faithfulness unconditional in
+the source, `toComod_faithful`).  WHAT IS NOT CLAIMED, copied verbatim in
+substance from `ComodFull.lean`'s standing claim ceilings: **no essential
+surjectivity, no equivalence of categories, and no Tannaka-type or
+reconstruction-type statement** is proved or claimed; the agreement of the
+licensed name `mumfordTateGroup` with the classical Mumford–Tate group is
+**not proven** and not asserted anywhere in the development; no
+category-level semisimplicity is asserted; nothing here makes the Hodge
+conjecture statable. -/
+theorem comod_full_at_polarizable (V : HodgeStructCat.{0} 0)
+    (hV : V.Polarizable) (X Y : GeneratedSub V)
+    (φ : (toComod V).obj X ⟶ (toComod V).obj Y) :
+    ∃ f : X ⟶ Y, (toComod V).map f = φ :=
+  sorry
+
+/-! ## Flag K — the certified marriage (`HodgeFlagCertified.lean`)
+
+Source: `HodgePilot.HodgeFlagCertified.isHodgeClassAffineCertified_iff_isHodgeClassAffine`
+(an `Iff.rfl` in the source — the certification is definitional).
+-/
+
+/-- **Challenge K** (the certified marriage). For an affine ℂ-scheme `X`
+whose structure morphism is smooth of relative dimension `d`, the certified
+Hodge-class predicate at smooth-affine scope — the membership spelled
+through the **proven** resolution equivalence
+(`ChartsResolution.quasiIso_augmentSingleCharts`: the constant sheaf `ℂ` on
+`SPoints sX` is resolved by the chartwise analytic de Rham complex at
+exactly this scope) — is equivalent to wave 11's `IsHodgeClassAffine`, whose
+rung was *inputs constructed, `e` uncertified*.  So that flag is
+retroactively certified at its own scope.
+
+WHAT IS CLAIMED: exactly this equivalence (definitional in the source).
+WHAT IS NOT CLAIMED, copied from the source module's rung: **no claim is
+made that any junction composite — or any map out of the algebraic de Rham
+side — is an isomorphism** (that is exactly the named unproved `Prop` P2);
+the relation of either predicate to the classical rational-`F^p` condition
+on weight-`2p` classes is exactly as strong as P2 plus the canonicity of the
+constructed inputs, and no stronger; "Betti" is a gloss for sheaf cohomology
+of a constant sheaf, never singular cohomology; nothing here makes the Hodge
+conjecture statable. -/
+theorem certified_flag_marriage {X : Scheme}
+    (sX : X ⟶ Spec (CommRingCat.of ℂ)) (d : ℕ) [IsAffine X]
+    [SmoothOfRelativeDimension d sX] (p : ℕ)
+    (c : bettiQ (TopCat.of (SPoints sX)) (2 * p)) :
+    IsHodgeClassAffineCertified sX d p c ↔ IsHodgeClassAffine sX d p c :=
   sorry
 
 end ChallengeExt

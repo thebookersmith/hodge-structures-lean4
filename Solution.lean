@@ -11,7 +11,7 @@ with `comparator.json` provides an adversarial, kernel-level check of the
 same fact.
 -/
 
-open scoped TensorProduct
+open scoped TensorProduct Manifold ContDiff
 
 noncomputable section
 
@@ -134,5 +134,80 @@ theorem tensor_bigrading
   exact ⟨HodgePilot.isInternal_tensorPiece h k,
     fun pq hpq => HodgePilot.tensorPiece_supported h k pq hpq,
     fun p q => HodgePilot.tensorPiece_conj_symm h k p q⟩
+
+/-! ## The second tranche -/
+
+/-- `i^k` for an integer exponent `k`, through the 4-periodicity of
+`Complex.I`: `Int.emod` is nonnegative for a positive modulus, so `.toNat`
+is faithful, and the value agrees with `Complex.I ^ k` for every `k : ℤ`. -/
+def Iexp (k : ℤ) : ℂ := Complex.I ^ (k.emod 4).toNat
+
+/-- The challenge `Iexp` agrees with the project's `Iexp` definitionally. -/
+theorem Iexp_eq (k : ℤ) : Iexp k = HodgePilot.Iexp k := rfl
+
+/-- **Challenge 5**, proved from `HodgePilot.Polarization.isCompl_orthogonal`
+at the sub-Hodge-structure `HodgePilot.SubHodge.ofBiSup h N hN`. -/
+theorem sub_isCompl_orthogonal
+    {V : Type*} [AddCommGroup V] [Module ℚ V] [Module.Finite ℚ V] {n : ℤ}
+    (H : ℤ × ℤ → Submodule ℂ (ℂ ⊗[ℚ] V))
+    (hsupp : ∀ pq : ℤ × ℤ, pq.1 + pq.2 ≠ n → H pq = ⊥)
+    (hint : DirectSum.IsInternal H)
+    (hconj : ∀ p q : ℤ, (H (p, q)).map (σ V) = H (q, p))
+    (B : LinearMap.BilinForm ℚ V)
+    (hsymm : ∀ x y, B x y = (-1) ^ n * B y x)
+    (horth : ∀ p q p' q' : ℤ, (p', q') ≠ (q, p) →
+      ∀ x ∈ H (p, q), ∀ y ∈ H (p', q'), B.baseChange ℂ x y = 0)
+    (hherm : ∀ p q : ℤ, p + q = n → ∀ x ∈ H (p, q),
+      (Iexp (p - q) * B.baseChange ℂ x (σ V x)).im = 0)
+    (hpos : ∀ p q : ℤ, p + q = n → ∀ x ∈ H (p, q), x ≠ 0 →
+      0 < (Iexp (p - q) * B.baseChange ℂ x (σ V x)).re)
+    (N : Submodule ℚ V)
+    (hN : N.baseChange ℂ = ⨆ pq : ℤ × ℤ, (N.baseChange ℂ ⊓ H pq)) :
+    IsCompl N (B.orthogonal N) := by
+  let h : HodgePilot.QHodgeStructure n V := ⟨H, hsupp, hint, hconj⟩
+  let P : HodgePilot.Polarization h := ⟨B, hsymm, horth, hherm, hpos⟩
+  exact P.isCompl_orthogonal (HodgePilot.SubHodge.ofBiSup h N hN)
+
+/-- **Challenge 6**, proved from `HodgePilot.Osgood.osgood`. -/
+theorem osgood {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] {f : (Fin m → ℂ) → E} {U : Set (Fin m → ℂ)}
+    (hU : IsOpen U) (hcont : ContinuousOn f U)
+    (hsep : ∀ (i : Fin m), ∀ w ∈ U,
+      DifferentiableAt ℂ (fun t => f (Function.update w i t)) (w i)) :
+    AnalyticOnNhd ℂ f U :=
+  HodgePilot.Osgood.osgood hU hcont hsep
+
+/-- **Challenge 7**, proved from `HodgePilot.exists_primitive_form`. -/
+theorem exists_primitive_form {c : ℂ} {r : ℝ} (α : ℂ → (ℂ [⋀^Fin 1]→L[ℂ] ℂ))
+    (hα : AnalyticOnNhd ℂ α (Metric.ball c r)) :
+    ∃ G : ℂ → ℂ, ∀ z ∈ Metric.ball c r,
+      extDeriv (fun x => ContinuousAlternatingMap.constOfIsEmpty ℂ ℂ (Fin 0) (G x)) z
+        = α z :=
+  HodgePilot.exists_primitive_form α hα
+
+/-- The ℂ-points of `Spec S` for a commutative ℂ-algebra `S`: the ℂ-algebra
+homomorphisms `S →ₐ[ℂ] ℂ`. -/
+abbrev CPts (S : Type*) [CommRing S] [Algebra ℂ S] := S →ₐ[ℂ] ℂ
+
+/-- The analytic (euclidean) topology on the ℂ-points: the topology induced
+by evaluation at every element of `S`, i.e. the subspace topology of
+`CPts S ⊆ (S → ℂ)` with the product topology. No presentation of `S` is
+chosen. -/
+instance instTopCPts (S : Type*) [CommRing S] [Algebra ℂ S] :
+    TopologicalSpace (CPts S) :=
+  TopologicalSpace.induced (fun φ a => φ a) Pi.topologicalSpace
+
+/-- **Challenge 8**, proved from
+`HodgePilot.ChartsStandardSmooth.isManifold_cpoints_dimension` (atlas:
+`HodgePilot.ChartsStandardSmooth.chartedSpaceCPointsDimension`). -/
+theorem cpoints_isManifold
+    {S : Type*} [CommRing S] [Algebra ℂ S] {ι : Type*} {ρ : Type*}
+    [Fintype ι] [DecidableEq ι] [Fintype ρ] [DecidableEq ρ]
+    (Q : Algebra.SubmersivePresentation ℂ S ι ρ) :
+    ∃ cs : @ChartedSpace (Fin Q.dimension → ℂ) _ (CPts S) (instTopCPts S),
+      @IsManifold ℂ _ (Fin Q.dimension → ℂ) _ _ (Fin Q.dimension → ℂ) _
+        𝓘(ℂ, Fin Q.dimension → ℂ) ω (CPts S) (instTopCPts S) cs :=
+  ⟨HodgePilot.ChartsStandardSmooth.chartedSpaceCPointsDimension Q,
+    HodgePilot.ChartsStandardSmooth.isManifold_cpoints_dimension Q⟩
 
 end Challenge

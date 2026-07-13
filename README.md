@@ -353,9 +353,12 @@ with Mathlib cache support; the CI badge at the top of this README reflects the
 `main` branch. Building `Tier4.lean` — hence the axiom audit — is part of CI.
 
 **The Challenge / Solution falsifiability device.** `Challenge.lean` imports
-**only Mathlib** and restates the headline results (the Deligne 1.2.5 forward
-direction, opposedness, the supporting lattice lemma, and tensor products) using
-nothing but Mathlib declarations, with `sorry` placeholders. `Solution.lean`
+**only Mathlib** and restates eight headline results — the Deligne 1.2.5 forward
+direction, opposedness, the supporting lattice lemma, tensor products, the
+splitting theorem from a polarization (the semisimplicity engine), Osgood's
+lemma, the one-variable holomorphic Poincaré lemma, and the manifold flag on the
+ℂ-points of a standard smooth presentation — using nothing but Mathlib
+declarations, with `sorry` placeholders. `Solution.lean`
 states the byte-identical theorems and proves each one from the library. Building
 `Solution` — or running [`leanprover/comparator`](https://github.com/leanprover/comparator)
 against [`comparator.json`](comparator.json) — gives an adversarial, kernel-level
@@ -363,15 +366,22 @@ certificate that the project proves exactly what these pure-Mathlib statements
 say. If it did not, `Solution` would fail to build.
 
 The extension pair `ChallengeExt.lean` / `SolutionExt.lean` (paired by
-[`comparator_ext.json`](comparator_ext.json)) does the same for the geometry
-headline flags — the c₁ map into F¹, the manifold theorems (affine and
-all-smooth-scheme), the one-variable resolution, and the junction shapes with
-their named-hypothesis inputs carried as explicit binders. These statements
+[`comparator_ext.json`](comparator_ext.json)) does the same for fourteen
+headline flags that have no pure-Mathlib spelling — the c₁ map into F¹, the
+manifold theorems (affine and all-smooth-scheme), the one-variable resolution,
+the junction shapes with their named-hypothesis inputs carried as explicit
+binders, the abelian instance, the neutral-Tannakian ingredient list at weight
+0 (unbundled into Mathlib vocabulary), the categorical splitting isomorphism,
+the Chow group's defining relation, the algebraic de Rham `H⁰` computations,
+E1-fullness of the comparison functor at polarizable words, and the certified
+marriage. These statements
 reference project-constructed carriers, so, unlike `Challenge.lean`, the
 extension imports `HodgePilot`: the certified claim is "the shipped declaration
 inhabits this stated type" (existence flags in `Nonempty` form), which is the
 maximal faithfulness available for objects Mathlib does not yet contain. Each
-statement carries its full non-claims calibration in its docstring.
+statement carries its full non-claims calibration in its docstring, and
+`Challenge.lean` closes with a comment block recording exactly why these flags
+admit no Mathlib-only restatement.
 
 **If you are reviewing this repository for correctness**, the artifacts to check
 first are: the axiom audit in `HodgePilot/Tier4.lean` and the witness logs in
@@ -441,8 +451,9 @@ lake build
 - **Lean toolchain**: `leanprover/lean4:v4.31.0` (see `lean-toolchain`).
 - **Mathlib**: pinned to `v4.31.0` in `lakefile.toml`, resolved in
   `lake-manifest.json`.
-- **Default targets**: `HodgePilot` (the library), plus `Challenge` and
-  `Solution` (the falsifiability device).
+- **Default targets**: `HodgePilot` (the library), plus `Challenge` /
+  `Solution` and `ChallengeExt` / `SolutionExt` (the falsifiability device
+  and its extension).
 
 The first build fetches and compiles Mathlib and its dependencies unless the
 prebuilt `.olean` cache is available (`lake exe cache get` fetches it, and is

@@ -5,7 +5,11 @@
         "Challenge.piece_eq_filtration_inf_conj",
         "Challenge.filtration_opposed",
         "Challenge.biSup_inf_biSup_le",
-        "Challenge.tensor_bigrading"
+        "Challenge.tensor_bigrading",
+        "Challenge.sub_isCompl_orthogonal",
+        "Challenge.osgood",
+        "Challenge.exists_primitive_form",
+        "Challenge.cpoints_isManifold"
     ],
     "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
     "enable_nanoda": false

@@ -17,12 +17,15 @@ declaration itself.  Each witness below is a one-liner naming the source.
 
 noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory MonoidalCategory Limits AlgebraicGeometry
 open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.DeRhamSheaf HodgePilot.Hyper HodgePilot.StalkDetect HodgePilot.Junction
   HodgePilot.DLog HodgePilot.CycleClassOne HodgePilot.ChartsSmoothAffine
   HodgePilot.ChartsGlue HodgePilot.DiscResolution
+  HodgePilot.HodgeFlagCertified HodgePilot.HodgeFlagAffine
 open scoped Manifold ContDiff
+
+universe u v
 
 namespace ChallengeExt
 
@@ -96,5 +99,97 @@ theorem junctionToBettiOfInputs_exists
     [QuasiIso e] (n : ℕ) :
     Nonempty (hyperHdRSpace (cRingHom (structMor A)) (n : ℤ) →+ bettiC (anTop A) n) :=
   ⟨junctionToBettiOfInputs A K u e n⟩
+
+/-! ## Flag E — `HodgePilot.HodgeStructCat.abelian`. -/
+
+/-- **Challenge E**, witnessed by `HodgePilot.HodgeStructCat.abelian`. -/
+theorem hodgeStructCat_abelian_exists (n : ℤ) :
+    Nonempty (Abelian (HodgeStructCat.{u} n)) :=
+  ⟨HodgeStructCat.abelian⟩
+
+/-! ## Flag F — `HodgePilot.HodgeStructCat.neutralTannakian`, unbundled. -/
+
+/-- **Challenge F**, witnessed by the bundled instances behind
+`HodgePilot.HodgeStructCat.neutralTannakian`: the `Abelian`/`Linear`/
+`SymmetricCategory`/`MonoidalPreadditive`/`MonoidalLinear`/`RigidCategory`
+instances, `HodgeStructCat.bijective_algebraMap_end_unit`, and
+`HodgeStructCat.fiberFunctor` with the instances of
+`HodgeStructCat.instFiberFunctor`. -/
+theorem tannakian_ingredients_weight_zero :
+    Nonempty (Abelian (HodgeStructCat.{0} 0)) ∧
+    Nonempty (CategoryTheory.Linear ℚ (HodgeStructCat.{0} 0)) ∧
+    Nonempty (SymmetricCategory (HodgeStructCat.{0} 0)) ∧
+    Nonempty (MonoidalPreadditive (HodgeStructCat.{0} 0)) ∧
+    Nonempty (MonoidalLinear ℚ (HodgeStructCat.{0} 0)) ∧
+    Nonempty (RigidCategory (HodgeStructCat.{0} 0)) ∧
+    Function.Bijective (algebraMap ℚ (End (𝟙_ (HodgeStructCat.{0} 0)))) ∧
+    ∃ F : HodgeStructCat.{0} 0 ⥤ ModuleCat.{0} ℚ,
+      Nonempty F.Braided ∧ Nonempty F.Faithful ∧ Nonempty F.Additive ∧
+        Nonempty (F.Linear ℚ) ∧ Nonempty (PreservesFiniteLimits F) ∧
+        Nonempty (PreservesFiniteColimits F) :=
+  ⟨⟨inferInstance⟩, ⟨inferInstance⟩, ⟨inferInstance⟩, ⟨inferInstance⟩,
+    ⟨inferInstance⟩, ⟨inferInstance⟩,
+    HodgeStructCat.bijective_algebraMap_end_unit,
+    HodgeStructCat.fiberFunctor, ⟨inferInstance⟩, ⟨inferInstance⟩,
+    ⟨inferInstance⟩, ⟨inferInstance⟩, ⟨inferInstance⟩, ⟨inferInstance⟩⟩
+
+/-! ## Flag G — `HodgePilot.Polarization.splitIso`. -/
+
+/-- **Challenge G**, witnessed by `HodgePilot.Polarization.splitIso`. -/
+theorem polarization_splitIso_exists {n : ℤ} {V : Type u}
+    [AddCommGroup V] [Module ℚ V] [Module.Finite ℚ V]
+    {h : QHodgeStructure n V} (P : Polarization h) (N : SubHodge h) :
+    Nonempty (HodgeStructCat.of
+        (↥N.toSubmodule × ↥(P.orthoComplement N).toSubmodule)
+        ((h.sub N).prod (h.sub (P.orthoComplement N)))
+      ≅ HodgeStructCat.of V h) :=
+  ⟨P.splitIso N⟩
+
+/-! ## Flag H — `HodgePilot.Scheme.cycleClass_divCycle`. -/
+
+/-- **Challenge H**, witnessed by `HodgePilot.Scheme.cycleClass_divCycle`. -/
+theorem chow_cycleClass_divCycle {X : Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] {p : ℕ∞}
+    {w : X} {f : X.residueField w} (hf : f ≠ 0)
+    (hw : Scheme.codim w + 1 = p)
+    (hmem : Scheme.divCycle w f hf ∈ Scheme.cyclesOfCodim X p) :
+    Scheme.cycleClass X p ⟨Scheme.divCycle w f hf, hmem⟩ = 0 :=
+  Scheme.cycleClass_divCycle hf hw hmem
+
+/-! ## Flag I — `HodgePilot.deRhamH0Iso` / `HodgePilot.deRhamH0PolynomialIso`. -/
+
+/-- **Challenge I1**, witnessed by `HodgePilot.deRhamH0Iso`. -/
+theorem deRhamH0_kerD_exists (A : Type u) (B : Type v) [CommRing A]
+    [CommRing B] [Algebra A B] :
+    Nonempty (deRhamCohomology A B 0
+      ≅ ModuleCat.of A (LinearMap.ker (KaehlerDifferential.D A B).toLinearMap)) :=
+  ⟨deRhamH0Iso A B⟩
+
+/-- **Challenge I2**, witnessed by `HodgePilot.deRhamH0PolynomialIso`. -/
+theorem deRhamH0_polynomial_exists (A : Type u) [CommRing A]
+    [IsAddTorsionFree A] :
+    Nonempty (deRhamCohomology A (Polynomial A) 0 ≅ ModuleCat.of A A) :=
+  ⟨deRhamH0PolynomialIso A⟩
+
+/-! ## Flag J — `HodgePilot.toComod_full_of_polarizable`. -/
+
+/-- **Challenge J**, witnessed by `HodgePilot.toComod_full_of_polarizable`. -/
+theorem comod_full_at_polarizable (V : HodgeStructCat.{0} 0)
+    (hV : V.Polarizable) (X Y : GeneratedSub V)
+    (φ : (toComod V).obj X ⟶ (toComod V).obj Y) :
+    ∃ f : X ⟶ Y, (toComod V).map f = φ :=
+  HodgePilot.toComod_full_of_polarizable V hV X Y φ
+
+/-! ## Flag K —
+`HodgePilot.HodgeFlagCertified.isHodgeClassAffineCertified_iff_isHodgeClassAffine`. -/
+
+/-- **Challenge K**, witnessed by
+`HodgePilot.HodgeFlagCertified.isHodgeClassAffineCertified_iff_isHodgeClassAffine`. -/
+theorem certified_flag_marriage {X : Scheme}
+    (sX : X ⟶ Spec (CommRingCat.of ℂ)) (d : ℕ) [IsAffine X]
+    [SmoothOfRelativeDimension d sX] (p : ℕ)
+    (c : bettiQ (TopCat.of (SPoints sX)) (2 * p)) :
+    IsHodgeClassAffineCertified sX d p c ↔ IsHodgeClassAffine sX d p c :=
+  isHodgeClassAffineCertified_iff_isHodgeClassAffine sX d p c
 
 end ChallengeExt

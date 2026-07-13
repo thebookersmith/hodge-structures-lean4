@@ -9,11 +9,19 @@ below from Mathlib primitives), with `sorry` placeholders. `Solution.lean`
 states the identical theorems with real proofs obtained from the project, so
 that building `Solution` — or running `leanprover/comparator` against
 `comparator.json` — certifies that the project proves what it claims.
-Initial challenge set (Deligne 1.2.5 forward direction, opposedness, the
-supporting lattice lemma, tensor products); more to come.
+
+Challenge set: the initial tranche (Challenges 1–4: Deligne 1.2.5 forward
+direction, opposedness, the supporting lattice lemma, tensor products) and
+the second tranche (Challenges 5–8: the splitting theorem from a
+polarization, Osgood's lemma, the one-variable holomorphic Poincaré lemma,
+and the standard-smooth manifold flag on ℂ-points).
+
+Headline flags that admit **no** pure-Mathlib restatement are covered by the
+extension pair `ChallengeExt.lean`/`SolutionExt.lean` instead; the comment
+block at the end of this file records which flags those are and exactly why.
 -/
 
-open scoped TensorProduct
+open scoped TensorProduct Manifold ContDiff
 
 noncomputable section
 
@@ -129,5 +137,121 @@ theorem tensor_bigrading
       (∀ pq : ℤ × ℤ, pq.1 + pq.2 ≠ n + m → tensorPieces H K pq = ⊥) ∧
       (∀ p q : ℤ, (tensorPieces H K (p, q)).map (σ (V ⊗[ℚ] W)) =
         tensorPieces H K (q, p)) := sorry
+
+/-! ## The second tranche -/
+
+/-- `i^k` for an integer exponent `k`, through the 4-periodicity of
+`Complex.I`: `Int.emod` is nonnegative for a positive modulus, so `.toNat`
+is faithful, and the value agrees with `Complex.I ^ k` for every `k : ℤ`. -/
+def Iexp (k : ℤ) : ℂ := Complex.I ^ (k.emod 4).toNat
+
+/-- **Challenge 5** (the splitting theorem — the semisimplicity engine).
+Let `H` be an internal, weight-`n`-supported, conjugation-symmetric bigrading
+of `ℂ ⊗[ℚ] V`, and let `B` be a rational bilinear form on `V` that
+*polarizes* it: `(-1)^n`-symmetric, with complexification
+`B_ℂ = B.baseChange ℂ` pairing `H^{p,q}` trivially against every piece other
+than `H^{q,p}`, and with the Hermitian value `i^{p-q} · B_ℂ(x, σx)` real and
+positive for every nonzero `x ∈ H^{p,q}` (the Hodge–Riemann bilinear
+relations). Then every rational submodule `N ≤ V` compatible with the
+bigrading — classically: `N_ℂ` is the sum of its intersections with the
+pieces — is complemented by its `B`-orthogonal complement. -/
+theorem sub_isCompl_orthogonal
+    {V : Type*} [AddCommGroup V] [Module ℚ V] [Module.Finite ℚ V] {n : ℤ}
+    (H : ℤ × ℤ → Submodule ℂ (ℂ ⊗[ℚ] V))
+    (hsupp : ∀ pq : ℤ × ℤ, pq.1 + pq.2 ≠ n → H pq = ⊥)
+    (hint : DirectSum.IsInternal H)
+    (hconj : ∀ p q : ℤ, (H (p, q)).map (σ V) = H (q, p))
+    (B : LinearMap.BilinForm ℚ V)
+    (hsymm : ∀ x y, B x y = (-1) ^ n * B y x)
+    (horth : ∀ p q p' q' : ℤ, (p', q') ≠ (q, p) →
+      ∀ x ∈ H (p, q), ∀ y ∈ H (p', q'), B.baseChange ℂ x y = 0)
+    (hherm : ∀ p q : ℤ, p + q = n → ∀ x ∈ H (p, q),
+      (Iexp (p - q) * B.baseChange ℂ x (σ V x)).im = 0)
+    (hpos : ∀ p q : ℤ, p + q = n → ∀ x ∈ H (p, q), x ≠ 0 →
+      0 < (Iexp (p - q) * B.baseChange ℂ x (σ V x)).re)
+    (N : Submodule ℚ V)
+    (hN : N.baseChange ℂ = ⨆ pq : ℤ × ℤ, (N.baseChange ℂ ⊓ H pq)) :
+    IsCompl N (B.orthogonal N) := sorry
+
+/-- **Challenge 6** (Osgood's lemma, several complex variables; new to
+Mathlib). A function on an open set in `ℂⁿ` that is continuous and
+separately complex-differentiable (in each variable, the others held fixed)
+is jointly analytic. -/
+theorem osgood {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] {f : (Fin m → ℂ) → E} {U : Set (Fin m → ℂ)}
+    (hU : IsOpen U) (hcont : ContinuousOn f U)
+    (hsep : ∀ (i : Fin m), ∀ w ∈ U,
+      DifferentiableAt ℂ (fun t => f (Function.update w i t)) (w i)) :
+    AnalyticOnNhd ℂ f U := sorry
+
+/-- **Challenge 7** (the holomorphic Poincaré lemma on a disc, one variable,
+degree one). Every analytic 1-form on a disc in `ℂ` is the exterior
+derivative of a holomorphic 0-form. -/
+theorem exists_primitive_form {c : ℂ} {r : ℝ} (α : ℂ → (ℂ [⋀^Fin 1]→L[ℂ] ℂ))
+    (hα : AnalyticOnNhd ℂ α (Metric.ball c r)) :
+    ∃ G : ℂ → ℂ, ∀ z ∈ Metric.ball c r,
+      extDeriv (fun x => ContinuousAlternatingMap.constOfIsEmpty ℂ ℂ (Fin 0) (G x)) z
+        = α z := sorry
+
+/-- The ℂ-points of `Spec S` for a commutative ℂ-algebra `S`: the ℂ-algebra
+homomorphisms `S →ₐ[ℂ] ℂ`. -/
+abbrev CPts (S : Type*) [CommRing S] [Algebra ℂ S] := S →ₐ[ℂ] ℂ
+
+/-- The analytic (euclidean) topology on the ℂ-points: the topology induced
+by evaluation at every element of `S`, i.e. the subspace topology of
+`CPts S ⊆ (S → ℂ)` with the product topology. No presentation of `S` is
+chosen. -/
+instance instTopCPts (S : Type*) [CommRing S] [Algebra ℂ S] :
+    TopologicalSpace (CPts S) :=
+  TopologicalSpace.induced (fun φ a => φ a) Pi.topologicalSpace
+
+/-- **Challenge 8** (the manifold flag at standard-smooth scope). Let `S` be
+a commutative ℂ-algebra with a submersive presentation `Q`
+(`Algebra.SubmersivePresentation`, Mathlib's Lean form of a *standard
+smooth* affine presentation: finitely many variables, finitely many
+relations, unit Jacobian). Then the space of ℂ-points `CPts S`, in its
+evaluation topology, carries an atlas making it a ℂ-analytic (`ω`) manifold
+modeled on `ℂᵈ`, where `d = Q.dimension` is the **relative dimension** of
+the presentation (`#variables − #relations`, the rank of the Kähler module
+`Ω¹` for a submersive presentation). No Krull-dimension statement is made
+or claimed. -/
+theorem cpoints_isManifold
+    {S : Type*} [CommRing S] [Algebra ℂ S] {ι : Type*} {ρ : Type*}
+    [Fintype ι] [DecidableEq ι] [Fintype ρ] [DecidableEq ρ]
+    (Q : Algebra.SubmersivePresentation ℂ S ι ρ) :
+    ∃ cs : @ChartedSpace (Fin Q.dimension → ℂ) _ (CPts S) (instTopCPts S),
+      @IsManifold ℂ _ (Fin Q.dimension → ℂ) _ _ (Fin Q.dimension → ℂ) _
+        𝓘(ℂ, Fin Q.dimension → ℂ) ω (CPts S) (instTopCPts S) cs := sorry
+
+/-! ## Headline flags with no pure-Mathlib spelling
+
+The remaining headline flags of the project are statements **about objects
+the project constructs**, and Mathlib contains no carrier for them:
+
+* the abelian instance, the ℚ-linear/rigid/symmetric-monoidal instances, the
+  neutral-Tannakian ingredient list at weight `0`, the categorical splitting
+  isomorphism, and the fullness of the comparison functor at polarizable
+  words are all statements about the category `HodgeStructCat n` of pure
+  rational Hodge structures — a category the project defines; Mathlib has no
+  category of Hodge structures in any form;
+* the Chow-group flags (`Scheme.ChowGroup`, the vanishing of divisor
+  classes) are about the project's cycle/rational-equivalence tower on
+  Mathlib schemes; Mathlib has no cycles, no rational equivalence and no
+  Chow groups;
+* the algebraic de Rham flags (`deRhamCohomology`, the `H⁰` computations)
+  are about the project's algebraic de Rham complex; the pinned Mathlib has
+  no algebraic de Rham complex or cohomology in any form;
+* the geometry flags already covered by the extension pair (the c₁ map, the
+  two manifold theorems on the project's charted atlases, the one-variable
+  resolution, the junction shapes, the certified smooth-affine flag) are
+  about the project's sites, hypercohomology carriers and atlases.
+
+A pure-Mathlib restatement of any of these would require upstreaming the
+carrier first — the statement itself is the new-to-the-ecosystem content.
+For all of them the maximal honest device shape is "the shipped declaration
+inhabits this stated type", which is exactly what the extension pair
+`ChallengeExt.lean` / `SolutionExt.lean` (paired by `comparator_ext.json`)
+provides; see the device-faithfulness note at the head of
+`ChallengeExt.lean`. -/
 
 end Challenge

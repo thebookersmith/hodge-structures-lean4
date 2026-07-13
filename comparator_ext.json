@@ -7,7 +7,15 @@
         "ChallengeExt.manifold_sPointsSmooth",
         "ChallengeExt.analyticDeRhamEquiv_exists",
         "ChallengeExt.deRhamJunctionAn_exists",
-        "ChallengeExt.junctionToBettiOfInputs_exists"
+        "ChallengeExt.junctionToBettiOfInputs_exists",
+        "ChallengeExt.hodgeStructCat_abelian_exists",
+        "ChallengeExt.tannakian_ingredients_weight_zero",
+        "ChallengeExt.polarization_splitIso_exists",
+        "ChallengeExt.chow_cycleClass_divCycle",
+        "ChallengeExt.deRhamH0_kerD_exists",
+        "ChallengeExt.deRhamH0_polynomial_exists",
+        "ChallengeExt.comod_full_at_polarizable",
+        "ChallengeExt.certified_flag_marriage"
     ],
     "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
     "enable_nanoda": false
