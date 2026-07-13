@@ -91,10 +91,11 @@ statement at `X_an`-scope — P1 of `HodgePilot.HodgePredicate`; proven in
 this development only on the model space `ℂⁿ`,
 `HodgePilot.PolydiscResolution`, cited at that scope and no broader), that
 any junction composite is an isomorphism (P2, the comparison statement),
-and the canonicity reading of the inputs.  The relation of
-`IsHodgeClassAffine` to the classical rational-`F^p` condition is exactly
-as strong as those named unproved `Prop`s plus the canonicity of the
-constructed inputs, and no stronger.  `e` is consumed as a plain chain
+that the truncation filtration carries the classical Hodge reading (P6,
+the Hodge–de Rham degeneration statement), and the canonicity reading of
+the inputs.  The relation of `IsHodgeClassAffine` to the classical
+rational-`F^p` condition is exactly as strong as those named unproved
+`Prop`s plus the canonicity of the constructed inputs, and no stronger.  `e` is consumed as a plain chain
 map: this file's rung is *inputs constructed, `e` uncertified at this
 scope*.  The certification of the chartwise augmentation as a resolution
 is `HodgePilot.ChartsResolution.quasiIso_augmentSingleCharts` (committed);
@@ -2081,7 +2082,7 @@ and used by nothing in its body.
 
 This definition is **not** the classical Hodge condition: its relation to
 the classical rational-`F^p` condition on weight-`2p` classes is exactly
-as strong as the named unproved `Prop`s P1 and P2 of
+as strong as the named unproved `Prop`s P1, P2, and P6 of
 `HodgePilot.HodgePredicate` (P3 is proved in
 `HodgePilot.DeRhamSpaceAgree` and not used here) plus the canonicity of
 the constructed inputs, and no stronger.  In particular **no claim is

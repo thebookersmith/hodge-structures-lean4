@@ -94,6 +94,9 @@ import HodgePilot.DeRhamWedgeChain
 import HodgePilot.SingularFineness
 import HodgePilot.SingularResolutionZero
 import HodgePilot.ProperFormsAssembly
+import HodgePilot.ContentAnchor
+import HodgePilot.HodgeFlagProper
+import HodgePilot.ExtSplice
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -3757,3 +3760,88 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.ProperFormsAssembly.secRealizeFamilyOpen_val
 #print axioms HodgePilot.ProperFormsAssembly.secRealizeFamilyHom
 #print axioms HodgePilot.ProperFormsAssembly.secRealizeFamilyHom_apply
+#print axioms HodgePilot.ContentAnchor.eulerFun
+#print axioms HodgePilot.ContentAnchor.eulerFun_zero
+#print axioms HodgePilot.ContentAnchor.eulerFun_single
+#print axioms HodgePilot.ContentAnchor.eulerFun_add
+#print axioms HodgePilot.ContentAnchor.eulerFun_smul
+#print axioms HodgePilot.ContentAnchor.eulerFun_single_mul_single
+#print axioms HodgePilot.ContentAnchor.eulerFun_mul_single
+#print axioms HodgePilot.ContentAnchor.eulerFun_mul
+#print axioms HodgePilot.ContentAnchor.eulerLin
+#print axioms HodgePilot.ContentAnchor.eulerDerivation
+#print axioms HodgePilot.ContentAnchor.eulerDerivation_apply
+#print axioms HodgePilot.ContentAnchor.eulerFun_apply_zero
+#print axioms HodgePilot.ContentAnchor.tUnit
+#print axioms HodgePilot.ContentAnchor.tUnit_val
+#print axioms HodgePilot.ContentAnchor.residue
+#print axioms HodgePilot.ContentAnchor.residue_d
+#print axioms HodgePilot.ContentAnchor.eulerDerivation_T_one
+#print axioms HodgePilot.ContentAnchor.residue_dlog_tUnit
+#print axioms HodgePilot.ContentAnchor.dlog_tUnit_not_exact
+#print axioms HodgePilot.ContentAnchor.deRhamSc'_f
+#print axioms HodgePilot.ContentAnchor.deRhamSc'_g
+#print axioms HodgePilot.ContentAnchor.unitCycle
+#print axioms HodgePilot.ContentAnchor.unitClass
+#print axioms HodgePilot.ContentAnchor.unitClass_ne_zero
+#print axioms HodgePilot.ContentAnchor.h1Iso
+#print axioms HodgePilot.ContentAnchor.h1Equiv
+#print axioms HodgePilot.ContentAnchor.unitCohomologyClass
+#print axioms HodgePilot.ContentAnchor.unitCohomologyClass_ne_zero
+#print axioms HodgePilot.ContentAnchor.nontrivial_deRhamCohomology_one
+#print axioms HodgePilot.ContentAnchor.laurentAnchorClass
+#print axioms HodgePilot.ContentAnchor.laurentAnchorClass_ne_zero
+#print axioms HodgePilot.ContentAnchor.nontrivial_laurentH1
+#print axioms HodgePilot.ContentAnchor.laurentAnchorClassRat_ne_zero
+#print axioms HodgePilot.ContentAnchor.laurentAnchorClassC_ne_zero
+#print axioms HodgePilot.ContentAnchor.gmUnit
+#print axioms HodgePilot.ContentAnchor.gmChart_aeval_vanish
+#print axioms HodgePilot.ContentAnchor.gmChartToLaurent
+#print axioms HodgePilot.ContentAnchor.gmChartToLaurent_mk
+#print axioms HodgePilot.ContentAnchor.gmChartToLaurent_x
+#print axioms HodgePilot.ContentAnchor.unitsMap_gmUnit
+#print axioms HodgePilot.ContentAnchor.dlog_gmUnit_not_exact
+#print axioms HodgePilot.ContentAnchor.gmChartAnchorClass
+#print axioms HodgePilot.ContentAnchor.gmChartAnchorClass_ne_zero
+#print axioms HodgePilot.ContentAnchor.nontrivial_gmChartH1
+#print axioms HodgePilot.ContentAnchor.laurentToGmChart
+#print axioms HodgePilot.ContentAnchor.gmChart_laurent_roundtrip
+#print axioms HodgePilot.ContentAnchor.laurent_gmChart_roundtrip
+#print axioms HodgePilot.ContentAnchor.gmChartLaurentEquiv
+#print axioms HodgePilot.ContentAnchor.gmScheme
+#print axioms HodgePilot.ContentAnchor.gmBase
+#print axioms HodgePilot.ContentAnchor.gmScheme_presheaf_map_top
+#print axioms HodgePilot.ContentAnchor.gammaSpec_roundtrip
+#print axioms HodgePilot.ContentAnchor.laurentToSections
+#print axioms HodgePilot.ContentAnchor.sectionsToLaurent
+#print axioms HodgePilot.ContentAnchor.gmSectionsUnit
+#print axioms HodgePilot.ContentAnchor.unitsMap_gmSectionsUnit
+#print axioms HodgePilot.ContentAnchor.dlog_gmSectionsUnit_not_exact
+#print axioms HodgePilot.ContentAnchor.gmSectionsAnchorClass
+#print axioms HodgePilot.ContentAnchor.gmSectionsAnchorClass_ne_zero
+#print axioms HodgePilot.ContentAnchor.nontrivial_gmSectionsH1
+#print axioms HodgePilot.ContentAnchor.gmScheme_presheafOpens_top
+#print axioms HodgePilot.HodgeFlagProper.comparisonPresheafChartsProper
+#print axioms HodgePilot.HodgeFlagProper.comparisonPresheafChartsProper_app
+#print axioms HodgePilot.HodgeFlagProper.comparisonPresheafChartsProper_square
+#print axioms HodgePilot.HodgeFlagProper.comparisonSiteChartsProper
+#print axioms HodgePilot.HodgeFlagProper.comparisonSiteChartsProper_square
+#print axioms HodgePilot.HodgeFlagProper.comparisonSheafChartsProper
+#print axioms HodgePilot.HodgeFlagProper.chartsChainMapNProper
+#print axioms HodgePilot.HodgeFlagProper.formsInputProper
+#print axioms HodgePilot.HodgeFlagProper.IsHodgeClassProper
+#print axioms HodgePilot.HodgeFlagProper.isHodgeClassProper_def
+#print axioms HodgePilot.HodgeFlagProper.isHodgeClassProper_iff_isHodgeClassOfInputsProper
+#print axioms HodgePilot.HodgeFlagProper.hodgeShapeProperOfInput
+#print axioms HodgePilot.HodgeFlagProper.hodgeShapeProperOfInput_iff_hodgeShapeProperCertifiedOfInput
+#print axioms HodgePilot.ExtSplice.pbSES
+#print axioms HodgePilot.ExtSplice.pbSES_shortExact
+#print axioms HodgePilot.ExtSplice.pbSESHom
+#print axioms HodgePilot.ExtSplice.pbExtClass
+#print axioms HodgePilot.ExtSplice.pbExtClass_eq
+#print axioms HodgePilot.ExtSplice.extClass_eq_zero_of_splitting
+#print axioms HodgePilot.ExtSplice.spliceClass
+#print axioms HodgePilot.ExtSplice.spliceClass_add
+#print axioms HodgePilot.ExtSplice.spliceClass_zero
+#print axioms HodgePilot.ExtSplice.spliceHom
+#print axioms HodgePilot.ExtSplice.spliceClass_eq_zero_of_splitting

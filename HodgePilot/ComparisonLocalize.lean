@@ -106,7 +106,7 @@ the model-scope statement proven in `HodgePilot.PolydiscResolution`
 (`quasiIso_resolutionMap`, on `ℂⁿ` and nothing broader), cited as such.
 The predicate `IsHodgeClassAnDR` is **not** the classical Hodge
 condition: its relation to the classical rational-`F^p` condition is
-exactly as strong as the named unproved `Prop`s P1–P4 of
+exactly as strong as the named unproved `Prop`s P1–P4 and P6 of
 `HodgePilot.HodgePredicate` and no stronger.  Affine `N`-space has no
 interesting Hodge classes classically; this rung is an engineering
 receipt for the statement pipeline, not a mathematical flag.  *Betti* is,
@@ -1520,7 +1520,7 @@ file instantiates neither `IsHodgeClassOfInputs` nor
 
 This definition is **not** the classical Hodge condition: its relation
 to the classical rational-`F^p` condition on weight-`2p` classes is
-exactly as strong as the named unproved `Prop`s P1–P4 of
+exactly as strong as the named unproved `Prop`s P1–P4 and P6 of
 `HodgePilot.HodgePredicate` and no stronger.  No claim is made that any
 of the maps involved is an isomorphism.  Affine `N`-space has no
 interesting Hodge classes classically; this rung is an engineering

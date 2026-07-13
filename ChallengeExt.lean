@@ -453,8 +453,9 @@ WHAT IS NOT CLAIMED, copied from the source module's rung: **no claim is
 made that any junction composite — or any map out of the algebraic de Rham
 side — is an isomorphism** (that is exactly the named unproved `Prop` P2);
 the relation of either predicate to the classical rational-`F^p` condition
-on weight-`2p` classes is exactly as strong as P2 plus the canonicity of the
-constructed inputs, and no stronger; "Betti" is a gloss for sheaf cohomology
+on weight-`2p` classes is exactly as strong as P2 plus P6 (the Hodge–de
+Rham degeneration statement of `HodgePilot.HodgePredicate`) plus the
+canonicity of the constructed inputs, and no stronger; "Betti" is a gloss for sheaf cohomology
 of a constant sheaf, never singular cohomology; nothing here makes the Hodge
 conjecture statable. -/
 theorem certified_flag_marriage {X : Scheme}

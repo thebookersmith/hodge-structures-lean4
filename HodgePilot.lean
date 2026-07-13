@@ -103,3 +103,6 @@ import HodgePilot.DeRhamWedgeChain
 import HodgePilot.SingularFineness
 import HodgePilot.SingularResolutionZero
 import HodgePilot.ProperFormsAssembly
+import HodgePilot.ContentAnchor
+import HodgePilot.HodgeFlagProper
+import HodgePilot.ExtSplice

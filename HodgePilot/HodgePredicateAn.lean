@@ -317,10 +317,10 @@ statement pipeline, not a mathematical flag.
 
 This definition is **not** the classical Hodge condition: its relation to
 the classical rational-`F^p` condition on weight-`2p` classes is exactly
-as strong as P1 and P2 of `HodgePilot.HodgePredicate` (P3 is proved in
-`HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement` and not used here),
-*plus* the global-forms-vs-localized-forms calibration of the module
-docstring, and no stronger.  No claim is made that any of the maps
+as strong as P1, P2, and P6 of `HodgePilot.HodgePredicate` (P3 is proved
+in `HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement` and not used
+here), *plus* the global-forms-vs-localized-forms calibration of the
+module docstring, and no stronger.  No claim is made that any of the maps
 involved is an isomorphism. -/
 def IsHodgeClassAn (p : ℕ) (c : bettiQ (TopCat.of (Fin N → ℂ)) (2 * p)) : Prop :=
   uLegAn N (2 * p) c ∈

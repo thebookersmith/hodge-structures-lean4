@@ -22,11 +22,14 @@ either is claimed to exist.  Nothing here makes the Hodge conjecture
 statable.  The relation of these definitions to the classical Hodge
 condition is exactly as strong as the named unproved `Prop`s recorded
 below and no stronger: *given* the several-variable holomorphic Poincaré
-statement (P1) and the analytic–algebraic comparison statement (P2), the
-classical reading of the membership predicate as the rational
-`F^p`-condition on weight-`2p` classes is a classical theorem (Deligne,
-*Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), §8; Voisin, *Hodge
-Theory and Complex Algebraic Geometry I* (2002), §8.3 and Ch. 11) — and,
+statement (P1), the analytic–algebraic comparison statement (P2), **and
+the Hodge–de Rham degeneration statement (P6 — the ingredient that makes
+the naive-truncation filtration used here the classical Hodge
+filtration)**, the classical reading of the membership predicate as the
+rational `F^p`-condition on weight-`2p` classes is a classical theorem
+(Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), §§5.5, 8;
+Voisin, *Hodge Theory and Complex Algebraic Geometry I* (2002), §8.3 and
+Ch. 11) — and,
 at this rung, that reading additionally requires the hypothesized inputs
 `u`, `e` to be the canonical comparison and augmentation data, which are
 not constructed here.  Per-`Prop` status: P3 is now proved (in
@@ -159,12 +162,12 @@ used with its additive structure only, the filtration is an
 `AddSubgroup`, and no ℚ- or ℂ-module structure is claimed for any carrier
 in this file.
 
-## The named `Prop`s (each cited; P3 proved; P1–P2, P4–P5 open; none used)
+## The named `Prop`s (each cited; P3 proved; P1–P2, P4–P6 open; none used)
 
-Five classical statements govern the classical reading of these shapes.
+Six classical statements govern the classical reading of these shapes.
 Two are stated in this repository as named `Prop`s (in
 `HodgePilot.DeRhamSheaf`) — of these, P3 now carries a proof term in
-`HodgePilot.DeRhamSpaceAgree`; three are planned names, not yet declared
+`HodgePilot.DeRhamSpaceAgree`; four are planned names, not yet declared
 anywhere.  None is used in any definition or proof; the names below occur
 in this file only inside documentation.
 
@@ -201,13 +204,28 @@ in this file only inside documentation.
   never proved, never used): the smooth-affine composite of P1 + P2 —
   classically Grothendieck's affine de Rham theorem (Grothendieck 1966).
   Kept as the composite commentary `Prop`.
+* **P6 — `HodgeDeRhamDegeneration`** (planned; not yet declared): the
+  statement that the Hodge–de Rham (Frölicher) spectral sequence of a
+  smooth proper complex variety degenerates at `E₁` — equivalently, that
+  the maps `ℍ(σ≥p) → ℍ` out of the naive (brutal) truncations are
+  injective with strict images, so that the truncation filtration carried
+  by every predicate below *is* the classical Hodge filtration with its
+  `(p,p)`-decomposition reading.  Classical: Deligne, *Théorie de Hodge
+  II*, Publ. Math. IHÉS 40 (1971), §5.5; algebraic proof in
+  Deligne–Illusie, *Relèvements modulo `p²` et décomposition du complexe
+  de de Rham*, Invent. Math. 89 (1987).  True for smooth proper varieties,
+  false for general schemes; independent of P1 and P2.  Nothing of it
+  exists in this development: no degeneration statement is declared or
+  proved anywhere, and without it the filtration membership below is not
+  the classical Hodge condition even granting P1 and P2.
 
 ## What this file deliberately does not contain
 
 No `HodgeStructCat` import; nothing about `H^1(O^*)` beyond the citation
 above; no map claimed to be an isomorphism or quasi-isomorphism; no
 comparison theorem stated, implied, or approached; no `Prop` asserting
-the existence of any input; no scalar action; no degeneration statement.
+the existence of any input; no scalar action; no degeneration statement
+in Lean (P6 above is a planned name only, declared nowhere).
 
 ## Credits
 
@@ -345,7 +363,7 @@ quasi-isomorphism hypothesis) — and nothing asserts that any such
 
 This definition is **not** the classical Hodge condition: its relation to
 the classical rational-`F^p` condition on weight-`2p` classes is exactly
-as strong as P1 and P2 of the module docstring (P3 is proved in
+as strong as P1, P2, and P6 of the module docstring (P3 is proved in
 `HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement` and not used here),
 plus the canonicity of the hypothesized inputs, and no stronger.  No claim
 is made that any of the maps involved is an isomorphism. -/
