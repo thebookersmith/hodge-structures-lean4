@@ -102,3 +102,4 @@ import HodgePilot.LocalChartRealize
 import HodgePilot.DeRhamWedgeChain
 import HodgePilot.SingularFineness
 import HodgePilot.SingularResolutionZero
+import HodgePilot.ProperFormsAssembly

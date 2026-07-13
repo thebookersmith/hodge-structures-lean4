@@ -93,6 +93,7 @@ import HodgePilot.LocalChartRealize
 import HodgePilot.DeRhamWedgeChain
 import HodgePilot.SingularFineness
 import HodgePilot.SingularResolutionZero
+import HodgePilot.ProperFormsAssembly
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -3733,3 +3734,26 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.SingularResolutionZero.stalkFunctor_map_exact_augmentedShortComplex
 #print axioms HodgePilot.SingularResolutionZero.stalkFunctor_map_exact_sheafifiedCochainComplex
 #print axioms HodgePilot.SingularResolutionZero.conditionalSpaceDescentEquiv
+#print axioms HodgePilot.ProperFormsAssembly.basicOpen_one_sec
+#print axioms HodgePilot.ProperFormsAssembly.mem_nvChartOpen_one
+#print axioms HodgePilot.ProperFormsAssembly.mem_imageOpen_of_nvChartOpen_one
+#print axioms HodgePilot.ProperFormsAssembly.imageOpen_le_nvChartOpen_one
+#print axioms HodgePilot.ProperFormsAssembly.chartGradOpen_res_le
+#print axioms HodgePilot.ProperFormsAssembly.chartAlgFormOpen_res_le
+#print axioms HodgePilot.ProperFormsAssembly.chartRealizeOpen_res_val
+#print axioms HodgePilot.ProperFormsAssembly.chartRealizeOpen_res_diamond
+#print axioms HodgePilot.ProperFormsAssembly.secRealizeChartOpen
+#print axioms HodgePilot.ProperFormsAssembly.secRealizeChartOpen_val
+#print axioms HodgePilot.ProperFormsAssembly.secRealizeChartOpen_add
+#print axioms HodgePilot.ProperFormsAssembly.secRealizeChartOpen_res
+#print axioms HodgePilot.ProperFormsAssembly.secRealizeChartOpen_res_val
+#print axioms HodgePilot.ProperFormsAssembly.secRealizeChartOpen_d
+#print axioms HodgePilot.ProperFormsAssembly.chartGradOpen_transition
+#print axioms HodgePilot.ProperFormsAssembly.transition_mem_nvChartOpen
+#print axioms HodgePilot.ProperFormsAssembly.chartAlgFormOpen_transition
+#print axioms HodgePilot.ProperFormsAssembly.chartRealizeOpen_transition
+#print axioms HodgePilot.ProperFormsAssembly.isCompat_secRealizeChartOpen
+#print axioms HodgePilot.ProperFormsAssembly.secRealizeFamilyOpen
+#print axioms HodgePilot.ProperFormsAssembly.secRealizeFamilyOpen_val
+#print axioms HodgePilot.ProperFormsAssembly.secRealizeFamilyHom
+#print axioms HodgePilot.ProperFormsAssembly.secRealizeFamilyHom_apply
