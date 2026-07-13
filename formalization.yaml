@@ -658,11 +658,15 @@ automation:
     direction, design decisions, and public-facing artifacts, and every
     release ships with his sign-off; he is the sole voice in all community
     interaction and takes personal responsibility for the released content.
-    AI role (Claude, Anthropic): the mathematical design and proof
-    engineering are primarily Claude's work, carried out under that
-    direction. The per-module division of labor is documented in the design
-    memos (design_memos/ in this repository). This file was drafted with AI
-    assistance and released with the human author's sign-off.
+    AI role (Claude, Anthropic): Claude Code, running Claude models, was
+    used as the drafting and proof-engineering tool for essentially all
+    Lean source and design-memo text, executing against specifications,
+    scope, and design decisions set by Booker Smith, who directed the
+    mathematical program, reviewed and revised each module's design, and
+    approved every release. The per-module division of labor is documented
+    in the design memos (design_memos/ in this repository). This file was
+    drafted with AI assistance and released with the human author's
+    sign-off.
 
 fidelity:
   divergences: >
