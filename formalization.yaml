@@ -613,6 +613,16 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.ProperFormsAssembly.isCompat_secRealizeChartOpen"
+    file: "HodgePilot/ProperFormsAssembly.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProperFormsAssembly.secRealizeFamilyHom"
+    file: "HodgePilot/ProperFormsAssembly.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -672,7 +682,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3397 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3420 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1061,6 +1071,12 @@ alignment:
       module: "HodgePilot/SingularResolutionZero.lean"
       status: "proved"
       note: "stage S3.5 of the P4 campaign, closing both binders required by the descent assembly: monomorphy of the augmentation on any space (stalk detection) and the degree-0 spot exactness at strongly-locally-contractible scope (a zero-coboundary 0-cochain is locally a scalar multiple of the unit cochain, via the path-to-1-simplex argument); conditionalSpaceDescentEquiv assembles the full descent CONDITIONAL on the Gamma-acyclicity of the sheafified cochain sheaves, which is CARRIED as a hypothesis (stage S5, not proven here); the sheafified complex's global sections are not singular cochains, no identification with singular cohomology is stated or implied in any degree, and nothing here makes the Hodge conjecture statable"
+
+    - source: "chartwise realizations of sections over Zariski opens assemble into compatible families: restriction compatibility and the cross-chart cocycle at scheme generality (Hartshorne II.8, section-level constructions; the compatibility pattern of Cech-style descent data, stated without any cover or descent claim)"
+      lean: "HodgePilot.ProperFormsAssembly.chartRealizeOpen_res_val, HodgePilot.ProperFormsAssembly.chartRealizeOpen_transition, HodgePilot.ProperFormsAssembly.isCompat_secRealizeChartOpen, HodgePilot.ProperFormsAssembly.secRealizeFamilyHom"
+      module: "HodgePilot/ProperFormsAssembly.lean"
+      status: "proved"
+      note: "rung P3 of the proper-scope assembly campaign: per-chart section realization keyed at the unit section of an arbitrary Zariski open (the landed P2 calculus makes the memo's pointwise-choice and cross-ring-diamond machinery structurally unnecessary - documented, not silently dropped), with restriction naturality, d-intertwine, the cross-chart IsCompat cocycle at scheme generality, and the assembled additive family map; nothing here constructs the proper-scope forms input (that is the P4 instantiation, not shipped), and nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
