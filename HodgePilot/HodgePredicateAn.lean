@@ -315,12 +315,17 @@ or claimed by this file.  Affine `N`-space has no interesting Hodge
 classes classically; this definition is an engineering receipt for the
 statement pipeline, not a mathematical flag.
 
-This definition is **not** the classical Hodge condition: its relation to
-the classical rational-`F^p` condition on weight-`2p` classes is exactly
-as strong as P1, P2, and P6 of `HodgePilot.HodgePredicate` (P3 is proved
-in `HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement` and not used
-here), *plus* the global-forms-vs-localized-forms calibration of the
-module docstring, and no stronger.  No claim is made that any of the maps
+This definition is **not** the classical Hodge condition as stated: its
+relation to the classical rational-`F^p` condition on weight-`2p`
+classes — the *filtration form* of the Hodge-class condition, which on
+algebraic de Rham cohomology is the brutal-truncation image by
+definition (see `HodgePilot.HodgePredicate`, module docstring (i)) — is
+exactly as strong as P1 and P2 of `HodgePilot.HodgePredicate` (P3 is
+proved in `HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement` and not
+used here), *plus* the global-forms-vs-localized-forms calibration of
+the module docstring, and no stronger; its further reading as the
+Clay-text `(p,p)`-*decomposition* condition is additionally exactly as
+strong as P6 and P7, and no stronger.  No claim is made that any of the maps
 involved is an isomorphism. -/
 def IsHodgeClassAn (p : ℕ) (c : bettiQ (TopCat.of (Fin N → ℂ)) (2 * p)) : Prop :=
   uLegAn N (2 * p) c ∈

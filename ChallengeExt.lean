@@ -456,9 +456,11 @@ WHAT IS NOT CLAIMED, copied from the source module's rung: **no claim is
 made that any junction composite — or any map out of the algebraic de Rham
 side — is an isomorphism** (that is exactly the named unproved `Prop` P2);
 the relation of either predicate to the classical rational-`F^p` condition
-on weight-`2p` classes is exactly as strong as P2 plus P6 (the Hodge–de
-Rham degeneration statement of `HodgePilot.HodgePredicate`) plus the
-canonicity of the constructed inputs, and no stronger; "Betti" is a gloss for sheaf cohomology
+on weight-`2p` classes — the *filtration form*, which on algebraic de Rham
+cohomology is the brutal-truncation image by definition — is exactly as
+strong as P2 plus the canonicity of the constructed inputs, and no
+stronger (the `(p,p)`-decomposition reading additionally costs exactly the
+named unproved `Prop`s P6 and P7 of `HodgePilot.HodgePredicate`); "Betti" is a gloss for sheaf cohomology
 of a constant sheaf, never singular cohomology; nothing here makes the Hodge
 conjecture statable. -/
 theorem certified_flag_marriage {X : Scheme}
@@ -498,14 +500,16 @@ smooth of relative dimension `d`, and no broader).  WHAT IS NOT CLAIMED,
 each calibration load-bearing and copied from `HodgeFlagProper.lean`'s own
 claim-discipline sections:
 * the canonicity of the constructed inputs is not proven, and the named
-  unproved `Prop`s P2 and P6 of `HodgePilot.HodgePredicate` are untouched;
-  the relation of `IsHodgeClassProper` to the classical rational-`F^p`
-  condition on weight-`2p` classes is exactly as strong as P2 (the
-  comparison statement — **no claim is made that the junction composite,
-  or any map out of the algebraic de Rham side, is an isomorphism** — no
-  comparison theorem is stated, implied, or approached) and P6 (the
-  Hodge–de Rham degeneration statement) plus the canonicity of the
-  constructed inputs, and no stronger;
+  unproved `Prop`s P2 and P6/P7 of `HodgePilot.HodgePredicate` are
+  untouched; the relation of `IsHodgeClassProper` to the classical
+  rational-`F^p` condition on weight-`2p` classes — the *filtration
+  form*, which on algebraic de Rham cohomology is the brutal-truncation
+  image by definition — is exactly as strong as P2 (the comparison
+  statement — **no claim is made that the junction composite, or any map
+  out of the algebraic de Rham side, is an isomorphism** — no comparison
+  theorem is stated, implied, or approached) plus the canonicity of the
+  constructed inputs, and no stronger; the `(p,p)`-decomposition reading
+  additionally costs exactly P6 and P7;
 * the properness hypothesis is the classical statement's hypothesis on
   `X`; it is carried by the definition and **used by nothing in its body**
   — it is this pin's weakening of the classical statement's *projectivity*

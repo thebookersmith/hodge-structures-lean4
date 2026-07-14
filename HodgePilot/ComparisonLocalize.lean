@@ -105,9 +105,12 @@ isomorphism or a quasi-isomorphism**.  "Resolution" below refers only to
 the model-scope statement proven in `HodgePilot.PolydiscResolution`
 (`quasiIso_resolutionMap`, on `ℂⁿ` and nothing broader), cited as such.
 The predicate `IsHodgeClassAnDR` is **not** the classical Hodge
-condition: its relation to the classical rational-`F^p` condition is
-exactly as strong as the named unproved `Prop`s P1–P4 and P6 of
-`HodgePilot.HodgePredicate` and no stronger.  Affine `N`-space has no
+condition as stated: its relation to the classical rational-`F^p`
+condition (the *filtration form*; `HodgePilot.HodgePredicate`, module
+docstring (i)) is exactly as strong as the named unproved `Prop`s P1–P4
+of `HodgePilot.HodgePredicate` and no stronger; its further reading as
+the `(p,p)`-decomposition condition is additionally exactly as strong
+as P6 and P7.  Affine `N`-space has no
 interesting Hodge classes classically; this rung is an engineering
 receipt for the statement pipeline, not a mathematical flag.  *Betti* is,
 as everywhere in this project, a gloss for sheaf cohomology of a constant
@@ -1518,10 +1521,13 @@ calibration there); nothing is asserted about `anTop (Poly N)`, and this
 file instantiates neither `IsHodgeClassOfInputs` nor
 `hodgeShapeOfInputs` (their `π` is pinned to `analyticToZariskiHom`).
 
-This definition is **not** the classical Hodge condition: its relation
-to the classical rational-`F^p` condition on weight-`2p` classes is
-exactly as strong as the named unproved `Prop`s P1–P4 and P6 of
-`HodgePilot.HodgePredicate` and no stronger.  No claim is made that any
+This definition is **not** the classical Hodge condition as stated: its
+relation to the classical rational-`F^p` condition on weight-`2p`
+classes (the *filtration form*; `HodgePilot.HodgePredicate`, module
+docstring (i)) is exactly as strong as the named unproved `Prop`s P1–P4
+of `HodgePilot.HodgePredicate` and no stronger; its further reading as
+the `(p,p)`-decomposition condition is additionally exactly as strong
+as P6 and P7.  No claim is made that any
 of the maps involved is an isomorphism.  Affine `N`-space has no
 interesting Hodge classes classically; this rung is an engineering
 receipt for the statement pipeline, not a mathematical flag. -/

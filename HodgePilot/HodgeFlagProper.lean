@@ -28,11 +28,11 @@ instantiates the certified predicate at it: `IsHodgeClassProper`.
 **Every object and every map in the resulting membership is
 constructed.**  What that does NOT buy, stated once and repeated at the
 flag: the canonicity of the constructed inputs is not proven, the named
-unproved `Prop`s P2 (the comparison statement) and P6 (the Hodge–de Rham
-degeneration statement) of `HodgePilot.HodgePredicate` are untouched,
-and **no claim is made that any map involved is (or induces) an
-isomorphism or a quasi-isomorphism** — no comparison theorem is stated,
-implied, or approached.  Nothing here makes the
+unproved `Prop`s P2 (the comparison statement) and P6/P7 (the
+`(p,p)`-decomposition package) of `HodgePilot.HodgePredicate` are
+untouched, and **no claim is made that any map involved is (or induces)
+an isomorphism or a quasi-isomorphism** — no comparison theorem is
+stated, implied, or approached.  Nothing here makes the
 Hodge conjecture statable.
 
 ## Main definitions
@@ -68,9 +68,14 @@ of `ChartsResolution.quasiIso_augmentSingleCharts` (the constant sheaf
 `ℂ` on `SPoints g` is resolved by the chartwise analytic de Rham
 complex, for `g` smooth of relative dimension `d`, and no broader).
 The relation of `IsHodgeClassProper` to the classical rational-`F^p`
-condition on weight-`2p` classes is exactly as strong as the named
-unproved `Prop`s P2 and P6 of `HodgePilot.HodgePredicate` plus the
-canonicity of the constructed inputs, and no stronger.  Properness is this pin's
+condition on weight-`2p` classes — the *filtration form* of the
+Hodge-class condition, which on algebraic de Rham cohomology is the
+brutal-truncation image by definition (Grothendieck 1966; Deligne
+LNM 900 §1) — is exactly as strong as the named unproved `Prop` P2 of
+`HodgePilot.HodgePredicate` plus the canonicity of the constructed
+inputs, and no stronger; its further reading as the Clay-text
+`(p,p)`-*decomposition* condition is additionally exactly as strong as
+P6 and P7, and no stronger.  Properness is this pin's
 weakening of the classical statement's *projectivity* hypothesis,
 carried by the definition and used by nothing in its body.  Nothing
 here makes the Hodge conjecture statable.
@@ -342,14 +347,17 @@ on `SPoints g` for `g` smooth of relative dimension `d`, and no
 broader).  The forms input `u` — a hypothesis at every previous proper
 rung — is here the constructed `formsInputProper g d`.  What that does
 NOT buy: the canonicity of the constructed inputs is not proven, and
-the named unproved `Prop`s P2 and P6 of `HodgePilot.HodgePredicate` are
-untouched.  This definition is **not** the classical Hodge condition:
-its relation to the classical rational-`F^p` condition on weight-`2p`
-classes is exactly as strong as P2 and P6 (the comparison statement —
-**no claim is made that the junction composite, or any map out of the
-algebraic de Rham side, is an isomorphism** — and the Hodge–de Rham
-degeneration statement) plus the canonicity of the constructed inputs,
-and no stronger.  The properness hypothesis is the
+the named unproved `Prop`s P2 and P6/P7 of `HodgePilot.HodgePredicate`
+are untouched.  This definition is **not** the classical Hodge condition
+as stated: its relation to the classical rational-`F^p` condition on
+weight-`2p` classes — the *filtration form*, which on algebraic de Rham
+cohomology is the brutal-truncation image by definition (Grothendieck
+1966; Deligne LNM 900 §1) — is exactly as strong as P2 (the comparison
+statement — **no claim is made that the junction composite, or any map
+out of the algebraic de Rham side, is an isomorphism**) plus the
+canonicity of the constructed inputs, and no stronger; its further
+reading as the Clay-text `(p,p)`-*decomposition* condition is
+additionally exactly as strong as P6 and P7, and no stronger.  The properness hypothesis is the
 classical statement's hypothesis on `X`; it is carried by the
 definition and used by nothing in its body — it is this pin's weakening
 of the classical statement's *projectivity* hypothesis.  This Mathlib

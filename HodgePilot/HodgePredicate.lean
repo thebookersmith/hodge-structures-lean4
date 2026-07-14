@@ -20,16 +20,27 @@ and no definition below states it: `hodgeShapeOfInputs` and
 over inputs whose existence is nowhere asserted*, and no instantiation of
 either is claimed to exist.  Nothing here makes the Hodge conjecture
 statable.  The relation of these definitions to the classical Hodge
-condition is exactly as strong as the named unproved `Prop`s recorded
-below and no stronger: *given* the several-variable holomorphic Poincaré
-statement (P1), the analytic–algebraic comparison statement (P2), **and
-the Hodge–de Rham degeneration statement (P6 — the ingredient that makes
-the naive-truncation filtration used here the classical Hodge
-filtration)**, the classical reading of the membership predicate as the
-rational `F^p`-condition on weight-`2p` classes is a classical theorem
-(Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), §§5.5, 8;
-Voisin, *Hodge Theory and Complex Algebraic Geometry I* (2002), §8.3 and
-Ch. 11) — and,
+condition **splits by classical formulation**, and the two halves cost
+different named `Prop`s.  **(i) Filtration form.**  On algebraic de Rham
+cohomology the classical Hodge filtration *is* the brutal-truncation
+image — the abutment filtration of the Hodge–de Rham spectral sequence,
+a definition, not a theorem (Grothendieck, Publ. Math. IHÉS 29 (1966);
+Deligne, *Théorie de Hodge II*, §§1, 5.5, the filtration-bête
+convention; Deligne, *Hodge cycles on abelian varieties*, LNM 900
+(1982), §1, where the rational-`F^p` condition on weight-`2p` classes is
+the operative definition of a Hodge class).  *Given* the several-variable
+holomorphic Poincaré statement (P1, where the analytic input is
+uncertified) and the analytic–algebraic comparison statement (P2), plus
+the canonicity of the hypothesized inputs, the membership predicate below
+reads as this classical filtration-form Hodge condition, and no stronger
+claim is made.  P6 is not consumed by this reading.  **(ii) Decomposition
+form.**  The Clay problem text's headline formulation (Hodge classes as
+`H^{2p}(X,ℚ) ∩ H^{p,p}(X)`; Voisin I (2002), Ch. 11) is additionally
+exactly as strong as P6 (the Hodge–de Rham package, both clauses) and P7
+(the truncation-level comparison): with those, the filtration form and
+the decomposition form agree on rational weight-`2p` classes — the
+equality the Clay text displays; the proof is rationality plus
+opposedness in weight `2p`, classical and nowhere assumed here — and,
 at this rung, that reading additionally requires the hypothesized inputs
 `u`, `e` to be the canonical comparison and augmentation data, which are
 not constructed here.  Per-`Prop` status: P3 is now proved (in
@@ -165,12 +176,12 @@ used with its additive structure only, the filtration is an
 `AddSubgroup`, and no ℚ- or ℂ-module structure is claimed for any carrier
 in this file.
 
-## The named `Prop`s (each cited; P3 proved; P1–P2, P4–P6 open; none used)
+## The named `Prop`s (each cited; P3 proved; P1–P2, P4–P7 open; none used)
 
-Six classical statements govern the classical reading of these shapes.
+Seven classical statements govern the classical reading of these shapes.
 Two are stated in this repository as named `Prop`s (in
 `HodgePilot.DeRhamSheaf`) — of these, P3 now carries a proof term in
-`HodgePilot.DeRhamSpaceAgree`; four are planned names, not yet declared
+`HodgePilot.DeRhamSpaceAgree`; five are planned names, not yet declared
 anywhere.  None is used in any definition or proof; the names below occur
 in this file only inside documentation.
 
@@ -207,20 +218,41 @@ in this file only inside documentation.
   never proved, never used): the smooth-affine composite of P1 + P2 —
   classically Grothendieck's affine de Rham theorem (Grothendieck 1966).
   Kept as the composite commentary `Prop`.
-* **P6 — `HodgeDeRhamDegeneration`** (planned; not yet declared): the
-  statement that the Hodge–de Rham (Frölicher) spectral sequence of a
-  smooth proper complex variety degenerates at `E₁` — equivalently, that
-  the maps `ℍ(σ≥p) → ℍ` out of the naive (brutal) truncations are
-  injective with strict images, so that the truncation filtration carried
-  by every predicate below *is* the classical Hodge filtration with its
-  `(p,p)`-decomposition reading.  Classical: Deligne, *Théorie de Hodge
-  II*, Publ. Math. IHÉS 40 (1971), §5.5; algebraic proof in
-  Deligne–Illusie, *Relèvements modulo `p²` et décomposition du complexe
-  de de Rham*, Invent. Math. 89 (1987).  True for smooth proper varieties,
-  false for general schemes; independent of P1 and P2.  Nothing of it
-  exists in this development: no degeneration statement is declared or
-  proved anywhere, and without it the filtration membership below is not
-  the classical Hodge condition even granting P1 and P2.
+* **P6 — `HodgeDeRhamPackage`** (planned; not yet declared): two clauses,
+  per smooth proper complex variety.  **(a) Degeneration:** the
+  Hodge–de Rham (Frölicher) spectral sequence degenerates at `E₁` —
+  equivalently, every `ℍ^n(σ≥p K) → ℍ^n(K)` is injective.  Classical:
+  Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), §5.5;
+  algebraic proof in Deligne–Illusie, *Relèvements modulo `p²` et
+  décomposition du complexe de de Rham*, Invent. Math. 89 (1987).
+  **(b) Hodge structure:** the truncation filtration, with the rational
+  structure transported along the comparison, defines a pure Hodge
+  structure of weight `n` — the `(p,p)`-decomposition reading;
+  equivalently the filtration and its conjugate are `n`-opposed.
+  Transcendental; **not a consequence of (a)** (every compact complex
+  surface has `E₁`-degenerate Frölicher sequence, yet a Hopf surface
+  carries no weight-1 Hodge structure), and Deligne–Illusie proves only
+  (a).  True for smooth proper varieties, false for general schemes;
+  independent of P1 and P2.  Granting P1/P2 plus canonicity, the
+  membership below **is** the classical filtration-form Hodge condition;
+  what additionally requires P6 and P7 is its reading as the Clay-text
+  `(p,p)`-decomposition condition — the classical equivalence of the two
+  formulations is exactly that package, and is nowhere assumed or
+  claimed in this development.
+* **P7 — `FilteredDeRhamComparison`** (planned; not yet declared): the
+  comparison statement at every truncation cut — the junction composite
+  is bijective from `ℍ^n` of every brutal truncation `σ≥p` of the
+  algebraic de Rham complex onto `ℍ^n` of the corresponding truncation
+  of the analytic complex; equivalently (five lemma at `E₁`) degreewise
+  coherent GAGA `H^q(X, Ω^p_alg) ≅ H^q(X_an, Ω^p_an)`.  Implies P2 (the
+  cut `p ≤ 0`).  Classical: Serre, GAGA (1956); Grothendieck 1966's
+  proper case proceeds through exactly this statement; SGA 1, Exp. XII
+  for proper GAGA.  Bare P2 does **not** imply P7: a degree-by-degree
+  bijection does not identify filtrations.  Needed, with P6, only by the
+  decomposition-form reading.  (A constructive companion — the
+  constructed junction maps each truncation piece into the corresponding
+  analytic piece, chain-level `σ≥p`-functoriality — is provable in this
+  development without P2 and is needed by neither reading.)
 
 ## What this file deliberately does not contain
 
@@ -364,11 +396,15 @@ forms input, and `e`, the augmentation input (a plain chain map; no
 quasi-isomorphism hypothesis) — and nothing asserts that any such
 `K`, `u`, `e` exist for any `A`.  The membership is scalar-free.
 
-This definition is **not** the classical Hodge condition: its relation to
-the classical rational-`F^p` condition on weight-`2p` classes is exactly
-as strong as P1, P2, and P6 of the module docstring (P3 is proved in
-`HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement` and not used here),
-plus the canonicity of the hypothesized inputs, and no stronger.  No claim
+This definition is **not** the classical Hodge condition as stated: its
+relation to the classical rational-`F^p` condition on weight-`2p` classes
+— the *filtration form*, which on algebraic de Rham cohomology is the
+brutal-truncation image by definition (module docstring, (i)) — is
+exactly as strong as P1 and P2 of the module docstring (P3 is proved in
+`HodgePilot.DeRhamSpaceAgree.hyperHdRSpaceAgreement` and not used here)
+plus the canonicity of the hypothesized inputs, and no stronger; its
+further reading as the Clay-text `(p,p)`-*decomposition* condition is
+additionally exactly as strong as P6 and P7, and no stronger.  No claim
 is made that any of the maps involved is an isomorphism. -/
 def IsHodgeClassOfInputs
     (K : CochainComplex (Sheaf (Opens.grothendieckTopology (anTop A))

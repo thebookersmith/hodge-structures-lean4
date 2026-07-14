@@ -316,9 +316,15 @@ On top of these:
   instantiated at it: `IsHodgeClassProper`, for a ℂ-scheme whose structure
   morphism is smooth of relative dimension `d` and proper, with the analytic
   input certified at exactly the `ChartsResolution.quasiIso_augmentSingleCharts`
-  scope. The classical reading of this predicate is exactly as strong as the
-  named unproved `Prop`s P2 (comparison) and P6 (Hodge–de Rham degeneration)
-  plus the canonicity of the constructed inputs, and no stronger; properness is
+  scope. The classical *filtration-form* reading of this predicate (rational
+  classes landing in F^p, where on algebraic de Rham cohomology F^p is the
+  brutal-truncation image **by definition** — Grothendieck 1966; Deligne LNM
+  900 §1) is exactly as strong as the named unproved `Prop` P2 (comparison)
+  plus the canonicity of the constructed inputs, and no stronger; the further
+  reading as the Clay-text (p,p)-*decomposition* condition additionally costs
+  exactly the named `Prop`s P6 (the Hodge–de Rham package: degeneration AND
+  opposedness, two independent clauses) and P7 (the truncation-level filtered
+  comparison, which bare P2 does not imply); properness is
   carried by the definition and consumed by nothing in its body (it is this
   pin's weakening of the classical projectivity hypothesis); **no map out of
   the algebraic de Rham side is claimed to be an isomorphism or

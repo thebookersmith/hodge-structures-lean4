@@ -91,11 +91,15 @@ statement at `X_an`-scope — P1 of `HodgePilot.HodgePredicate`; proven in
 this development only on the model space `ℂⁿ`,
 `HodgePilot.PolydiscResolution`, cited at that scope and no broader), that
 any junction composite is an isomorphism (P2, the comparison statement),
-that the truncation filtration carries the classical Hodge reading (P6,
-the Hodge–de Rham degeneration statement), and the canonicity reading of
-the inputs.  The relation of `IsHodgeClassAffine` to the classical
-rational-`F^p` condition is exactly as strong as those named unproved
-`Prop`s plus the canonicity of the constructed inputs, and no stronger.  `e` is consumed as a plain chain
+that the truncation filtration carries the `(p,p)`-decomposition reading
+(P6 and P7 of `HodgePilot.HodgePredicate` — needed only for that further
+reading, not for the filtration form), and the canonicity reading of the
+inputs.  The relation of `IsHodgeClassAffine` to the classical
+rational-`F^p` condition — the *filtration form*, which on algebraic
+de Rham cohomology is the brutal-truncation image by definition — is
+exactly as strong as P1 and P2 plus the canonicity of the constructed
+inputs, and no stronger; the decomposition-form reading additionally
+costs exactly P6 and P7.  `e` is consumed as a plain chain
 map: this file's rung is *inputs constructed, `e` uncertified at this
 scope*.  The certification of the chartwise augmentation as a resolution
 is `HodgePilot.ChartsResolution.quasiIso_augmentSingleCharts` (committed);
@@ -2080,12 +2084,16 @@ cover the analytic point-space
 chartwise carrier of `K` sees; the hypothesis is carried by the definition
 and used by nothing in its body.
 
-This definition is **not** the classical Hodge condition: its relation to
-the classical rational-`F^p` condition on weight-`2p` classes is exactly
-as strong as the named unproved `Prop`s P1, P2, and P6 of
-`HodgePilot.HodgePredicate` (P3 is proved in
+This definition is **not** the classical Hodge condition as stated: its
+relation to the classical rational-`F^p` condition on weight-`2p`
+classes — the *filtration form*, which on algebraic de Rham cohomology
+is the brutal-truncation image by definition (Grothendieck 1966; Deligne
+LNM 900 §1) — is exactly as strong as the named unproved `Prop`s P1 and
+P2 of `HodgePilot.HodgePredicate` (P3 is proved in
 `HodgePilot.DeRhamSpaceAgree` and not used here) plus the canonicity of
-the constructed inputs, and no stronger.  In particular **no claim is
+the constructed inputs, and no stronger; its further reading as the
+Clay-text `(p,p)`-*decomposition* condition is additionally exactly as
+strong as P6 and P7, and no stronger.  In particular **no claim is
 made *in this file* that `e` is a quasi-isomorphism (the model-space
 resolution is the statement of `HodgePilot.PolydiscResolution`, on `ℂⁿ`;
 the chartwise certification at this scope is

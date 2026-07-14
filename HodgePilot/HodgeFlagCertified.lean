@@ -88,13 +88,17 @@ algebraic de Rham side — is an isomorphism (P2 of
 `HodgePilot.HodgePredicate`, the comparison statement; the only
 equivalences used here are `ChartsResolution.analyticDeRhamChartsEquiv`
 and `DeRhamSpaceAgree.hyperHdRSpaceEquiv`, both between sheaf-theoretic
-carriers on a single side of the junction), the Hodge–de Rham
-degeneration statement (P6 of `HodgePilot.HodgePredicate` — what makes
-the truncation filtration here the classical Hodge filtration), and the
+carriers on a single side of the junction), the `(p,p)`-decomposition
+package (P6 and P7 of `HodgePilot.HodgePredicate` — needed only for the
+decomposition-form reading, not for the filtration form), and the
 canonicity reading of the constructed inputs.  The relation of
 `IsHodgeClassAffineCertified` to the classical rational-`F^p` condition
-on weight-`2p` classes is exactly as strong as **P2 plus P6 plus the
-canonicity of the constructed inputs**, and no stronger.  Unlike at the previous rung, the smoothness hypothesis is
+on weight-`2p` classes — the *filtration form*, which on algebraic
+de Rham cohomology is the brutal-truncation image by definition
+(Grothendieck 1966; Deligne LNM 900 §1) — is exactly as strong as **P2
+plus the canonicity of the constructed inputs**, and no stronger; its
+further reading as the Clay-text `(p,p)`-*decomposition* condition is
+additionally exactly as strong as **P6 and P7**, and no stronger.  Unlike at the previous rung, the smoothness hypothesis is
 load-bearing here: it is consumed by the certification.  Nothing here
 makes the Hodge conjecture statable.
 
@@ -206,16 +210,20 @@ membership is definitionally that of
 rung, the smoothness hypothesis is load-bearing here: the certified
 equivalence consumes it.
 
-What remains for the classical reading is exactly **P2 plus P6 plus
-canonicity**: this definition is **not** the classical Hodge condition,
-and its relation to the classical rational-`F^p` condition on weight-`2p`
-classes is exactly as strong as the named unproved `Prop`s P2 and P6 of
-`HodgePilot.HodgePredicate` (the comparison statement — **no claim is made
-that the junction composite, or any map out of the algebraic de Rham side,
-is an isomorphism** — and the Hodge–de Rham degeneration statement; P3 is
-proved in `HodgePilot.DeRhamSpaceAgree` and P1's role at this scope is
-discharged by the certification above) plus the canonicity of the
-constructed inputs, and no stronger.  Nothing here makes
+What remains for the classical filtration-form reading is exactly **P2
+plus canonicity**: this definition is **not** the classical Hodge
+condition as stated, and its relation to the classical rational-`F^p`
+condition on weight-`2p` classes — the *filtration form*, which on
+algebraic de Rham cohomology is the brutal-truncation image by
+definition (Grothendieck 1966; Deligne LNM 900 §1) — is exactly as
+strong as the named unproved `Prop` P2 of `HodgePilot.HodgePredicate`
+(the comparison statement — **no claim is made that the junction
+composite, or any map out of the algebraic de Rham side, is an
+isomorphism**; P3 is proved in `HodgePilot.DeRhamSpaceAgree` and P1's
+role at this scope is discharged by the certification above) plus the
+canonicity of the constructed inputs, and no stronger; its further
+reading as the Clay-text `(p,p)`-*decomposition* condition is
+additionally exactly as strong as **P6 and P7**, and no stronger.  Nothing here makes
 the Hodge conjecture statable. -/
 def IsHodgeClassAffineCertified [IsAffine X] [SmoothOfRelativeDimension d sX]
     (p : ℕ) (c : bettiQ (TopCat.of (SPoints sX)) (2 * p)) : Prop :=
@@ -247,9 +255,10 @@ predicates agree (definitionally, along the certified-leg identity
 upgrades that rung in place: the analytic input of the smooth-affine flag
 **is** a resolution at this scope
 (`ChartsResolution.quasiIso_augmentSingleCharts`).  What remains for the
-classical reading of either predicate is exactly P2 plus P6 plus the
-canonicity of the constructed inputs; **no claim is made that any junction
-composite is an isomorphism**.  Nothing here makes the Hodge conjecture statable. -/
+classical filtration-form reading of either predicate is exactly P2 plus
+the canonicity of the constructed inputs (the `(p,p)`-decomposition
+reading additionally costs exactly P6 and P7); **no claim is made that
+any junction composite is an isomorphism**.  Nothing here makes the Hodge conjecture statable. -/
 theorem isHodgeClassAffineCertified_iff_isHodgeClassAffine [IsAffine X]
     [SmoothOfRelativeDimension d sX] (p : ℕ)
     (c : bettiQ (TopCat.of (SPoints sX)) (2 * p)) :
@@ -367,7 +376,8 @@ is carried explicitly, as in `HodgePilot.HodgeFlagAffine`.  This is
 `HodgeFlagAffine.hodgeShapeAffineOfInput` verbatim with the certified
 flag in the antecedent slot
 (`hodgeShapeAffineCertifiedOfInput_iff_hodgeShapeAffineOfInput`); what
-remains for the classical reading is exactly P2 plus P6 plus canonicity.
+remains for the classical filtration-form reading is exactly P2 plus
+canonicity (the decomposition reading additionally costs P6 and P7).
 Nothing
 here makes the Hodge conjecture statable. -/
 def hodgeShapeAffineCertifiedOfInput [IsAffine X]
@@ -434,9 +444,10 @@ properness hypothesis is this pin's weakening of the classical statement's
 see the proper-vs-projective calibration in `HodgePilot.HodgePredicate`),
 carried and used by nothing in the body.  **The forms input `u` remains a
 hypothesis**: nothing asserts it exists for any proper `X`, and **no claim
-is made that any map involved is an isomorphism** (P2, P6, and the
-canonicity of `u` are exactly what separates this shape from the classical
-condition).  Nothing here makes the Hodge conjecture statable. -/
+is made that any map involved is an isomorphism** (P2 and the canonicity
+of `u` are exactly what separates this shape from the classical
+filtration-form condition; the `(p,p)`-decomposition reading additionally
+costs P6 and P7).  Nothing here makes the Hodge conjecture statable. -/
 def IsHodgeClassProperCertified (g : X ⟶ Spec (CommRingCat.of ℂ)) (d : ℕ)
     [SmoothOfRelativeDimension d g] [AlgebraicGeometry.IsProper g]
     (u : Hyper.reindexZ (DeRhamSheaf.deRhamSheafComplexSpaceN (cRingHom g)) ⟶
