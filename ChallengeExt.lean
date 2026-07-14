@@ -6,11 +6,12 @@ import HodgePilot
 Extends the falsifiability device (`Challenge.lean` / `Solution.lean` /
 `comparator.json`) with the headline results that have no pure-Mathlib
 spelling: the geometry flags A–D (the c₁ map, the two manifold theorems, the
-n = 1 resolution, the junction shapes) and the flags E–K (the abelian
+n = 1 resolution, the junction shapes) and the flags E–M (the abelian
 instance, the neutral-Tannakian ingredient list at weight 0, the categorical
 splitting, the Chow group's defining relation, the algebraic de Rham `H⁰`
 computations, E1-fullness of the comparison functor at polarizable words,
-and the certified marriage). Statements here carry `sorry`;
+the certified marriage, the proper-scope marriage, and the staged comodule
+equivalence at polarizable objects). Statements here carry `sorry`;
 `SolutionExt.lean` states the identical theorems witnessed by the shipped
 declarations; `comparator_ext.json` pairs them.
 
@@ -46,7 +47,7 @@ the modules do.
 
 **Integration status.**  Every flag statement below references a declaration
 shipped and imported by the `HodgePilot` root, per `formalization.yaml` and
-the full-build axiom witness `audit/axiom_audit_full_build_2026-07-10_2481.log`,
+the full-build axiom witness `audit/axiom_audit_full_build_2026-07-13_3591.log`,
 in which each referenced declaration appears with the standard axiom
 footprint.
 -/
@@ -59,6 +60,8 @@ open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.DLog HodgePilot.CycleClassOne HodgePilot.ChartsSmoothAffine
   HodgePilot.ChartsGlue HodgePilot.DiscResolution
   HodgePilot.HodgeFlagCertified HodgePilot.HodgeFlagAffine
+  HodgePilot.HodgeFlagProper HodgePilot.HodgePredicate
+  HodgePilot.AnalyticFormsCharts
 open scoped Manifold ContDiff
 
 universe u v
@@ -463,6 +466,112 @@ theorem certified_flag_marriage {X : Scheme}
     [SmoothOfRelativeDimension d sX] (p : ℕ)
     (c : bettiQ (TopCat.of (SPoints sX)) (2 * p)) :
     IsHodgeClassAffineCertified sX d p c ↔ IsHodgeClassAffine sX d p c :=
+  sorry
+
+/-! ## Flag L — the proper-scope marriage (`HodgeFlagProper.lean`)
+
+Source:
+`HodgePilot.HodgeFlagProper.isHodgeClassProper_iff_isHodgeClassOfInputsProper`
+(an `Iff.rfl` in the source — the marriage is definitional).
+-/
+
+/-- **Challenge L** (the proper-scope marriage). For a ℂ-scheme `X` whose
+structure morphism `g` is smooth of relative dimension `d` and proper, the
+Hodge-class predicate at smooth-proper scope with every input constructed —
+`HodgeFlagProper.IsHodgeClassProper`, the closing of the proper-scope wall
+— IS the registry predicate `HodgePredicate.IsHodgeClassOfInputsProper` at
+the constructed data: `T := SPoints g`, `π := sPointsToZariski g`,
+`K := analyticDeRhamComplexChartsZ g d`, `u := formsInputProper g d`,
+`e := augmentSingleCharts g d` — the mirror at proper scope of Flag K's
+marriage.  The `AlgebraicGeometry.Smooth g` hypothesis is derivable from
+the relative-dimension hypothesis
+(`AlgebraicGeometry.SmoothOfRelativeDimension.smooth`); it is carried
+explicitly so the statement elaborates at the binders of
+`HodgePilot.HodgePredicate`.
+
+WHAT IS CLAIMED: exactly this equivalence (definitional in the source) —
+every input slot of the proper shape is instantiated at a constructed
+object or map, and the analytic input is certified at exactly the scope of
+`ChartsResolution.quasiIso_augmentSingleCharts` (the constant sheaf `ℂ` on
+`SPoints g` is resolved by the chartwise analytic de Rham complex, for `g`
+smooth of relative dimension `d`, and no broader).  WHAT IS NOT CLAIMED,
+each calibration load-bearing and copied from `HodgeFlagProper.lean`'s own
+claim-discipline sections:
+* the canonicity of the constructed inputs is not proven, and the named
+  unproved `Prop`s P2 and P6 of `HodgePilot.HodgePredicate` are untouched;
+  the relation of `IsHodgeClassProper` to the classical rational-`F^p`
+  condition on weight-`2p` classes is exactly as strong as P2 (the
+  comparison statement — **no claim is made that the junction composite,
+  or any map out of the algebraic de Rham side, is an isomorphism** — no
+  comparison theorem is stated, implied, or approached) and P6 (the
+  Hodge–de Rham degeneration statement) plus the canonicity of the
+  constructed inputs, and no stronger;
+* the properness hypothesis is the classical statement's hypothesis on
+  `X`; it is carried by the definition and **used by nothing in its body**
+  — it is this pin's weakening of the classical statement's *projectivity*
+  hypothesis: this Mathlib pin has no projectivity predicate for schemes;
+  every smooth projective complex variety is smooth and proper, so the
+  hypotheses cover the objects of the classical statement, and no
+  quantification over all `X` is asserted anywhere;
+* *Betti* is, as everywhere in this project, a gloss for sheaf cohomology
+  of a constant sheaf, never singular cohomology (the singular reading
+  additionally requires the named `Prop` P4 of
+  `HodgePilot.HodgePredicate`, untouched here); nothing here makes the
+  Hodge conjecture statable. -/
+theorem proper_flag_marriage {X : Scheme.{0}}
+    (g : X ⟶ Spec (CommRingCat.of ℂ)) (d : ℕ)
+    [SmoothOfRelativeDimension d g] [AlgebraicGeometry.Smooth g]
+    [AlgebraicGeometry.IsProper g] (p : ℕ)
+    (c : bettiQ (TopCat.of (SPoints g)) (2 * p)) :
+    IsHodgeClassProper g d p c ↔
+      IsHodgeClassOfInputsProper g (sPointsToZariski g)
+        (analyticDeRhamComplexChartsZ g d) (formsInputProper g d)
+        (augmentSingleCharts g d) p c :=
+  sorry
+
+/-! ## Flag M — the staged equivalence at polarizable scope
+(`ComodSurj.lean`)
+
+Source: `HodgePilot.toComod_isEquivalence_of_polarizable` (Track-B item E4,
+built on E1's fullness — Flag J — and E3's essential surjectivity at the
+same per-object polarizability hypothesis).
+-/
+
+/-- **Challenge M** (E4: the staged equivalence at polarizable scope). For
+a polarizable weight-`0` Hodge structure `V`, the comparison functor
+exhibits the generated subcategory `⟨V⟩` as equivalent to the category of
+finite-dimensional comodules over its coefficient Hopf algebra (the
+'Mumford–Tate' object strictly in the reconstruction-memo-§7 sense; the
+definitional caveat below propagates verbatim).
+
+WHAT IS CLAIMED: exactly the existence (in `Nonempty` form, via the pin's
+full + faithful + essentially surjective packaging) of an equivalence
+`GeneratedSub V ≌ FComodCat ℚ (mtCoalgebra V)`, at the per-object
+polarizability hypothesis `hV`.  WHAT IS NOT CLAIMED, each calibration
+copied verbatim in substance from `ComodSurj.lean`'s standing claim
+ceilings:
+* **this is not a Tannaka reconstruction or duality theorem** — the
+  codomain `FComodCat ℚ (mtCoalgebra V)` is the category of
+  finite-dimensional comodules over the CONSTRUCTED coefficient coalgebra
+  of the word diagram of `V` (a staged object built in
+  `CoeffCoalgebra.lean`), not the representation category of any group
+  recovered from a fiber functor; an equivalence with this staged codomain
+  is not a reconstruction statement, and none is asserted; no unqualified
+  Tannaka-type or duality-type claim is made;
+* the statement carries an explicit per-object polarizability hypothesis;
+  **no category-level semisimplicity is asserted anywhere** (the splitting
+  steps quantify over the polarized objects actually in hand);
+* **CAVEAT (definitional honesty, standing for every use of the licensed
+  name):** the agreement of `mumfordTateGroup V` with the *classical*
+  Mumford–Tate group of `V` — the smallest ℚ-algebraic subgroup of `GL(V)`
+  whose real points contain the image of the Deligne torus, equivalently
+  the Zariski closure of that image — is **not proven** and is not
+  asserted anywhere in this development; the name is used strictly in the
+  memo-§7 sense;
+* nothing here makes the Hodge conjecture statable. -/
+theorem comod_equivalence_at_polarizable (V : HodgeStructCat.{0} 0)
+    (hV : V.Polarizable) :
+    Nonempty (GeneratedSub V ≌ FComodCat.{0} ℚ (mtCoalgebra V)) :=
   sorry
 
 end ChallengeExt

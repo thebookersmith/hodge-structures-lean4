@@ -100,6 +100,9 @@ import HodgePilot.ExtSplice
 import HodgePilot.AcyclicClassC
 import HodgePilot.SingularGamma
 import HodgePilot.ComodSurj
+import HodgePilot.FlasqueEmbed
+import HodgePilot.SingularGammaRel
+import HodgePilot.CochainAcyclic
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -3934,3 +3937,35 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.exists_iso_of_injective_covered
 #print axioms HodgePilot.essSurj_toComod_of_polarizable
 #print axioms HodgePilot.toComod_isEquivalence_of_polarizable
+#print axioms HodgePilot.FlasqueEmbed.godementPresheaf
+#print axioms HodgePilot.FlasqueEmbed.godementCompForgetIso
+#print axioms HodgePilot.FlasqueEmbed.godementPresheaf_isSheaf
+#print axioms HodgePilot.FlasqueEmbed.godementSheaf
+#print axioms HodgePilot.FlasqueEmbed.godementSheaf_isFlasque
+#print axioms HodgePilot.FlasqueEmbed.toGodementPresheaf
+#print axioms HodgePilot.FlasqueEmbed.toGodementSheaf
+#print axioms HodgePilot.FlasqueEmbed.toGodementSheaf_app_injective
+#print axioms HodgePilot.FlasqueEmbed.mono_toGodementSheaf
+#print axioms HodgePilot.FlasqueEmbed.godementEmbedFlasque
+#print axioms HodgePilot.FlasqueEmbed.isFlasque_of_retract
+#print axioms HodgePilot.FlasqueEmbed.isFlasque_of_injective_of_monoIntoFlasque
+#print axioms HodgePilot.FlasqueEmbed.isFlasque_of_injective
+#print axioms HodgePilot.FlasqueEmbed.isFlasque_sheafPullback
+#print axioms HodgePilot.FlasqueEmbed.isFlasque_restrict
+#print axioms HodgePilot.SingularGammaRel.exists_local_lift_rel
+#print axioms HodgePilot.SingularGammaRel.exists_pack_rel
+#print axioms HodgePilot.SingularGammaRel.exists_subordinate_partition_rel
+#print axioms HodgePilot.SingularGammaRel.exists_correction_rel
+#print axioms HodgePilot.SingularGammaRel.gammaSurjective_rel
+#print axioms HodgePilot.SingularGammaRel.RelativeLemmaWStatement
+#print axioms HodgePilot.SingularGammaRel.relativeLemmaW
+#print axioms HodgePilot.CochainAcyclic.isSectionsSurjectiveKernel_of_isFlasque
+#print axioms HodgePilot.CochainAcyclic.isSectionsSurjectiveKernel_sheafifiedCochain
+#print axioms HodgePilot.CochainAcyclic.FlasqueOrCochain
+#print axioms HodgePilot.CochainAcyclic.flasqueCokernel_sheafifiedCochain
+#print axioms HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_of_flasqueCokernel
+#print axioms HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain
+#print axioms HodgePilot.CochainAcyclic.paracompactSpace_opens_of_metrizableSpace
+#print axioms HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_of_metrizable
+#print axioms HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_cpoints
+#print axioms HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_spoints

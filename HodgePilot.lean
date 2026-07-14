@@ -109,3 +109,6 @@ import HodgePilot.ExtSplice
 import HodgePilot.AcyclicClassC
 import HodgePilot.SingularGamma
 import HodgePilot.ComodSurj
+import HodgePilot.FlasqueEmbed
+import HodgePilot.SingularGammaRel
+import HodgePilot.CochainAcyclic

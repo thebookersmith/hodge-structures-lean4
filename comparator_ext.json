@@ -15,7 +15,9 @@
         "ChallengeExt.deRhamH0_kerD_exists",
         "ChallengeExt.deRhamH0_polynomial_exists",
         "ChallengeExt.comod_full_at_polarizable",
-        "ChallengeExt.certified_flag_marriage"
+        "ChallengeExt.certified_flag_marriage",
+        "ChallengeExt.proper_flag_marriage",
+        "ChallengeExt.comod_equivalence_at_polarizable"
     ],
     "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
     "enable_nanoda": false

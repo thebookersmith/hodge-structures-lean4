@@ -23,6 +23,8 @@ open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.DLog HodgePilot.CycleClassOne HodgePilot.ChartsSmoothAffine
   HodgePilot.ChartsGlue HodgePilot.DiscResolution
   HodgePilot.HodgeFlagCertified HodgePilot.HodgeFlagAffine
+  HodgePilot.HodgeFlagProper HodgePilot.HodgePredicate
+  HodgePilot.AnalyticFormsCharts
 open scoped Manifold ContDiff
 
 universe u v
@@ -191,5 +193,30 @@ theorem certified_flag_marriage {X : Scheme}
     (c : bettiQ (TopCat.of (SPoints sX)) (2 * p)) :
     IsHodgeClassAffineCertified sX d p c ↔ IsHodgeClassAffine sX d p c :=
   isHodgeClassAffineCertified_iff_isHodgeClassAffine sX d p c
+
+/-! ## Flag L —
+`HodgePilot.HodgeFlagProper.isHodgeClassProper_iff_isHodgeClassOfInputsProper`. -/
+
+/-- **Challenge L**, witnessed by
+`HodgePilot.HodgeFlagProper.isHodgeClassProper_iff_isHodgeClassOfInputsProper`. -/
+theorem proper_flag_marriage {X : Scheme.{0}}
+    (g : X ⟶ Spec (CommRingCat.of ℂ)) (d : ℕ)
+    [SmoothOfRelativeDimension d g] [AlgebraicGeometry.Smooth g]
+    [AlgebraicGeometry.IsProper g] (p : ℕ)
+    (c : bettiQ (TopCat.of (SPoints g)) (2 * p)) :
+    IsHodgeClassProper g d p c ↔
+      IsHodgeClassOfInputsProper g (sPointsToZariski g)
+        (analyticDeRhamComplexChartsZ g d) (formsInputProper g d)
+        (augmentSingleCharts g d) p c :=
+  isHodgeClassProper_iff_isHodgeClassOfInputsProper g d p c
+
+/-! ## Flag M — `HodgePilot.toComod_isEquivalence_of_polarizable`. -/
+
+/-- **Challenge M**, witnessed by
+`HodgePilot.toComod_isEquivalence_of_polarizable`. -/
+theorem comod_equivalence_at_polarizable (V : HodgeStructCat.{0} 0)
+    (hV : V.Polarizable) :
+    Nonempty (GeneratedSub V ≌ FComodCat.{0} ℚ (mtCoalgebra V)) :=
+  toComod_isEquivalence_of_polarizable V hV
 
 end ChallengeExt
