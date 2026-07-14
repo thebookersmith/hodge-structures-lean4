@@ -62,7 +62,9 @@ Everything in this module is transport/equivalence plumbing between
 categories and sites that present the same objects, and nothing stronger.
 **NO pairing, no cup product, and no intersection product on any
 (hyper)cohomology carrier is constructed, claimed, or implied anywhere in
-this module or this development** — the maps here move classes between
+this module** (the development's one pairing-shaped assignment lives in
+`HodgePilot.CyclePairing`, with its own ceilings; it is not the cup
+product and is not consumed here) — the maps here move classes between
 carriers; they do not multiply them.  No comparison theorem with any other
 cohomology theory is stated, implied, or approached; the site and carrier
 moves are between two presentations of the same sheaf-theoretic data.  No

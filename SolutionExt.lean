@@ -17,7 +17,8 @@ declaration itself.  Each witness below is a one-liner naming the source.
 
 noncomputable section
 
-open CategoryTheory MonoidalCategory Limits AlgebraicGeometry
+open CategoryTheory MonoidalCategory Limits AlgebraicGeometry TopologicalSpace
+  Opposite
 open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.DeRhamSheaf HodgePilot.Hyper HodgePilot.StalkDetect HodgePilot.Junction
   HodgePilot.DLog HodgePilot.CycleClassOne HodgePilot.ChartsSmoothAffine
@@ -25,7 +26,13 @@ open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.HodgeFlagCertified HodgePilot.HodgeFlagAffine
   HodgePilot.HodgeFlagProper HodgePilot.HodgePredicate
   HodgePilot.AnalyticFormsCharts
+  HodgePilot.SingularResolution HodgePilot.CochainAcyclic HodgePilot.CochainGlobal
+  HodgePilot.AcyclicDescent HodgePilot.DescentUnconditional
+  HodgePilot.CartierClass HodgePilot.CycCarrier HodgePilot.CyclePairing
 open scoped Manifold ContDiff
+
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 1000000
 
 universe u v
 
@@ -218,5 +225,98 @@ theorem comod_equivalence_at_polarizable (V : HodgeStructCat.{0} 0)
     (hV : V.Polarizable) :
     Nonempty (GeneratedSub V ≌ FComodCat.{0} ℚ (mtCoalgebra V)) :=
   toComod_isEquivalence_of_polarizable V hV
+
+/-! ## Flag N —
+`HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_of_metrizable`. -/
+
+/-- **Challenge N**, witnessed by
+`HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_of_metrizable`. -/
+theorem sheafifiedCochain_acyclic_of_metrizable (X : TopCat.{0})
+    [MetrizableSpace ↑X] (k m : ℕ) :
+    Subsingleton (Sheaf.H ((sheafifiedCochainComplex X).X k) (m + 1)) :=
+  subsingleton_H_sheafifiedCochain_of_metrizable X k m
+
+/-! ## Flag O — `HodgePilot.CochainGlobal.gammaQuotientEquiv`. -/
+
+/-- **Challenge O**, witnessed by
+`HodgePilot.CochainGlobal.gammaQuotientEquiv`. -/
+theorem gammaQuotientEquiv_exists (X : TopCat.{0})
+    [ParacompactSpace ↑X] [T2Space ↑X] (n : ℕ) :
+    Nonempty ((↑(((singularPresheafComplex X).X n).obj (op (⊤ : Opens X)))
+        ⧸ locallyZeroSubgroup X n)
+      ≃+ ↑(((sheafifiedCochainComplex X).X n).1.obj (op (⊤ : Opens X)))) :=
+  ⟨gammaQuotientEquiv X n⟩
+
+/-! ## Flag P —
+`HodgePilot.DescentUnconditional.unconditionalSpaceDescentEquiv`. -/
+
+/-- **Challenge P**, witnessed by
+`HodgePilot.DescentUnconditional.unconditionalSpaceDescentEquiv`. -/
+theorem unconditionalSpaceDescentEquiv_exists (X : TopCat.{0})
+    [StronglyLocallyContractibleSpace ↑X] [MetrizableSpace ↑X] (n : ℕ) :
+    Nonempty
+      ((↥(sectionsCocycles (⊤ : Opens X) (sheafifiedCochainComplex X) (n + 1)) ⧸
+        ((sectionsCoboundaries (⊤ : Opens X) (sheafifiedCochainComplex X) n).addSubgroupOf
+          (sectionsCocycles (⊤ : Opens X) (sheafifiedCochainComplex X) (n + 1)))) ≃+
+        Sheaf.H (constQSheaf X) (n + 1)) :=
+  ⟨unconditionalSpaceDescentEquiv X n⟩
+
+/-! ## Flag Q — `HodgePilot.CycCarrier.cdivSiteAgreement`. -/
+
+/-- **Challenge Q**, witnessed by `HodgePilot.CycCarrier.cdivSiteAgreement`. -/
+theorem cdiv_site_agreement (X : Scheme.{u}) [IsIntegral X] :
+    CDivSiteAgreement X :=
+  cdivSiteAgreement X
+
+/-! ## Flag R — `HodgePilot.CycCarrier.cdivCycleClass_siteMove`. -/
+
+/-- **Challenge R**, witnessed by
+`HodgePilot.CycCarrier.cdivCycleClass_siteMove`. -/
+theorem cdivCycleClass_site_move (X : Scheme.{u}) [IsIntegral X]
+    {R : Type v} [CommRing R] (φ : R →+* Γ(X, ⊤)) (x : CDiv X) :
+    cdivCycleClass X φ (cdivSiteEquiv X x) =
+      chernOneF φ (unitsHSiteEquiv X 1 (cdivClass X x)) :=
+  cdivCycleClass_siteMove X φ x
+
+/-! ## Flag S — `HodgePilot.CyclePairing.pairedClassHom` with
+`HodgePilot.CyclePairing.pairedClass_divOf_left` and
+`HodgePilot.CyclePairing.pairedDivClass_divOf_right`. -/
+
+/-- **Challenge S**, witnessed by `HodgePilot.CyclePairing.pairedClassHom`
+(the pairing, additive in the second slot) with the two principal-vanishing
+receipts `HodgePilot.CyclePairing.pairedClass_divOf_left` and
+`HodgePilot.CyclePairing.pairedDivClass_divOf_right`. -/
+theorem pairedClass_exists_with_principal_vanishing (X : Scheme.{0})
+    [IsIntegral X] :
+    ∃ P : (pairAnchor X ⟶ divisorsMod X) →
+        (Abelian.Ext (pairAnchor X) (unitsMod X) 1 →+
+          Abelian.Ext (pairAnchor X) (pairedTarget X) 2),
+      (∀ (f : Additive (X.functionField)ˣ)
+        (e₂ : Abelian.Ext (pairAnchor X) (unitsMod X) 1),
+        P (pairData X (divOf X f)) e₂ = 0) ∧
+      (∀ (d : CDiv X) (f : Additive (X.functionField)ˣ),
+        P (pairData X d)
+          ((cdivMoveIn X (divOf X f)).comp (cartierδMod X) (zero_add 1)) = 0) :=
+  ⟨pairedClassHom X,
+    fun f e₂ => (pairedClassHom_apply X (pairData X (divOf X f)) e₂).trans
+      (pairedClass_divOf_left X f e₂),
+    fun d f => (pairedClassHom_apply X (pairData X d)
+        ((cdivMoveIn X (divOf X f)).comp (cartierδMod X) (zero_add 1))).trans
+      (pairedDivClass_divOf_right X d f)⟩
+
+/-! ## Flag T — `HodgePilot.toComod_full`. -/
+
+/-- **Challenge T**, witnessed by `HodgePilot.toComod_full`. -/
+theorem comod_full_unconditional (V : HodgeStructCat.{0} 0)
+    (X Y : GeneratedSub V) (φ : (toComod V).obj X ⟶ (toComod V).obj Y) :
+    ∃ f : X ⟶ Y, (toComod V).map f = φ :=
+  HodgePilot.toComod_full V X Y φ
+
+/-! ## Flag U — `HodgePilot.toComod_isEquivalence`. -/
+
+/-- **Challenge U**, witnessed by `HodgePilot.toComod_isEquivalence`. -/
+theorem comod_isEquivalence_at_polarizable (V : HodgeStructCat.{0} 0)
+    (hV : V.Polarizable) : (toComod V).IsEquivalence :=
+  toComod_isEquivalence V hV
 
 end ChallengeExt

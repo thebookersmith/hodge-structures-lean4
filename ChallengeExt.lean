@@ -6,12 +6,20 @@ import HodgePilot
 Extends the falsifiability device (`Challenge.lean` / `Solution.lean` /
 `comparator.json`) with the headline results that have no pure-Mathlib
 spelling: the geometry flags A–D (the c₁ map, the two manifold theorems, the
-n = 1 resolution, the junction shapes) and the flags E–M (the abelian
+n = 1 resolution, the junction shapes), the flags E–M (the abelian
 instance, the neutral-Tannakian ingredient list at weight 0, the categorical
 splitting, the Chow group's defining relation, the algebraic de Rham `H⁰`
 computations, E1-fullness of the comparison functor at polarizable words,
 the certified marriage, the proper-scope marriage, and the staged comodule
-equivalence at polarizable objects). Statements here carry `sorry`;
+equivalence at polarizable objects), and the flags N–U (the metrizable-scope
+acyclicity of the sheafified cochain sheaves, the degreewise
+sections-versus-cochains identification at paracompact scope, the
+unconditional space-level descent equivalence, the proven site agreement of
+the Cartier divisor groups, the divisor cycle-class site-move receipt, the
+pairing-shaped assignment on divisor data with principal vanishing in both
+slots, unconditional fullness of the comparison functor, and the
+functor-level comodule equivalence at polarizable scope). Statements here
+carry `sorry`;
 `SolutionExt.lean` states the identical theorems witnessed by the shipped
 declarations; `comparator_ext.json` pairs them.
 
@@ -26,7 +34,10 @@ constructs** (`unitsAffineH`, `hyperHdR`, `hodgeFiltrationDR`, `CPoints`,
 `SPoints`, `IsManifold` on the ℂ-points atlases, `anTop`, `bettiC`, the
 analytic/algebraic de Rham complexes, the junction template, the category
 `HodgeStructCat`, the cycle/Chow tower, the Hodge-class predicates, the
-comparison functor `toComod`).  None of these has a pure-Mathlib spelling —
+comparison functor `toComod`, the sheafified cochain complex and its
+global-sections layer, the constant `ℚ`-sheaf carrier, the Cartier divisor
+groups on their two sites, and the ℤ-module pairing carriers).  None of
+these has a pure-Mathlib spelling —
 they are precisely the project's new-to-the-ecosystem content.  So, unlike
 the pure-Mathlib challenges, these challenge statements **must import
 `HodgePilot`**: the honest
@@ -47,14 +58,15 @@ the modules do.
 
 **Integration status.**  Every flag statement below references a declaration
 shipped and imported by the `HodgePilot` root, per `formalization.yaml` and
-the full-build axiom witness `audit/axiom_audit_full_build_2026-07-13_3591.log`,
+the full-build axiom witness `audit/axiom_audit_full_build_2026-07-14_3817.log`,
 in which each referenced declaration appears with the standard axiom
 footprint.
 -/
 
 noncomputable section
 
-open CategoryTheory MonoidalCategory Limits AlgebraicGeometry
+open CategoryTheory MonoidalCategory Limits AlgebraicGeometry TopologicalSpace
+  Opposite
 open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.DeRhamSheaf HodgePilot.Hyper HodgePilot.StalkDetect HodgePilot.Junction
   HodgePilot.DLog HodgePilot.CycleClassOne HodgePilot.ChartsSmoothAffine
@@ -62,7 +74,13 @@ open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.HodgeFlagCertified HodgePilot.HodgeFlagAffine
   HodgePilot.HodgeFlagProper HodgePilot.HodgePredicate
   HodgePilot.AnalyticFormsCharts
+  HodgePilot.SingularResolution HodgePilot.CochainAcyclic HodgePilot.CochainGlobal
+  HodgePilot.AcyclicDescent HodgePilot.DescentUnconditional
+  HodgePilot.CartierClass HodgePilot.CycCarrier HodgePilot.CyclePairing
 open scoped Manifold ContDiff
+
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 1000000
 
 universe u v
 
@@ -576,6 +594,322 @@ ceilings:
 theorem comod_equivalence_at_polarizable (V : HodgeStructCat.{0} 0)
     (hV : V.Polarizable) :
     Nonempty (GeneratedSub V ≌ FComodCat.{0} ℚ (mtCoalgebra V)) :=
+  sorry
+
+/-! ## Flag N — metrizable-scope acyclicity of the sheafified cochain sheaves
+(`CochainAcyclic.lean`)
+
+Source: `HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_of_metrizable`.
+-/
+
+/-- **Challenge N** (S5e acyclicity at metrizable scope). On a metrizable
+space `X`, every sheafified cochain sheaf `(sheafifiedCochainComplex X).X k`
+has subsingleton sheaf cohomology `Sheaf.H _ (m + 1)` in every positive
+degree — metrizability supplies Hausdorffness, paracompactness of the space,
+and paracompactness of every open.
+
+WHAT IS CLAIMED: exactly this subsingleton statement, at exactly these
+hypotheses.  WHAT IS NOT CLAIMED, copied verbatim in substance from
+`CochainAcyclic.lean`'s own claim-discipline section:
+* nothing is asserted at bare-paracompact scope (the source's
+  paracompact-Hausdorff headline carries an every-open-paracompact
+  hypothesis, discharged here by metrizability), and no sheaf other than the
+  sheafified cochain sheaves and the flasque sheaves of the source's class
+  engine is claimed to be flasque or to have subsingleton cohomology;
+* the sheaf-level carriers are the **sheafified cochain sheaves** of
+  `HodgePilot.SingularResolution` — they are not singular-cochain objects
+  and are never called singular;
+* **no comparison map is constructed or used and no comparison statement
+  appears**: nothing here identifies sheaf cohomology with singular
+  cohomology in any degree — that identification remains the named, future,
+  unproven and undeclared Prop (`SingularSheafComparison`, the P4-Prop of
+  the commentary in `HodgePilot.HodgePredicate`), untouched;
+* nothing here makes the Hodge conjecture statable. -/
+theorem sheafifiedCochain_acyclic_of_metrizable (X : TopCat.{0})
+    [MetrizableSpace ↑X] (k m : ℕ) :
+    Subsingleton (Sheaf.H ((sheafifiedCochainComplex X).X k) (m + 1)) :=
+  sorry
+
+/-! ## Flag O — the degreewise sections-versus-cochains identification at
+paracompact scope (`CochainGlobal.lean`)
+
+Source: `HodgePilot.CochainGlobal.gammaQuotientEquiv`.
+-/
+
+/-- **Challenge O** (the degreewise identification, group-level, one degree
+at a time). On a paracompact Hausdorff space, the global sections of the
+`n`-th sheafified cochain sheaf are identified, as an abelian group, with
+the global singular `n`-cochains modulo the locally-zero ones.
+
+WHAT IS CLAIMED: exactly the existence (in `Nonempty` form) of this additive
+equivalence, at exactly this scope and exactly degreewise.  WHAT IS NOT
+CLAIMED, copied verbatim in substance from `CochainGlobal.lean`'s own
+what-remains-open section:
+* **no statement about the cohomology of either complex is made anywhere**:
+  the source's comparison chain map is NOT claimed to be a
+  quasi-isomorphism; the locally-zero subcomplex is NOT claimed to be
+  cohomologically trivial; no map, iso, or identification between
+  cohomology groups of any kind appears (the cohomological triviality of
+  the locally-zero subcomplex is classically equivalent to
+  small-simplices/barycentric-subdivision content which this Mathlib pin
+  does not contain);
+* in particular nothing here identifies sheaf cohomology with singular
+  cohomology in any degree: that identification remains the named, future,
+  unproven and undeclared Prop (`SingularSheafComparison`, the P4-Prop of
+  the commentary in `HodgePilot.HodgePredicate`), which in addition needs
+  the descent assembly — untouched;
+* the word "singular" refers exclusively to the genuine presheaf-level
+  singular-cochain objects (`singularPresheafComplex` and its sections);
+  the sheaf-level carriers are sheafified cochain sheaves and are never
+  called singular;
+* nothing here makes the Hodge conjecture statable. -/
+theorem gammaQuotientEquiv_exists (X : TopCat.{0})
+    [ParacompactSpace ↑X] [T2Space ↑X] (n : ℕ) :
+    Nonempty ((↑(((singularPresheafComplex X).X n).obj (op (⊤ : Opens X)))
+        ⧸ locallyZeroSubgroup X n)
+      ≃+ ↑(((sheafifiedCochainComplex X).X n).1.obj (op (⊤ : Opens X)))) :=
+  sorry
+
+/-! ## Flag P — the unconditional space-level descent equivalence
+(`DescentUnconditional.lean`)
+
+Source: `HodgePilot.DescentUnconditional.unconditionalSpaceDescentEquiv`.
+-/
+
+/-- **Challenge P** (unconditional descent at metrizable scope). On a
+metrizable, strongly locally contractible space, the sheaf cohomology
+`Sheaf.H (constQSheaf X) (n + 1)` of the constant `ℚ`-sheaf is additively
+equivalent to the `(n + 1)`-st cohomology of the global-sections complex
+`Γ(⊤, 𝒮^•)` of the sheafified cochain complex, with no acyclicity or
+exactness hypothesis left: metrizability discharges Hausdorffness and both
+paracompactness hypotheses, and strong local contractibility supplies the
+stalkwise exactness inputs.
+
+WHAT IS CLAIMED: exactly the existence (in `Nonempty` form) of this additive
+equivalence, at exactly these hypotheses.  WHAT IS NOT CLAIMED, copied
+verbatim in substance from `DescentUnconditional.lean`'s own
+claim-discipline section:
+* **no identification with singular cohomology is stated or implied — the
+  sheafified complex's global sections are not singular cochains**: no
+  singular-cochain object appears on either side of the equivalence, and
+  the identification of sheaf cohomology with singular cohomology remains
+  the named, future, unproven and undeclared Prop
+  (`SingularSheafComparison`, the P4-Prop of the commentary in
+  `HodgePilot.HodgePredicate`), untouched;
+* the sheaf-level carriers throughout are the sheafified cochain sheaves of
+  `HodgePilot.SingularResolution` and are never called singular;
+* nothing here makes the Hodge conjecture statable. -/
+theorem unconditionalSpaceDescentEquiv_exists (X : TopCat.{0})
+    [StronglyLocallyContractibleSpace ↑X] [MetrizableSpace ↑X] (n : ℕ) :
+    Nonempty
+      ((↥(sectionsCocycles (⊤ : Opens X) (sheafifiedCochainComplex X) (n + 1)) ⧸
+        ((sectionsCoboundaries (⊤ : Opens X) (sheafifiedCochainComplex X) n).addSubgroupOf
+          (sectionsCocycles (⊤ : Opens X) (sheafifiedCochainComplex X) (n + 1)))) ≃+
+        Sheaf.H (constQSheaf X) (n + 1)) :=
+  sorry
+
+/-! ## Flag Q — the proven site agreement of the Cartier divisor groups
+(`CycCarrier.lean`)
+
+Source: `HodgePilot.CycCarrier.cdivSiteAgreement` — the proof of the named
+`Prop` `CartierClass.CDivSiteAgreement`, stated in `CartierClass.lean`,
+where its docstring (written before the proving module) records it as
+deferred.
+-/
+
+/-- **Challenge Q** (site agreement of the Cartier divisor groups). For an
+integral scheme `X`, the named `Prop` `CartierClass.CDivSiteAgreement`
+holds: the Cartier divisor groups computed on the small Zariski site
+(`CDiv X`) and on the small affine Zariski site (`CDivAffine X`, the home
+site of the first Chern class map) agree additively — the `Ext`-transport
+along the dense-subsite equivalence.
+
+WHAT IS CLAIMED: exactly this agreement — two presentations of the same
+object.  WHAT IS NOT CLAIMED, copied from `CycCarrier.lean`'s own
+claim-discipline section: everything in the source module is
+transport/equivalence plumbing between categories and sites that present
+the same objects, and nothing stronger — its maps move classes between
+carriers; they do not multiply them; **no cup product and no intersection
+product on any (hyper)cohomology carrier is constructed, claimed, or
+implied anywhere in this development** (the constructed pairing-shaped
+assignment of `CyclePairing.lean` is Flag S, with its own ceilings, and is
+NOT claimed to be either); no comparison theorem with any other cohomology
+theory is stated, implied, or approached — the site move is between two
+presentations of the same sheaf-theoretic data; nothing here makes the
+Hodge conjecture statable. -/
+theorem cdiv_site_agreement (X : Scheme.{u}) [IsIntegral X] :
+    CDivSiteAgreement X :=
+  sorry
+
+/-! ## Flag R — the divisor cycle-class site-move receipt (`CycCarrier.lean`)
+
+Source: `HodgePilot.CycCarrier.cdivCycleClass_siteMove`.
+-/
+
+/-- **Challenge R** (the full landing receipt at `chernOneF`'s home). For an
+integral scheme `X` with a base ring hom `φ : R →+* Γ(X, ⊤)`, the
+divisor-level cycle class (in `F¹ ℍ²_dR`, the home of
+`CycleClassOne.chernOneF`) of small-site divisor data moved to the small
+affine Zariski site is the first Chern class of its moved divisor class.
+
+WHAT IS CLAIMED: exactly this equation — transport bookkeeping only: no new
+class is constructed, and no pairing of any kind appears in it.  WHAT IS
+NOT CLAIMED, each calibration copied from the source modules' own
+claim-discipline sections (`CycCarrier.lean`, `CartierClass.lean`):
+* the target filtration is the **naive** (brutal-truncation) filtration;
+  **no degeneration, no Hodge decomposition, and no comparison theorem with
+  any other cohomology theory** is formalized, claimed, or implied;
+* `H^1(X, O_X^*)` is *classically* the Picard group, but **no Picard group
+  is constructed and no such identification is claimed**;
+* this is a cycle class map on the **Cartier divisor** group; it is *not* a
+  cycle class map on a Chow group (the identification of Cartier divisor
+  classes with Weil-divisor classes is NOT formalized);
+* the site move is between two presentations of the same sheaf-theoretic
+  data; no cup product and no intersection product on any carrier is
+  constructed, claimed, or implied;
+* nothing here makes the Hodge conjecture statable. -/
+theorem cdivCycleClass_site_move (X : Scheme.{u}) [IsIntegral X]
+    {R : Type v} [CommRing R] (φ : R →+* Γ(X, ⊤)) (x : CDiv X) :
+    cdivCycleClass X φ (cdivSiteEquiv X x) =
+      chernOneF φ (unitsHSiteEquiv X 1 (cdivClass X x)) :=
+  sorry
+
+/-! ## Flag S — the constructed pairing-shaped assignment on divisor data,
+with principal vanishing in both slots (`CyclePairing.lean`)
+
+Sources: `HodgePilot.CyclePairing.pairedClassHom` (the pairing, additive in
+the second slot), `HodgePilot.CyclePairing.pairedClass_divOf_left` and
+`HodgePilot.CyclePairing.pairedDivClass_divOf_right` (the two
+principal-vanishing receipts, at genuine divisors of rational functions).
+-/
+
+/-- **Challenge S** (the pairing-shaped assignment, with principal vanishing
+in both slots). For an integral scheme `X` (universe 0), there is an
+assignment `P` taking divisor data `x : pairAnchor X ⟶ divisorsMod X` (a map
+into the third object of the named Cartier short exact sequence
+`cartierSCMod X`) to an additive map from degree-1 classes
+`Ext (pairAnchor X) (unitsMod X) 1` to degree-2 classes
+`Ext (pairAnchor X) (pairedTarget X) 2`, such that
+* (left-slot principal vanishing) the divisor of a rational function, fed
+  through `pairData`, has vanishing value against every second-slot input;
+* (right-slot principal vanishing) the value at any first-slot divisor
+  class against the moved divisor class of the divisor of a rational
+  function vanishes.
+
+WHAT IS CLAIMED: exactly the existence (in `∃` form) of one such assignment
+— the shipped witness is the Yoneda splice of the second-slot class with
+the extension class of the `tensorSheafify`-image of the pulled-back
+Cartier sequence, its short-exactness input discharged, not hypothesized.
+WHAT IS NOT CLAIMED, each clause load-bearing and copied verbatim in
+substance from `CyclePairing.lean`'s own claim-discipline section:
+* what is constructed is **a** pairing-shaped assignment: additive in the
+  second slot, with principal vanishing in each slot.  Additivity in the
+  FIRST slot is NOT proved anywhere in this development; it is recorded as
+  the named `Prop` `CyclePairing.PairingLeftAdditive` (stated, never
+  proved, never consumed);
+* **this assignment is NOT claimed to be the cup product.**  No cup product
+  on any carrier exists anywhere in this development, and none is implied;
+* **it is NOT identified with any classical intersection pairing**, nor
+  with any product structure on any cohomology theory; the word
+  "intersection" occurs in the source module only inside this negation;
+* **no canonicity is claimed**: the construction depends on the exhibited
+  choices (the named Cartier sequence, the unitor-built comparison, the
+  landing route of the source's `pairedClassInto`), and nothing here states
+  that these choices are canonical, unique, or agree with any classically
+  constructed pairing;
+* no comparison theorem of any kind is stated, implied, or approached; no
+  singular or Betti carrier is touched (both slots live on sheaf-theoretic
+  carriers of the same scheme); there is no Hodge-theoretic content here;
+* nothing here makes the Hodge conjecture statable. -/
+theorem pairedClass_exists_with_principal_vanishing (X : Scheme.{0})
+    [IsIntegral X] :
+    ∃ P : (pairAnchor X ⟶ divisorsMod X) →
+        (Abelian.Ext (pairAnchor X) (unitsMod X) 1 →+
+          Abelian.Ext (pairAnchor X) (pairedTarget X) 2),
+      (∀ (f : Additive (X.functionField)ˣ)
+        (e₂ : Abelian.Ext (pairAnchor X) (unitsMod X) 1),
+        P (pairData X (divOf X f)) e₂ = 0) ∧
+      (∀ (d : CDiv X) (f : Additive (X.functionField)ˣ),
+        P (pairData X d)
+          ((cdivMoveIn X (divOf X f)).comp (cartierδMod X) (zero_add 1)) = 0) :=
+  sorry
+
+/-! ## Flag T — unconditional fullness of the comparison functor
+(`ComodFull.lean`)
+
+Source: `HodgePilot.toComod_full` (which proved and retired the named `Prop`
+`ToComodFullAtPolarizableWords`; Flag J's polarizable-scope form is kept in
+the source as a corollary).
+-/
+
+/-- **Challenge T** (fullness of the comparison functor — unconditional).
+For every weight-`0` rational Hodge structure `V`, with **no polarizability
+hypothesis**, every morphism of transported comodules between members of
+the tensor subcategory `⟨V⟩` generated by `V` is the image of a morphism of
+`⟨V⟩` under the comparison functor `toComod V`.
+
+WHAT IS CLAIMED: exactly this fullness.  Together with the unconditional
+`toComod_faithful` of the source development, the comparison functor is
+fully faithful unconditionally; polarizability is consumed only by
+essential surjectivity (classically expected: only essential surjectivity
+needs the semisimplicity that polarizations provide).  WHAT IS NOT CLAIMED,
+copied verbatim in substance from `ComodFull.lean`'s standing claim
+ceilings:
+* **no essential surjectivity and no equivalence of categories is proved in
+  the source module** (those are Flags M and U, at their own per-object
+  polarizability hypothesis); no Tannaka-type or reconstruction-type
+  statement is proved or claimed anywhere;
+* the agreement of the licensed name `mumfordTateGroup` with the classical
+  Mumford–Tate group is **not proven** and not asserted anywhere in the
+  development; no category-level semisimplicity is asserted;
+* nothing here makes the Hodge conjecture statable. -/
+theorem comod_full_unconditional (V : HodgeStructCat.{0} 0)
+    (X Y : GeneratedSub V) (φ : (toComod V).obj X ⟶ (toComod V).obj Y) :
+    ∃ f : X ⟶ Y, (toComod V).map f = φ :=
+  sorry
+
+/-! ## Flag U — the functor-level equivalence at polarizable scope
+(`ComodSurj.lean`)
+
+Source: `HodgePilot.toComod_isEquivalence` (Flag M certifies the `Nonempty`
+packaging `toComod_isEquivalence_of_polarizable`; this flag certifies the
+functor-level form: the comparison functor ITSELF is the equivalence).
+-/
+
+/-- **Challenge U** (E4, functor-level: the comparison functor is an
+equivalence at polarizable scope). For a polarizable weight-`0` Hodge
+structure `V`, the comparison functor `toComod V` itself is full, faithful
+and essentially surjective — an equivalence of `⟨V⟩` onto the staged
+codomain `FComodCat ℚ (mtCoalgebra V)`.  Fullness and faithfulness hold
+unconditionally (Flag T); the polarizability hypothesis is consumed only by
+essential surjectivity.
+
+WHAT IS CLAIMED: exactly `(toComod V).IsEquivalence` at the per-object
+polarizability hypothesis `hV`.  WHAT IS NOT CLAIMED, each calibration
+copied verbatim in substance from `ComodSurj.lean`'s standing claim
+ceilings:
+* **this is not a Tannaka reconstruction or duality theorem** — the
+  codomain is the category of finite-dimensional comodules over the
+  CONSTRUCTED coefficient coalgebra of the word diagram of `V` (a staged
+  object built in `CoeffCoalgebra.lean`, recovered from the word fiber
+  functor as its coend — that much IS constructed and is not disclaimed);
+  what is NOT claimed is the strong Tannakian content: no `Aut^⊗(ω)`
+  identification and no tensor content is claimed;
+* **the equivalence is plain `ℚ`-linear; the monoidal/tensor structures of
+  the two sides are not compared** (equivalently, the codomain is comodules
+  over the coalgebra underlying the constructed Hopf algebra);
+* the statement carries an explicit per-object polarizability hypothesis;
+  **no category-level semisimplicity is asserted anywhere**;
+* **CAVEAT (definitional honesty, standing for every use of the licensed
+  name):** the agreement of `mumfordTateGroup V` with the *classical*
+  Mumford–Tate group of `V` — the smallest ℚ-algebraic subgroup of `GL(V)`
+  whose real points contain the image of the Deligne torus, equivalently
+  the Zariski closure of that image — is **not proven** and is not asserted
+  anywhere in this development; the name is used strictly in the memo-§7
+  sense;
+* nothing here makes the Hodge conjecture statable. -/
+theorem comod_isEquivalence_at_polarizable (V : HodgeStructCat.{0} 0)
+    (hV : V.Polarizable) : (toComod V).IsEquivalence :=
   sorry
 
 end ChallengeExt

@@ -17,7 +17,15 @@
         "ChallengeExt.comod_full_at_polarizable",
         "ChallengeExt.certified_flag_marriage",
         "ChallengeExt.proper_flag_marriage",
-        "ChallengeExt.comod_equivalence_at_polarizable"
+        "ChallengeExt.comod_equivalence_at_polarizable",
+        "ChallengeExt.sheafifiedCochain_acyclic_of_metrizable",
+        "ChallengeExt.gammaQuotientEquiv_exists",
+        "ChallengeExt.unconditionalSpaceDescentEquiv_exists",
+        "ChallengeExt.cdiv_site_agreement",
+        "ChallengeExt.cdivCycleClass_site_move",
+        "ChallengeExt.pairedClass_exists_with_principal_vanishing",
+        "ChallengeExt.comod_full_unconditional",
+        "ChallengeExt.comod_isEquivalence_at_polarizable"
     ],
     "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
     "enable_nanoda": false

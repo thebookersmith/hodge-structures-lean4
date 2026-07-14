@@ -117,3 +117,6 @@ import HodgePilot.DescentUnconditional
 import HodgePilot.CycSplitEngine
 import HodgePilot.CycCarrier
 import HodgePilot.CyclePairing
+import HodgePilot.CalibrationZero
+import HodgePilot.ProjectiveLine
+import HodgePilot.TwoChartResidue

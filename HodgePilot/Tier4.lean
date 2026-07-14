@@ -108,6 +108,9 @@ import HodgePilot.DescentUnconditional
 import HodgePilot.CycSplitEngine
 import HodgePilot.CycCarrier
 import HodgePilot.CyclePairing
+import HodgePilot.CalibrationZero
+import HodgePilot.ProjectiveLine
+import HodgePilot.TwoChartResidue
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4168,3 +4171,90 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.CyclePairing.pairedClassInto_divOf_left
 #print axioms HodgePilot.toComod_full
 #print axioms HodgePilot.toComod_isEquivalence
+#print axioms HodgePilot.CalibrationZero.isHodgeClassProper_zero
+#print axioms HodgePilot.ProjectiveLine.p1
+#print axioms HodgePilot.ProjectiveLine.instIsScalarTowerGradeZero
+#print axioms HodgePilot.ProjectiveLine.instFiniteTypeGradeZero
+#print axioms HodgePilot.ProjectiveLine.isProper_toSpecZero
+#print axioms HodgePilot.ProjectiveLine.gradeZero_algebraMap_bijective
+#print axioms HodgePilot.ProjectiveLine.gradeZeroEquiv
+#print axioms HodgePilot.ProjectiveLine.structMor
+#print axioms HodgePilot.ProjectiveLine.instIsProperStructMor
+#print axioms HodgePilot.ProjectiveLine.botPoint
+#print axioms HodgePilot.ProjectiveLine.closure_botPoint
+#print axioms HodgePilot.ProjectiveLine.instIrreducibleSpaceP1
+#print axioms HodgePilot.ProjectiveLine.instIsDomainStalkP1
+#print axioms HodgePilot.ProjectiveLine.instIsReducedP1
+#print axioms HodgePilot.ProjectiveLine.instIsIntegralP1
+#print axioms HodgePilot.ProjectiveLine.instIsNoetherianRingGradeZero
+#print axioms HodgePilot.ProjectiveLine.instIsLocallyNoetherianP1
+#print axioms HodgePilot.ProjectiveLine.instCompactSpaceP1
+#print axioms HodgePilot.ProjectiveLine.instIsNoetherianP1
+#print axioms HodgePilot.ProjectiveLine.U0
+#print axioms HodgePilot.ProjectiveLine.U1
+#print axioms HodgePilot.ProjectiveLine.U0_sup_U1
+#print axioms HodgePilot.ProjectiveLine.U0_inf_U1
+#print axioms HodgePilot.ProjectiveLine.botPt
+#print axioms HodgePilot.ProjectiveLine.botPt_mem_basicOpen
+#print axioms HodgePilot.ProjectiveLine.genericPoint_mem
+#print axioms HodgePilot.ProjectiveLine.genericPoint_mem_U0
+#print axioms HodgePilot.ProjectiveLine.genericPoint_mem_U01
+#print axioms HodgePilot.ProjectiveLine.hX01
+#print axioms HodgePilot.ProjectiveLine.awayNum
+#print axioms HodgePilot.ProjectiveLine.awayNumInv
+#print axioms HodgePilot.ProjectiveLine.awayNum_mul_awayNumInv
+#print axioms HodgePilot.ProjectiveLine.awayUnit
+#print axioms HodgePilot.ProjectiveLine.overlapRingHom
+#print axioms HodgePilot.ProjectiveLine.overlapUnit
+#print axioms HodgePilot.ProjectiveLine.overlapUnitAb
+#print axioms HodgePilot.ProjectiveLine.zElt
+#print axioms HodgePilot.ProjectiveLine.zSectionK
+#print axioms HodgePilot.ProjectiveLine.dinfLeft
+#print axioms HodgePilot.ProjectiveLine.dinfRight
+#print axioms HodgePilot.ProjectiveLine.dinf_overlap
+#print axioms HodgePilot.ProjectiveLine.dinfGlued
+#print axioms HodgePilot.ProjectiveLine.mayerVietorisSquare_X₄
+#print axioms HodgePilot.ProjectiveLine.dinfGlued_restrict_left
+#print axioms HodgePilot.ProjectiveLine.dinfGlued_restrict_right
+#print axioms HodgePilot.ProjectiveLine.dinfTopSection
+#print axioms HodgePilot.ProjectiveLine.dinf
+#print axioms HodgePilot.ProjectiveLine.dinfClass
+#print axioms HodgePilot.ProjectiveLine.dinfAffine
+#print axioms HodgePilot.ProjectiveLine.dinfCycleClass
+#print axioms HodgePilot.ProjectiveLine.dinfCycleClass_mem
+#print axioms HodgePilot.ProjectiveLine.dinfPairData
+#print axioms HodgePilot.ProjectiveLine.dinfPairedDivClass
+#print axioms HodgePilot.ProjectiveLine.dinfSecondSlot
+#print axioms HodgePilot.ProjectiveLine.dinfPairedInto
+#print axioms HodgePilot.ProjectiveLine.dinfPairedInto_mem
+#print axioms HodgePilot.TwoChartResidue.chartOneForms
+#print axioms HodgePilot.TwoChartResidue.overlapOneForms
+#print axioms HodgePilot.TwoChartResidue.chartEmbed
+#print axioms HodgePilot.TwoChartResidue.chartEmbed_X
+#print axioms HodgePilot.TwoChartResidue.chartEmbed_transition
+#print axioms HodgePilot.TwoChartResidue.chartRes
+#print axioms HodgePilot.TwoChartResidue.chartEmbed_support
+#print axioms HodgePilot.TwoChartResidue.eulerFun_apply
+#print axioms HodgePilot.TwoChartResidue.mul_eulerFun_apply_zero
+#print axioms HodgePilot.TwoChartResidue.residue_add
+#print axioms HodgePilot.TwoChartResidue.residue_smul
+#print axioms HodgePilot.TwoChartResidue.residueLin
+#print axioms HodgePilot.TwoChartResidue.residueLin_apply
+#print axioms HodgePilot.TwoChartResidue.residueLin_dlog_tUnit
+#print axioms HodgePilot.TwoChartResidue.residue_mk_single
+#print axioms HodgePilot.TwoChartResidue.residueLin_chartRes
+#print axioms HodgePilot.TwoChartResidue.residueLin_zChart
+#print axioms HodgePilot.TwoChartResidue.residueLin_wChart
+#print axioms HodgePilot.TwoChartResidue.chartDifference
+#print axioms HodgePilot.TwoChartResidue.chartDifference_apply
+#print axioms HodgePilot.TwoChartResidue.residueLin_chartDifference
+#print axioms HodgePilot.TwoChartResidue.dlog_tUnit_not_mem_range_chartDifference
+#print axioms HodgePilot.TwoChartResidue.edgeCokernel
+#print axioms HodgePilot.TwoChartResidue.range_chartDifference_le_ker_residueLin
+#print axioms HodgePilot.TwoChartResidue.residueCokernel
+#print axioms HodgePilot.TwoChartResidue.edgeClass
+#print axioms HodgePilot.TwoChartResidue.residueCokernel_edgeClass
+#print axioms HodgePilot.TwoChartResidue.edgeClass_ne_zero
+#print axioms HodgePilot.TwoChartResidue.nontrivial_edgeCokernel
+#print axioms HodgePilot.TwoChartResidue.dlog_not_mem_range_chartDifferenceC
+#print axioms HodgePilot.TwoChartResidue.edgeClassC_ne_zero
