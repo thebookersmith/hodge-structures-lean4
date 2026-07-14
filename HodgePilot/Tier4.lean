@@ -111,6 +111,7 @@ import HodgePilot.CyclePairing
 import HodgePilot.CalibrationZero
 import HodgePilot.ProjectiveLine
 import HodgePilot.TwoChartResidue
+import HodgePilot.ProjectiveLineUnits
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4258,3 +4259,73 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.TwoChartResidue.nontrivial_edgeCokernel
 #print axioms HodgePilot.TwoChartResidue.dlog_not_mem_range_chartDifferenceC
 #print axioms HodgePilot.TwoChartResidue.edgeClassC_ne_zero
+#print axioms HodgePilot.ProjectiveLineUnits.X_mem_grade_one
+#print axioms HodgePilot.ProjectiveLineUnits.instAlgebraAwayC
+#print axioms HodgePilot.ProjectiveLineUnits.instIsScalarTowerAwayC
+#print axioms HodgePilot.ProjectiveLineUnits.algebraMap_away_apply
+#print axioms HodgePilot.ProjectiveLineUnits.coordFrac
+#print axioms HodgePilot.ProjectiveLineUnits.coordFrac_val
+#print axioms HodgePilot.ProjectiveLineUnits.chartPolyHom
+#print axioms HodgePilot.ProjectiveLineUnits.chartPolyHom_X
+#print axioms HodgePilot.ProjectiveLineUnits.chartPolyHom_C
+#print axioms HodgePilot.ProjectiveLineUnits.chartEvalPt
+#print axioms HodgePilot.ProjectiveLineUnits.chartEvalPt_self
+#print axioms HodgePilot.ProjectiveLineUnits.chartEvalPt_other
+#print axioms HodgePilot.ProjectiveLineUnits.chartEvalPt_isUnit
+#print axioms HodgePilot.ProjectiveLineUnits.chartEval
+#print axioms HodgePilot.ProjectiveLineUnits.chartEval_algebraMap
+#print axioms HodgePilot.ProjectiveLineUnits.chartEval_coordFrac
+#print axioms HodgePilot.ProjectiveLineUnits.chartPolyHom_injective
+#print axioms HodgePilot.ProjectiveLineUnits.adjoin_range_X_eq_top
+#print axioms HodgePilot.ProjectiveLineUnits.chartPolyHom_surjective
+#print axioms HodgePilot.ProjectiveLineUnits.polyChartEquiv
+#print axioms HodgePilot.ProjectiveLineUnits.polyChartEquiv_apply
+#print axioms HodgePilot.ProjectiveLineUnits.chartPolyEquiv
+#print axioms HodgePilot.ProjectiveLineUnits.awayXZeroPolyEquiv
+#print axioms HodgePilot.ProjectiveLineUnits.away_unit_eq_algebraMap
+#print axioms HodgePilot.ProjectiveLineUnits.genericPoint_mem_basicX
+#print axioms HodgePilot.ProjectiveLineUnits.genericPoint_mem_basicX01
+#print axioms HodgePilot.ProjectiveLineUnits.genericPoint_mem_U1
+#print axioms HodgePilot.ProjectiveLineUnits.germK
+#print axioms HodgePilot.ProjectiveLineUnits.germK_apply
+#print axioms HodgePilot.ProjectiveLineUnits.germK_injective
+#print axioms HodgePilot.ProjectiveLineUnits.awaySection
+#print axioms HodgePilot.ProjectiveLineUnits.isIso_awayToSection
+#print axioms HodgePilot.ProjectiveLineUnits.awaySection_injective
+#print axioms HodgePilot.ProjectiveLineUnits.constK
+#print axioms HodgePilot.ProjectiveLineUnits.germK_awaySection_algebraMap
+#print axioms HodgePilot.ProjectiveLineUnits.zero_ne_one_fin
+#print axioms HodgePilot.ProjectiveLineUnits.polyToK
+#print axioms HodgePilot.ProjectiveLineUnits.polyToK_injective
+#print axioms HodgePilot.ProjectiveLineUnits.polyToK_C
+#print axioms HodgePilot.ProjectiveLineUnits.awayMap_coordFrac
+#print axioms HodgePilot.ProjectiveLineUnits.polyToK_X
+#print axioms HodgePilot.ProjectiveLineUnits.polyToK_X_ne_C
+#print axioms HodgePilot.ProjectiveLineUnits.cartier_sections_extraction
+#print axioms HodgePilot.ProjectiveLineUnits.cdivSectionsEquiv_divOf
+#print axioms HodgePilot.ProjectiveLineUnits.zeltK
+#print axioms HodgePilot.ProjectiveLineUnits.zeltK_eq
+#print axioms HodgePilot.ProjectiveLineUnits.kSec
+#print axioms HodgePilot.ProjectiveLineUnits.kSec_zElt
+#print axioms HodgePilot.ProjectiveLineUnits.kSectionsTopEquiv_symm_eq
+#print axioms HodgePilot.ProjectiveLineUnits.kSec_restrict
+#print axioms HodgePilot.ProjectiveLineUnits.divisorsπ_app_restrict
+#print axioms HodgePilot.ProjectiveLineUnits.dinfTopSection_restrict_U0
+#print axioms HodgePilot.ProjectiveLineUnits.dinfTopSection_restrict_U1
+#print axioms HodgePilot.ProjectiveLineUnits.exists_unit_factor_U0
+#print axioms HodgePilot.ProjectiveLineUnits.exists_unit_factor_U1
+#print axioms HodgePilot.ProjectiveLineUnits.embUnits
+#print axioms HodgePilot.ProjectiveLineUnits.toMul_germUnitsHom
+#print axioms HodgePilot.ProjectiveLineUnits.section_unit_germ_eq_const
+#print axioms HodgePilot.ProjectiveLineUnits.germUnits_factor_embUnits
+#print axioms HodgePilot.ProjectiveLineUnits.zElt_toMul_val
+#print axioms HodgePilot.ProjectiveLineUnits.divOf_ne_dinf
+#print axioms HodgePilot.ProjectiveLineUnits.dinfClass_ne_zero
+#print axioms HodgePilot.ProjectiveLineUnits.cdivClass_divOf_zElt
+#print axioms HodgePilot.ProjectiveLineUnits.dinf_notMem_range_divOf
+#print axioms HodgePilot.ProjectiveLineUnits.dinfClass_notMem_zero
+#print axioms HodgePilot.ProjectiveLineUnits.dinf_receipt
+#print axioms HodgePilot.ProjectiveLineUnits.dinfClass_receipt
+#print axioms HodgePilot.ProjectiveLineUnits.nontrivial_unitsH1
+#print axioms HodgePilot.ProjectiveLineUnits.dinfClassAffine_ne_zero
+#print axioms HodgePilot.ProjectiveLineUnits.cdivClassAffine_dinfAffine_ne_zero
