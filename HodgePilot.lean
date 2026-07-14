@@ -123,3 +123,5 @@ import HodgePilot.TwoChartResidue
 import HodgePilot.ProjectiveLineUnits
 import HodgePilot.ProjectiveLineSmooth
 import HodgePilot.ProjectivityWitness
+import HodgePilot.ProjectiveLineGraded
+import HodgePilot.CalibrationDegreeFour

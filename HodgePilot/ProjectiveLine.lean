@@ -502,9 +502,13 @@ projective line glued from the class of the rational function `zElt`
 over the chart `D₊(X₁)`.
 
 By construction a global section of `K^*/O^*` under `cdivSectionsEquiv`.
-Classically this datum presents the divisor of a point; no Weil divisor
-is attached to it here, no order of vanishing is computed, and `dinf` is
-**not** claimed to be nonzero. -/
+Classically this datum presents the divisor of a point, but no Weil
+divisor is attached to it here and no order of vanishing is computed —
+so the honest, chart-convention-free name is **the standard nontrivial
+Cartier class obtained from the transition function `X₁/X₀`**; "the
+point at infinity" is informal nomenclature only (which point it names
+depends on chart convention). Nontriviality of its `H¹(O^*)` class is
+proved downstream (`ProjectiveLineUnits.dinfClass_ne_zero`). -/
 def dinf : CDiv p1 :=
   (cdivSectionsEquiv p1).symm dinfTopSection
 
@@ -570,7 +574,12 @@ application: the codomain is the filtration subtype, so membership is by
 construction (`dinfPairedInto_mem`).  **Not claimed to be nonzero**; the
 filtration is the naive (brutal-truncation) filtration; not the cup
 product; not any classical intersection pairing; no canonicity
-claimed. -/
+claimed.  Classically the genuine degree-4 cohomology of a curve
+vanishes, so the expected value of any faithful degree-4 self-pairing
+on `p1` is **zero** — a degree-4 nonvanishing will never be claimed or
+attempted on the projective line, and this value IS proved zero
+downstream (`CalibrationDegreeFour.dinfPairedInto_eq_zero`: the
+constructed `F²` container is trivial). -/
 def dinfPairedInto :
     (affineZHodgeFiltration p1 (pairAnchorAffine p1)
       (reindexZ (deRhamSheafZComplexN (cRingHom structMor))) 2 4) :=
