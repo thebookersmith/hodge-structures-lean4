@@ -1,4 +1,4 @@
-# Pure Hodge Structures in Lean 4
+﻿# Pure Hodge Structures in Lean 4
 
 [![CI](https://github.com/thebookersmith/pure-hodge-structures-lean4/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thebookersmith/pure-hodge-structures-lean4/actions/workflows/ci.yml)
 
@@ -150,7 +150,7 @@ The library has grown well beyond the original pilot. The tour below is
 organized by layer; for the exhaustive, per-declaration statement of scope and
 fidelity, read [`formalization.yaml`](formalization.yaml). A single headline
 figure: as of the latest audit witness in [`audit/`](audit/), the library
-comprises **3,739 kernel-audited declarations** across over one hundred files,
+comprises **3,817 kernel-audited declarations** across over one hundred files,
 all on the standard three axioms with zero sorries. That number grows; the
 `audit/` logs and `formalization.yaml` are the live source of truth, and this
 README hardcodes no other counts.

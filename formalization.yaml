@@ -163,7 +163,9 @@ status:
     cohomology pullback functoriality, hypercohomology transport along
     topological pullback, and polydisc/torus Cauchy-integral material
     toward several-complex-variables theory. Not yet formalized: a
-    Tannaka reconstruction/duality theorem (no such claim is made),
+    Tannaka reconstruction/duality theorem (no such claim is made; in
+    the strong Aut-tensor/duality sense — the plain Q-linear staged
+    equivalence at polarizable scope IS shipped, see ComodSurj),
     Fulton Prop. 1.4 (stated as an explicit unproved proposition),
     variations of Hodge structure, any Hodge structure on a cohomology
     theory, any algebraic-analytic comparison or degeneration theorem,
@@ -733,6 +735,36 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.CyclePairing.pairedClass"
+    file: "HodgePilot/CyclePairing.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CyclePairing.pairedClass_principal_left"
+    file: "HodgePilot/CyclePairing.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CyclePairing.pairedClassInto"
+    file: "HodgePilot/CyclePairing.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CyclePairing.pairedDivClass"
+    file: "HodgePilot/CyclePairing.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.toComod_full"
+    file: "HodgePilot/ComodFull.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.toComod_isEquivalence"
+    file: "HodgePilot/ComodSurj.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
   - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
     file: "HodgePilot/CycSplitEngine.lean"
     sorry_count: 0
@@ -821,7 +853,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3739 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3817 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1174,11 +1206,11 @@ alignment:
       module: "HodgePilot/DeRhamWedge.lean"
       status: "proved"
       note: "ring-level graded wedge on the presented de Rham carrier, identified degreewise with the pin's exterior-algebra multiplication, with the Z-signed Leibniz rule; antisymmetry (drWedge_swap) deferred with a priced diagnosis; no product on any (hyper)cohomology carrier is constructed, claimed, or implied, and nothing here makes the Hodge conjecture statable"
-    - source: "fullness of the comparison functor from the generated subcategory into finite-dimensional comodules over the coefficient coalgebra, at polarizable words (Deligne-Milne, Tannakian Categories, framework at construction level; via Hodge piece projections implemented as coalgebra functionals)"
-      lean: "HodgePilot.toComodFullAtPolarizableWords, HodgePilot.toComod_full_of_polarizable, HodgePilot.pieceFunctional, HodgePilot.intertwiner_maps_pieces"
+    - source: "fullness of the comparison functor from the generated subcategory into finite-dimensional comodules over the coefficient coalgebra, unconditionally (Deligne-Milne, Tannakian Categories, framework at construction level; via Hodge piece projections implemented as coalgebra functionals)"
+      lean: "HodgePilot.toComod_full, HodgePilot.toComodFullAtPolarizableWords, HodgePilot.toComod_full_of_polarizable, HodgePilot.pieceFunctional, HodgePilot.intertwiner_maps_pieces"
       module: "HodgePilot/ComodFull.lean"
       status: "proved"
-      note: "retires the named Prop ToComodFullAtPolarizableWords of GeneratedSub.lean at exactly its stated per-word-polarizability scope and no broader; the proof implements each Hodge piece projection as a C-valued functional on the coefficient coalgebra and shows every coaction intertwiner commutes with them; NO essential surjectivity, NO equivalence, and NO reconstruction statement is proved or claimed - those remain the staged later units; the Mumford-Tate caveat propagates verbatim"
+      note: "fullness of the comparison functor holds UNCONDITIONALLY (toComod_full, no polarizability hypothesis), and with the unconditional toComod_faithful the functor is fully faithful unconditionally; polarizability is consumed only by essential surjectivity (ComodSurj; classically expected - only essential surjectivity needs the semisimplicity that polarizations provide); the named Prop ToComodFullAtPolarizableWords of GeneratedSub.lean is retired and, with toComod_full_of_polarizable, kept as a corollary of the unconditional theorem; the proof implements each Hodge piece projection as a C-valued functional on the coefficient coalgebra and shows every coaction intertwiner commutes with them; NO essential surjectivity and NO equivalence is proved in this module (those ship in ComodSurj at polarizable scope), and NO reconstruction statement is proved or claimed; the Mumford-Tate caveat propagates verbatim"
     - source: "the constant sheaf on a locally contractible space is resolved by the termwise-sheafified singular cochain complex (Warner, Foundations of Differentiable Manifolds and Lie Groups, Ch. 5; Godement, Topologie algebrique et theorie des faisceaux)"
       lean: "HodgePilot.SingularResolution.sheafifiedCochainComplex, HodgePilot.SingularResolution.augmentationSheaf, HodgePilot.SingularResolution.exactAt_sheafifiedCochainComplex, HodgePilot.SingularResolution.stalk_augmentationSheaf_injective"
       module: "HodgePilot/SingularResolution.lean"
@@ -1244,10 +1276,10 @@ alignment:
       status: "proved"
       note: "the sheafified cochain sheaves carry a partition-sum calculus - sheaf-level disjoint vanishing, extension by zero via two-element-cover gluing, locally finite summation of sections with uniqueness/adequate-restriction/additivity receipts, and the partition-sum identity recovering any section from its partition-endomorphism images - and on a paracompact Hausdorff space every short exact sequence of abelian sheaves whose kernel is a sheafified cochain sheaf has surjective induced map on global sections (local lifts, kernel-valued differences, the classical correction family with triple-overlap cocycle bookkeeping, glued); 'singular' names only the genuine presheaf-level cochain objects and the sheaf-level carriers are sheafified cochain sheaves throughout; no acyclicity is claimed, no cohomology group is mentioned, and nothing identifies sheaf cohomology with singular cohomology in any degree; nothing here makes the Hodge conjecture statable"
     - source: "every finite-dimensional comodule embeds in a finite biproduct of regular comodules, and essential surjectivity plus equivalence packaging of the comparison functor at polarizable scope (Deligne-Milne framework, staged-codomain construction level)"
-      lean: "HodgePilot.matrixCoeffComodHom, HodgePilot.iSup_range_matrixCoeffComodHom_eq_top, HodgePilot.exists_mono_biproduct_regular, HodgePilot.essSurj_toComod_of_polarizable, HodgePilot.toComod_isEquivalence_of_polarizable"
+      lean: "HodgePilot.matrixCoeffComodHom, HodgePilot.iSup_range_matrixCoeffComodHom_eq_top, HodgePilot.exists_mono_biproduct_regular, HodgePilot.essSurj_toComod_of_polarizable, HodgePilot.toComod_isEquivalence, HodgePilot.toComod_isEquivalence_of_polarizable"
       module: "HodgePilot/ComodSurj.lean"
       status: "proved"
-      note: "the Stage-6 completion of the comodule comparison: matrix-coefficient comodule homomorphisms out of the tautological word comodules jointly span the coefficient coalgebra; every finite-dimensional comodule embeds in a finite biproduct of regulars (coaction coordinates; derived finite-biproduct instances); essential surjectivity at polarizable scope in existence form (preimage-SubHodge plus polarization splitting); and the packaging: for polarizable V the comparison functor exhibits the generated subcategory as equivalent to the category of finite-dimensional comodules over the CONSTRUCTED coefficient Hopf algebra - the staged codomain, not a reconstruction; no Tannaka-type or duality-type claim is made, no category-level semisimplicity is asserted, every statement carries explicit per-object polarizability hypotheses, and the Mumford-Tate name carries its definitional caveat wherever it appears; nothing here makes the Hodge conjecture statable"
+      note: "the Stage-6 completion of the comodule comparison: matrix-coefficient comodule homomorphisms out of the tautological word comodules jointly span the coefficient coalgebra; every finite-dimensional comodule embeds in a finite biproduct of regulars (coaction coordinates; derived finite-biproduct instances); essential surjectivity at polarizable scope in existence form (preimage-SubHodge plus polarization splitting); and the packaging: for polarizable V the comparison functor is an equivalence (toComod_isEquivalence, functor-level, with the Nonempty existence form kept for the device surface) of the generated subcategory with the category of finite-dimensional comodules over the CONSTRUCTED coefficient Hopf algebra - the staged codomain, not a reconstruction; the equivalence is plain Q-linear (comodules over the coalgebra underlying the constructed Hopf algebra) and the monoidal/tensor structures of the two sides are not compared; fullness and faithfulness hold unconditionally (see ComodFull) and polarizability is consumed only by essential surjectivity; no Tannaka-type or duality-type claim is made, no category-level semisimplicity is asserted, and the Mumford-Tate name carries its definitional caveat wherever it appears; nothing here makes the Hodge conjecture statable"
 
     - source: "every abelian sheaf embeds in a flasque sheaf (the Godement construction: product of skyscrapers on stalks), and injective abelian sheaves are flasque (Godement, Topologie algebrique et theorie des faisceaux, II.4.3; Hartshorne III.2)"
       lean: "HodgePilot.FlasqueEmbed.godementSheaf, HodgePilot.FlasqueEmbed.godementSheaf_isFlasque, HodgePilot.FlasqueEmbed.godementEmbedFlasque, HodgePilot.FlasqueEmbed.isFlasque_of_injective, HodgePilot.FlasqueEmbed.isFlasque_restrict"
@@ -1286,6 +1318,12 @@ alignment:
       module: "HodgePilot/CycCarrier.lean"
       status: "proved"
       note: "carrier transports for the cycle-class engine: a fully generic sheaf-category equivalence from any value-category equivalence (preserving sheafification; Mathlib-only sections, upstream-shaped), its Z-modules-vs-abelian-groups instantiation with exactness packages both ways, Ext transport and re-anchoring equivalences, the Cartier short exact sequence and its connecting class moved to the module carrier, the monoidal unit identified with the Z-constant sheaf by rfl, the named documentation Prop CartierClass.CDivSiteAgreement now PROVED (small-Zariski vs small-affine agreement of Cartier divisor groups), and the alignment receipt that the divisor-level cycle class of moved divisor data is the first Chern class of the moved divisor class at chernOneF's home carrier; NO pairing, cup product, or intersection product on any (hyper)cohomology carrier is constructed, claimed, or implied; nothing here makes the Hodge conjecture statable"
+
+    - source: "a pairing-shaped assignment on pairs of Cartier-divisor data, valued in Ext-degree 2 and landed in the F^2 step of degree-4 de Rham hypercohomology (construction level; the classical referent - the product of divisor classes under cup product - is deliberately NOT identified, cf. Fulton Ch. 19 / Voisin I Ch. 11 for what such an identification would classically mean)"
+      lean: "HodgePilot.CyclePairing.pairedClass, HodgePilot.CyclePairing.pairedClassHom, HodgePilot.CyclePairing.pairedClass_principal_left, HodgePilot.CyclePairing.pairedClass_zero_right, HodgePilot.CyclePairing.pairedClassInto, HodgePilot.CyclePairing.pairedDivClass, HodgePilot.CyclePairing.PairingLeftAdditive"
+      module: "HodgePilot/CyclePairing.lean"
+      status: "proved"
+      note: "the cycle-class track's pairing rung, definitional receipts labelled as receipts: divisor data (a map into the third object of the named Cartier sequence on the Z-module sheaf carrier - the pullback representative is canonical by ExtSplice.pbExtClass_eq) is spliced through the engine-discharged tensor-sheafify image of the pulled-back sequence (short-exactness PROVED at the unit-fibered anchor, not hypothesized) into Ext-degree 2, additive in the second slot with principal vanishing PROVED in each slot (instantiated at divisors of rational functions in both), and landed - additively in the second slot - in the F^2 step of the naive brutal-truncation filtration of degree-4 hypercohomology of the de Rham complex of Z-module sheaves on the small affine Zariski site, F^2-membership holding BY CONSTRUCTION (the chernOneF factoring pattern one degree up); this assignment is NOT claimed to be the cup product, is NOT identified with any classical intersection pairing or product structure on any cohomology theory, carries NO canonicity claim for its exhibited choices, and records first-slot additivity as the named unproved Prop PairingLeftAdditive (mini-Baer discharge route cited); nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
