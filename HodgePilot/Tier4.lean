@@ -105,6 +105,8 @@ import HodgePilot.SingularGammaRel
 import HodgePilot.CochainAcyclic
 import HodgePilot.CochainGlobal
 import HodgePilot.DescentUnconditional
+import HodgePilot.CycSplitEngine
+import HodgePilot.CycCarrier
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4009,3 +4011,81 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.DescentUnconditional.spaceDescentEquivSPoints
 #print axioms HodgePilot.DescentUnconditional.sheafHEquivOfSectionsCohomologyEquiv
 #print axioms HodgePilot.DescentUnconditional.spaceDescentZeroEquivSlc
+#print axioms HodgePilot.CycSplitEngine.monoidalPreadditive_functorCategory
+#print axioms HodgePilot.CycSplitEngine.zero_whiskerRight_presheaf
+#print axioms HodgePilot.CycSplitEngine.AZ
+#print axioms HodgePilot.CycSplitEngine.tensorSheafify
+#print axioms HodgePilot.CycSplitEngine.tensorSheafify_additive
+#print axioms HodgePilot.CycSplitEngine.tensorSheafify_obj
+#print axioms HodgePilot.CycSplitEngine.tensorSheafify_map
+#print axioms HodgePilot.CycSplitEngine.map_tensorSheafify
+#print axioms HodgePilot.CycSplitEngine.fiberTensorComponent
+#print axioms HodgePilot.CycSplitEngine.fiberTensorIso
+#print axioms HodgePilot.CycSplitEngine.sheafFiberTensorSheafifyIso
+#print axioms HodgePilot.CycSplitEngine.fiber_splitting_map_tensorSheafify
+#print axioms HodgePilot.CycSplitEngine.shortExact_of_forall_fiber_splitting
+#print axioms HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify
+#print axioms HodgePilot.CycSplitEngine.pbSES_map_tensorSheafify_shortExact
+#print axioms HodgePilot.CycSplitEngine.projective_sheafFiber_of_free
+#print axioms HodgePilot.CycSplitEngine.projective_sheafFiber_unit
+#print axioms HodgePilot.CycCarrier.sheafComposeUnitIso
+#print axioms HodgePilot.CycCarrier.sheafComposeCounitIso
+#print axioms HodgePilot.CycCarrier.sheafComposeEquiv
+#print axioms HodgePilot.CycCarrier.sheafComposeEquiv_functor
+#print axioms HodgePilot.CycCarrier.sheafComposeEquiv_inverse
+#print axioms HodgePilot.CycCarrier.sheafCompose_functor_isEquivalence
+#print axioms HodgePilot.CycCarrier.sheafCompose_inverse_isEquivalence
+#print axioms HodgePilot.CycCarrier.preservesSheafification_of_equivalence
+#print axioms HodgePilot.CycCarrier.preservesSheafification_of_equivalence_inverse
+#print axioms HodgePilot.CycCarrier.sheafCompose_additive
+#print axioms HodgePilot.CycCarrier.zModAbEquivalence
+#print axioms HodgePilot.CycCarrier.zModAbEquivalence_functor_additive
+#print axioms HodgePilot.CycCarrier.zModAbEquivalence_inverse_additive
+#print axioms HodgePilot.CycCarrier.zSheafCarrierEquiv
+#print axioms HodgePilot.CycCarrier.zSheafCarrierEquiv_functor
+#print axioms HodgePilot.CycCarrier.zSheafCarrierEquiv_inverse
+#print axioms HodgePilot.CycCarrier.zSheafCarrierEquiv_functor_obj_obj
+#print axioms HodgePilot.CycCarrier.zSheafCarrierEquiv_functor_additive
+#print axioms HodgePilot.CycCarrier.zSheafCarrierEquiv_inverse_additive
+#print axioms HodgePilot.CycCarrier.zSheafCarrierEquiv_functor_preservesFiniteLimits
+#print axioms HodgePilot.CycCarrier.zSheafCarrierEquiv_functor_preservesFiniteColimits
+#print axioms HodgePilot.CycCarrier.zSheafCarrierEquiv_inverse_preservesFiniteLimits
+#print axioms HodgePilot.CycCarrier.zSheafCarrierEquiv_inverse_preservesFiniteColimits
+#print axioms HodgePilot.CycCarrier.spliceClass_mapExactFunctor
+#print axioms HodgePilot.CycCarrier.extReanchorLeft
+#print axioms HodgePilot.CycCarrier.extReanchorLeft_apply
+#print axioms HodgePilot.CycCarrier.extReanchorRight
+#print axioms HodgePilot.CycCarrier.extReanchorRight_apply
+#print axioms HodgePilot.CycCarrier.mapExtEquiv
+#print axioms HodgePilot.CycCarrier.mapExtEquiv_apply
+#print axioms HodgePilot.CycCarrier.extTransportEquiv
+#print axioms HodgePilot.CycCarrier.extTransportEquiv_apply
+#print axioms HodgePilot.CycCarrier.extCarrierOut
+#print axioms HodgePilot.CycCarrier.unitsMod
+#print axioms HodgePilot.CycCarrier.divisorsMod
+#print axioms HodgePilot.CycCarrier.cartierSCMod
+#print axioms HodgePilot.CycCarrier.cartierSCMod_X₁
+#print axioms HodgePilot.CycCarrier.cartierSCMod_X₃
+#print axioms HodgePilot.CycCarrier.cartierSCMod_shortExact
+#print axioms HodgePilot.CycCarrier.cartierδMod
+#print axioms HodgePilot.CycCarrier.cartierδMod_eq
+#print axioms HodgePilot.CycCarrier.cdivMoveIn
+#print axioms HodgePilot.CycCarrier.cdivMoveIn_apply
+#print axioms HodgePilot.CycCarrier.cdivClass_moveIn
+#print axioms HodgePilot.CycCarrier.uliftZModuleIso
+#print axioms HodgePilot.CycCarrier.tensorUnit_eq_constantSheaf
+#print axioms HodgePilot.CycCarrier.zConstModUnitIso
+#print axioms HodgePilot.CycCarrier.uliftValueIso
+#print axioms HodgePilot.CycCarrier.carrierAnchorIso
+#print axioms HodgePilot.CycCarrier.carrierAnchorUnitIso
+#print axioms HodgePilot.CycCarrier.siteToSpaceEquiv_symm_functor_additive
+#print axioms HodgePilot.CycCarrier.siteToSpaceEquiv_symm_functor_preservesFiniteLimits
+#print axioms HodgePilot.CycCarrier.siteToSpaceEquiv_symm_functor_preservesFiniteColimits
+#print axioms HodgePilot.CycCarrier.zConstSiteAnchorIso
+#print axioms HodgePilot.CycCarrier.extSiteMove
+#print axioms HodgePilot.CycCarrier.unitsHSiteEquiv
+#print axioms HodgePilot.CycCarrier.cdivSiteEquiv
+#print axioms HodgePilot.CycCarrier.cdivSiteAgreement
+#print axioms HodgePilot.CycCarrier.cartierδAffine_eq_siteMove
+#print axioms HodgePilot.CycCarrier.cdivClass_siteMove
+#print axioms HodgePilot.CycCarrier.cdivCycleClass_siteMove

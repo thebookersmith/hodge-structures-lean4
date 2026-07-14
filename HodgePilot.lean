@@ -114,3 +114,5 @@ import HodgePilot.SingularGammaRel
 import HodgePilot.CochainAcyclic
 import HodgePilot.CochainGlobal
 import HodgePilot.DescentUnconditional
+import HodgePilot.CycSplitEngine
+import HodgePilot.CycCarrier
