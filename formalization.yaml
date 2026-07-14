@@ -820,6 +820,36 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.ProjectiveLineGraded.edgeClassGraded_ne_zero"
+    file: "HodgePilot/ProjectiveLineGraded.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProjectiveLineGraded.edgeClassH_ne_zero"
+    file: "HodgePilot/ProjectiveLineGraded.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProjectiveLineGraded.h0SectionsEquiv"
+    file: "HodgePilot/ProjectiveLineGraded.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProjectiveLineGraded.hPrimeTopEquivH"
+    file: "HodgePilot/ProjectiveLineGraded.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CalibrationDegreeFour.subsingleton_F2H4"
+    file: "HodgePilot/CalibrationDegreeFour.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CalibrationDegreeFour.dinfPairedInto_eq_zero"
+    file: "HodgePilot/CalibrationDegreeFour.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
   - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
     file: "HodgePilot/CycSplitEngine.lean"
     sorry_count: 0
@@ -908,7 +938,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3996 declarations axiom-audited in CI (standard three
+    Kernel-checked; 4135 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1408,6 +1438,18 @@ alignment:
       module: "HodgePilot/ProjectivityWitness.lean"
       status: "proved"
       note: "the named projectivity predicate the reviews asked to see definable: a scheme is projective-witnessed iff some pin-sense closed immersion into Proj of a standard graded polynomial ring over C exists, with an over-C refinement demanding structure-morphism compatibility and the implication over->bare proved; the projective line witnesses both via the identity immersion, and rfl-receipts tie the generic n=1 model to the golden path's literal p1 and structMor; NO equivalence with IsProper or any classical/pin projectivity notion is claimed or proved in either direction - the predicate is a statement-tower ingredient, not a theorem about projectivity; nothing here makes the Hodge conjecture statable"
+
+    - source: "nonvanishing of the residue-detected class in H^1 of the degree-1 de Rham sheaf on the projective line, via the Mayer-Vietoris exact sequence (the classical referent is the computation of H^1_dR(P^1) by residues, Hartshorne III.7 / Grothendieck 1966; the claim shipped here is deliberately weaker - see note)"
+      lean: "HodgePilot.ProjectiveLineGraded.edgeClassGraded, HodgePilot.ProjectiveLineGraded.edgeClassGraded_ne_zero, HodgePilot.ProjectiveLineGraded.edgeClassH, HodgePilot.ProjectiveLineGraded.edgeClassH_ne_zero, HodgePilot.ProjectiveLineGraded.nontrivial_omegaH1, HodgePilot.ProjectiveLineGraded.h0SectionsEquiv, HodgePilot.ProjectiveLineGraded.h0ToSections_natural, HodgePilot.ProjectiveLineGraded.hPrimeTopEquivH, HodgePilot.ProjectiveLineGraded.edgeRoute_restriction_eq_zero, HodgePilot.ProjectiveLineGraded.edgeRoute_dz_eq_zero, HodgePilot.ProjectiveLineGraded.GradedTruncationDetection, HodgePilot.ProjectiveLineGraded.InterferenceExclusion"
+      module: "HodgePilot/ProjectiveLineGraded.lean"
+      status: "proved"
+      note: "golden-path wave 3, the de Rham-side nonvanishing: the edge class of dz/z is nonzero in H^1 of the degree-1 de Rham sheaf of P^1 on its underlying space - in the sense of Mathlib's Sheaf.H' and, along the proven terminal-anchor re-isomorphism, of Mathlib's Sheaf.H - proved through the pinned Mayer-Vietoris exact sequence (Riou) with the ring-level two-chart residue as the detector; NO acyclicity, NO Cech machinery, and NO comparison theorem is used or claimed anywhere; the degree-0-is-sections identification for free-Yoneda-anchored sheaf cohomology (Mathlib's own TODO) is proved generically with naturality; falsifier suite: chart-restricted classes die under the connecting map in general, and the chart-extendable form dz dies under the exact route that detects dz/z (negative controls), with rfl-receipts pinning the module to TwoChartResidue's literal chart-difference and wave 1's literal glue datum; the sigma>=1-truncation bridge (GradedTruncationDetection) and the H^1(O)-interference exclusion (InterferenceExclusion) are NAMED UNPROVED Props, stated and never consumed - this theorem says nothing about F^1 H^2 membership detection until they carry proofs; nothing here makes the Hodge conjecture statable"
+
+    - source: "the degree-4 negative calibration on the projective line: the self-pairing value of the point divisor is zero (classical referent: H^4 of a curve vanishes, so any faithful degree-4 self-pairing on P^1 must vanish; requested by outside reviews 3 and 4)"
+      lean: "HodgePilot.CalibrationDegreeFour.subsingleton_DR_all, HodgePilot.CalibrationDegreeFour.isZero_deRhamSheafZ, HodgePilot.CalibrationDegreeFour.eq_zero_of_mem_filtration_two, HodgePilot.CalibrationDegreeFour.subsingleton_affineZHyperH_trunc, HodgePilot.CalibrationDegreeFour.subsingleton_F2H4, HodgePilot.CalibrationDegreeFour.dinfPairedInto_receipt, HodgePilot.CalibrationDegreeFour.dinfPairedInto_eq_zero"
+      module: "HodgePilot/CalibrationDegreeFour.lean"
+      status: "proved"
+      note: "the negative-calibration receipt the outside reviews asked for, in the strong form: the constructed F^2-of-degree-4 container (the literal codomain of wave 1's dinfPairedInto) is provably trivial, because the chart section rings of P^1 are singly generated C-algebras, so presented Kaehler p-forms vanish for all p >= 2 over every affine open (propagated by the shipped de Rham sheaf transfer lemmas, no site machinery), making the sigma>=2 brutal truncation termwise zero and F^2 the range of the zero map at every degree and anchor; hence dinfPairedInto = 0 as element and underlying class, with an rfl drift-guard pinning the subject to wave 1's literal landing; the FULL degree-4 hypercohomology group is deliberately NOT claimed trivial (that would need degree-0/1 vanishing input, out of scope); this is a statement about the CONSTRUCTED carrier, which is not claimed to be classical H^4; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
