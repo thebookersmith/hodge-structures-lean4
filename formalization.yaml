@@ -860,6 +860,21 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.CycSpliceIterate.spliceN"
+    file: "HodgePilot/CycSpliceIterate.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CycSpliceIterate.spliceNInto_mem"
+    file: "HodgePilot/CycSpliceIterate.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CycSpliceIterate.spliceTwo_eq_pairedClass"
+    file: "HodgePilot/CycSpliceIterate.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
   - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
     file: "HodgePilot/CycSplitEngine.lean"
     sorry_count: 0
@@ -948,7 +963,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 4229 declarations axiom-audited in CI (standard three
+    Kernel-checked; 4324 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1466,6 +1481,12 @@ alignment:
       module: "HodgePilot/ProjectivePlane.lean"
       status: "proved"
       note: "the p=2 calibration object: P^2 = Proj of the three-variable polynomial grading with properness (pin instance, FiniteType gate closed at three variables), integrality, and noetherianity as instances with no hypothesized binders; TWO distinct Cartier line divisors glued from the X1/X0 and X2/X0 transition data on the standard three-chart cover via the pin's native n-open sheaf gluing (the three-overlap agreement is one cocycle identity on the triple overlap), each with restriction and uniqueness receipts and its cycle class in the F^1 step of degree-2 hypercohomology BY CONSTRUCTION; and the pairing-shaped value of the two distinct lines landed in the F^2 step of degree-4 hypercohomology BY CONSTRUCTION - the honest future home of a POSITIVE product calibration (on P^1 the analogous value is proved zero; here the classical expectation is nonzero and nothing is claimed in either direction); NO nonvanishing, NO distinctness-of-classes, NO smoothness statement, NOT cup product, NOT intersection product, no canonicity; nothing here makes the Hodge conjecture statable"
+
+    - source: "an n-fold pairing-shaped assignment on tuples of Cartier-divisor data, landing in F^n of degree-2n de Rham hypercohomology for every n (construction level; the classical referent - iterated products of divisor classes, Grothendieck's construction of cycle classes by successive divisors - is deliberately NOT identified, cf. Fulton Ch. 19; route-selection for a genuine general-p cycle map is a pending project decision and this module does not presuppose it)"
+      lean: "HodgePilot.CycSpliceIterate.spliceN, HodgePilot.CycSpliceIterate.spliceNInto, HodgePilot.CycSpliceIterate.spliceNInto_mem, HodgePilot.CycSpliceIterate.spliceN_snoc_add, HodgePilot.CycSpliceIterate.spliceN_eq_zero_of_slot_divOf, HodgePilot.CycSpliceIterate.spliceOne_receipt, HodgePilot.CycSpliceIterate.spliceOne_eq_moved_cdivClass, HodgePilot.CycSpliceIterate.spliceTwo_eq_pairedClass, HodgePilot.CycSpliceIterate.spliceNInto_one_dinf, HodgePilot.CycSpliceIterate.DivisorPresentation, HodgePilot.CycSpliceIterate.CycBettiTransport"
+      module: "HodgePilot/CycSpliceIterate.lean"
+      status: "proved"
+      note: "the pairing track's n-fold rung: spliceN on (n+1)-tuples of divisor data by explicit recursion, additive in the final slot, with principal-vanishing receipts in EVERY slot (factors-through-K^* and divisor-of-rational-function forms), landed in the F^n step of degree-2n hypercohomology BY CONSTRUCTION via a generic truncation bridge and a closedness-carrying dlog-wedge tower; normalization receipts: the 1-tuple is the shipped p=1 first-Chern composite and the 2-tuple is DEFINITIONALLY the shipped pairing-shaped assignment (rfl), with the projective-line evaluation at the point divisor equal to wave 1's landed value (theorem, one propositional joint); the exactly-two gaps separating this from a cycle class map are NAMED UNPROVED Props with citations and explicit may-fail warnings - DivisorPresentation (moving-lemma-shaped) and CycBettiTransport (comparison-shaped) - stated and never consumed; NOT the cup product, NOT any intersection product, NOT a cycle class map on the Chow group, no canonicity, and the statement tower's Betti-valued cyc parameter is NOT produced; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
