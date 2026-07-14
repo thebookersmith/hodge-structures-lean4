@@ -120,6 +120,7 @@ import HodgePilot.ProjectivePlane
 import HodgePilot.CycSpliceIterate
 import HodgePilot.StatementScope
 import HodgePilot.ProjectiveLineDetection
+import HodgePilot.PredicateAcceptance
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4728,3 +4729,64 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.ProjectiveLineDetection.GradedEdgeIdentification
 #print axioms HodgePilot.ProjectiveLineDetection.truncationBridge_dinfCycleClassTrunc_ne_zero_of_identification
 #print axioms HodgePilot.ProjectiveLineDetection.dinfCycleClassTrunc_ne_zero_of_identification
+#print axioms HodgePilot.PredicateAcceptance.range_val_subset
+#print axioms HodgePilot.PredicateAcceptance.range_probe
+#print axioms HodgePilot.PredicateAcceptance.anP1
+#print axioms HodgePilot.PredicateAcceptance.JAn
+#print axioms HodgePilot.PredicateAcceptance.FqAn
+#print axioms HodgePilot.PredicateAcceptance.V0
+#print axioms HodgePilot.PredicateAcceptance.V1
+#print axioms HodgePilot.PredicateAcceptance.V0_sup_V1
+#print axioms HodgePilot.PredicateAcceptance.awayι_overlap_structMor
+#print axioms HodgePilot.PredicateAcceptance.overlapChart
+#print axioms HodgePilot.PredicateAcceptance.prb
+#print axioms HodgePilot.PredicateAcceptance.prb_isOpenEmbedding
+#print axioms HodgePilot.PredicateAcceptance.prb_injective
+#print axioms HodgePilot.PredicateAcceptance.range_prb
+#print axioms HodgePilot.PredicateAcceptance.evCoord
+#print axioms HodgePilot.PredicateAcceptance.continuous_evCoord
+#print axioms HodgePilot.PredicateAcceptance.evCoord_ne_zero
+#print axioms HodgePilot.PredicateAcceptance.slit0
+#print axioms HodgePilot.PredicateAcceptance.slit1
+#print axioms HodgePilot.PredicateAcceptance.upperSet
+#print axioms HodgePilot.PredicateAcceptance.lowerSet
+#print axioms HodgePilot.PredicateAcceptance.isOpen_slit0
+#print axioms HodgePilot.PredicateAcceptance.isOpen_slit1
+#print axioms HodgePilot.PredicateAcceptance.isOpen_upperSet
+#print axioms HodgePilot.PredicateAcceptance.isOpen_lowerSet
+#print axioms HodgePilot.PredicateAcceptance.mem_slit_union
+#print axioms HodgePilot.PredicateAcceptance.slit_inter
+#print axioms HodgePilot.PredicateAcceptance.upper_inter_lower
+#print axioms HodgePilot.PredicateAcceptance.W0
+#print axioms HodgePilot.PredicateAcceptance.W1
+#print axioms HodgePilot.PredicateAcceptance.AUp
+#print axioms HodgePilot.PredicateAcceptance.BLo
+#print axioms HodgePilot.PredicateAcceptance.W0_sup_W1
+#print axioms HodgePilot.PredicateAcceptance.W0_inf_W1
+#print axioms HodgePilot.PredicateAcceptance.AUp_inf_BLo
+#print axioms HodgePilot.PredicateAcceptance.constOne
+#print axioms HodgePilot.PredicateAcceptance.mixLeft
+#print axioms HodgePilot.PredicateAcceptance.mixRight
+#print axioms HodgePilot.PredicateAcceptance.mix_overlap
+#print axioms HodgePilot.PredicateAcceptance.mixGlued
+#print axioms HodgePilot.PredicateAcceptance.mixSquare_X₄
+#print axioms HodgePilot.PredicateAcceptance.mixGlued_restrict_left
+#print axioms HodgePilot.PredicateAcceptance.mixGlued_restrict_right
+#print axioms HodgePilot.PredicateAcceptance.mixSection
+#print axioms HodgePilot.PredicateAcceptance.mixH0
+#print axioms HodgePilot.PredicateAcceptance.edgeOneRaw
+#print axioms HodgePilot.PredicateAcceptance.slitSquare_X₄
+#print axioms HodgePilot.PredicateAcceptance.edgeOne
+#print axioms HodgePilot.PredicateAcceptance.edgeTwoRaw
+#print axioms HodgePilot.PredicateAcceptance.chartSquare_X₄
+#print axioms HodgePilot.PredicateAcceptance.edgeTwo
+#print axioms HodgePilot.PredicateAcceptance.bettiEdgeClass
+#print axioms HodgePilot.PredicateAcceptance.BettiEdgeNonvanishing
+#print axioms HodgePilot.PredicateAcceptance.dinfCycleClassSpace
+#print axioms HodgePilot.PredicateAcceptance.dinfCycleClassSpace_receipt
+#print axioms HodgePilot.PredicateAcceptance.DinfSpaceFiltration
+#print axioms HodgePilot.PredicateAcceptance.DinfJunctionEvaluation
+#print axioms HodgePilot.PredicateAcceptance.isHodgeClassProper_bettiEdge_of_receipts
+#print axioms HodgePilot.PredicateAcceptance.isHodgeClassProper_bettiEdge_iff
+#print axioms HodgePilot.PredicateAcceptance.edgeRoute_restriction_eq_zero
+#print axioms HodgePilot.PredicateAcceptance.edgeRoute_constOne_eq_zero

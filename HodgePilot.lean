@@ -129,3 +129,4 @@ import HodgePilot.ProjectivePlane
 import HodgePilot.CycSpliceIterate
 import HodgePilot.StatementScope
 import HodgePilot.ProjectiveLineDetection
+import HodgePilot.PredicateAcceptance
