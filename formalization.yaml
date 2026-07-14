@@ -769,37 +769,37 @@ status:
     file: "HodgePilot/CalibrationZero.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.ProjectiveLine.dinfCycleClass"
     file: "HodgePilot/ProjectiveLine.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.ProjectiveLine.dinfPairedInto"
     file: "HodgePilot/ProjectiveLine.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.TwoChartResidue.edgeClass_ne_zero"
     file: "HodgePilot/TwoChartResidue.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.ProjectiveLineUnits.awayXZeroPolyEquiv"
     file: "HodgePilot/ProjectiveLineUnits.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.ProjectiveLineUnits.dinfClass_ne_zero"
     file: "HodgePilot/ProjectiveLineUnits.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.ProjectiveLineUnits.cdivClass_divOf_zElt"
     file: "HodgePilot/ProjectiveLineUnits.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
     file: "HodgePilot/CycSplitEngine.lean"
     sorry_count: 0
