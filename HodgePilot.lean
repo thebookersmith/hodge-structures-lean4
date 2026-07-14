@@ -130,3 +130,6 @@ import HodgePilot.CycSpliceIterate
 import HodgePilot.StatementScope
 import HodgePilot.ProjectiveLineDetection
 import HodgePilot.PredicateAcceptance
+import HodgePilot.AcceptanceReceipts
+import HodgePilot.AffineVanishing
+import HodgePilot.GradedEdgeProof

@@ -121,6 +121,9 @@ import HodgePilot.CycSpliceIterate
 import HodgePilot.StatementScope
 import HodgePilot.ProjectiveLineDetection
 import HodgePilot.PredicateAcceptance
+import HodgePilot.AcceptanceReceipts
+import HodgePilot.AffineVanishing
+import HodgePilot.GradedEdgeProof
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4790,3 +4793,92 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.PredicateAcceptance.isHodgeClassProper_bettiEdge_iff
 #print axioms HodgePilot.PredicateAcceptance.edgeRoute_restriction_eq_zero
 #print axioms HodgePilot.PredicateAcceptance.edgeRoute_constOne_eq_zero
+#print axioms HodgePilot.AcceptanceReceipts.homAddEquivOfIsos_naturality
+#print axioms HodgePilot.AcceptanceReceipts.hyperHCongr_naturality
+#print axioms HodgePilot.AcceptanceReceipts.hodgeFiltration_congr
+#print axioms HodgePilot.AcceptanceReceipts.hyperHEquiv_apply_eq_hyperHMapOf
+#print axioms HodgePilot.AcceptanceReceipts.spaceTruncTransport
+#print axioms HodgePilot.AcceptanceReceipts.spaceTruncTransport_ι
+#print axioms HodgePilot.AcceptanceReceipts.hyperHdRSpaceEquiv_mem_spaceFiltration
+#print axioms HodgePilot.AcceptanceReceipts.hyperHdRSpaceEquiv_mem_dRSpaceFiltrationC
+#print axioms HodgePilot.AcceptanceReceipts.dinfSpaceFiltration
+#print axioms HodgePilot.AcceptanceReceipts.dinfCycleClassSpaceTrunc
+#print axioms HodgePilot.AcceptanceReceipts.dinfCycleClassSpaceTrunc_ι
+#print axioms HodgePilot.AcceptanceReceipts.dinfSpaceFiltration_witnessed
+#print axioms HodgePilot.AcceptanceReceipts.deRhamJunction_dinfCycleClassSpace_factors
+#print axioms HodgePilot.AcceptanceReceipts.isHodgeClassProper_bettiEdge_of_junctionEvaluation
+#print axioms HodgePilot.AffineVanishing.freeYonedaHomOfSection_comp
+#print axioms HodgePilot.AffineVanishing.exists_lift_of_app_surjective
+#print axioms HodgePilot.AffineVanishing.subsingleton_ext_one_of_app_surjective
+#print axioms HodgePilot.AffineVanishing.structO
+#print axioms HodgePilot.AffineVanishing.structO_receipt
+#print axioms HodgePilot.AffineVanishing.unitRestrictionIsoZero
+#print axioms HodgePilot.AffineVanishing.secComparisonZero
+#print axioms HodgePilot.AffineVanishing.secComparisonZero_app_site
+#print axioms HodgePilot.AffineVanishing.isIso_secComparisonZero_app
+#print axioms HodgePilot.AffineVanishing.secInvZero
+#print axioms HodgePilot.AffineVanishing.secInvZero_secComparisonZero
+#print axioms HodgePilot.AffineVanishing.secComparisonZero_secInvZero
+#print axioms HodgePilot.AffineVanishing.oToRing
+#print axioms HodgePilot.AffineVanishing.ringToO
+#print axioms HodgePilot.AffineVanishing.oToRing_ringToO
+#print axioms HodgePilot.AffineVanishing.ringToO_oToRing
+#print axioms HodgePilot.AffineVanishing.oToRing_sub
+#print axioms HodgePilot.AffineVanishing.oToRing_add
+#print axioms HodgePilot.AffineVanishing.ringToO_sub
+#print axioms HodgePilot.AffineVanishing.drZeroEquiv_map_res
+#print axioms HodgePilot.AffineVanishing.oToRing_natural
+#print axioms HodgePilot.AffineVanishing.app_injective_of_mono
+#print axioms HodgePilot.AffineVanishing.rmap
+#print axioms HodgePilot.AffineVanishing.rmap_rmap
+#print axioms HodgePilot.AffineVanishing.exists_rep
+#print axioms HodgePilot.AffineVanishing.exists_clear
+#print axioms HodgePilot.AffineVanishing.isUnit_rmap_self
+#print axioms HodgePilot.AffineVanishing.exists_unit_combination
+#print axioms HodgePilot.AffineVanishing.cech_correction
+#print axioms HodgePilot.AffineVanishing.smap_smap
+#print axioms HodgePilot.AffineVanishing.exists_basicOpen_lift
+#print axioms HodgePilot.AffineVanishing.isSectionsSurjectiveKernel_affine
+#print axioms HodgePilot.AffineVanishing.subsingleton_hPrimeOne_affine
+#print axioms HodgePilot.AffineVanishing.subsingleton_hPrimeOne_U0
+#print axioms HodgePilot.AffineVanishing.subsingleton_hPrimeOne_U1
+#print axioms HodgePilot.GradedEdgeProof.freeYonedaHomOfSection_comp
+#print axioms HodgePilot.GradedEdgeProof.sheafHomOfSection_comp
+#print axioms HodgePilot.GradedEdgeProof.sheafHomOfSection_zero
+#print axioms HodgePilot.GradedEdgeProof.freeYonedaSheafMap_comp_sheafHomOfSection
+#print axioms HodgePilot.GradedEdgeProof.freeYonedaSheafMap_id
+#print axioms HodgePilot.GradedEdgeProof.freeYonedaSheafMap_eqToHom
+#print axioms HodgePilot.GradedEdgeProof.uliftZMultiplesAddEquiv_up_one
+#print axioms HodgePilot.GradedEdgeProof.hEquiv₀_mk₀_anchor
+#print axioms HodgePilot.GradedEdgeProof.hEquiv₀_symm_eq
+#print axioms HodgePilot.GradedEdgeProof.tauOne
+#print axioms HodgePilot.GradedEdgeProof.tauTwo
+#print axioms HodgePilot.GradedEdgeProof.tauThree
+#print axioms HodgePilot.GradedEdgeProof.zSectionK_res_f₁₂
+#print axioms HodgePilot.GradedEdgeProof.unitsToK_overlapUnitAb
+#print axioms HodgePilot.GradedEdgeProof.tau_comm₁₂
+#print axioms HodgePilot.GradedEdgeProof.tau_comm₂₃
+#print axioms HodgePilot.GradedEdgeProof.mvToCartier
+#print axioms HodgePilot.GradedEdgeProof.mv_extClass_natural
+#print axioms HodgePilot.GradedEdgeProof.mvδ_apply
+#print axioms HodgePilot.GradedEdgeProof.dinf_eq_mk₀
+#print axioms HodgePilot.GradedEdgeProof.freeYonedaSheafMap_sup
+#print axioms HodgePilot.GradedEdgeProof.dlogSpace
+#print axioms HodgePilot.GradedEdgeProof.dlogSpace_hom
+#print axioms HodgePilot.GradedEdgeProof.dlogSheaf_unit_eq
+#print axioms HodgePilot.GradedEdgeProof.functor_map_dlogSheaf
+#print axioms HodgePilot.GradedEdgeProof.counitInv_dlogSpace
+#print axioms HodgePilot.GradedEdgeProof.cartierCounit
+#print axioms HodgePilot.GradedEdgeProof.cartierδ_roundTrip
+#print axioms HodgePilot.GradedEdgeProof.anchor_legs
+#print axioms HodgePilot.GradedEdgeProof.omegaSiteToSpace_apply
+#print axioms HodgePilot.GradedEdgeProof.unitsHSiteEquiv_apply
+#print axioms HodgePilot.GradedEdgeProof.bridge_collapse
+#print axioms HodgePilot.GradedEdgeProof.tauOne_dlogSpace
+#print axioms HodgePilot.GradedEdgeProof.omegaH_receipt
+#print axioms HodgePilot.GradedEdgeProof.edgeClassH_expand
+#print axioms HodgePilot.GradedEdgeProof.truncationBridge_dinfCycleClassTrunc_eq_edgeClassH
+#print axioms HodgePilot.GradedEdgeProof.gradedEdgeIdentification
+#print axioms HodgePilot.GradedEdgeProof.gradedEdgeIdentification_receipt
+#print axioms HodgePilot.GradedEdgeProof.dinfCycleClassTrunc_ne_zero
+#print axioms HodgePilot.GradedEdgeProof.truncationBridge_dinfCycleClassTrunc_ne_zero
