@@ -389,7 +389,7 @@ certificate that the project proves exactly what these pure-Mathlib statements
 say. If it did not, `Solution` would fail to build.
 
 The extension pair `ChallengeExt.lean` / `SolutionExt.lean` (paired by
-[`comparator_ext.json`](comparator_ext.json)) does the same for twenty-four
+[`comparator_ext.json`](comparator_ext.json)) does the same for thirty
 headline flags that have no pure-Mathlib spelling — the c₁ map into F¹, the
 manifold theorems (affine and all-smooth-scheme), the one-variable resolution,
 the junction shapes with their named-hypothesis inputs carried as explicit
@@ -412,9 +412,28 @@ the Cartier divisor groups, the divisor cycle-class site-move receipt at the
 first-Chern-class carrier, the pairing-shaped assignment on divisor data with
 principal vanishing in both slots (not claimed to be the cup product, not
 identified with any classical intersection pairing, no canonicity claimed),
-unconditional fullness of the comparison functor, and the functor-level
+unconditional fullness of the comparison functor, the functor-level
 comodule equivalence at polarizable scope (plain ℚ-linear; the
-monoidal/tensor structures of the two sides are not compared). These statements
+monoidal/tensor structures of the two sides are not compared), the
+point-divisor cycle class of the projective line in F¹ of its degree-2
+algebraic de Rham hypercohomology (membership **by construction** — the
+codomain of the shipped map is the filtration step; not claimed nonzero; no
+Picard identification), its degree-4 self-pairing value in F² (membership by
+construction; not the cup product, not identified with any classical
+intersection pairing, no canonicity claimed; not claimed nonzero —
+classically the genuine degree-4 cohomology of a curve vanishes, and no
+degree-4 nonvanishing will ever be attempted on ℙ¹), the deliberately-trivial
+zero-acceptance calibration receipt (entitled exactly as "the zero class is
+accepted" and no more), the ring-level two-chart residue nonvanishing (three
+named rings only — no scheme, no sheaf, no site, no cohomology group), the
+chart isomorphism of the projective line's standard chart ring onto a
+one-variable polynomial ring (a ℂ-algebra isomorphism; no smoothness
+statement of any kind), and the nonvanishing of the point-divisor class — a
+nonzero class in `H¹(X, O^*)` in the sense of Mathlib's `Sheaf.H` (no Picard
+group constructed, no degree homomorphism, no comparison with any other
+presentation of `H¹`) — packaged with its negative control (the principal
+divisor class of the same coordinate function IS zero) and its
+`rfl` statement-drift guards. These statements
 reference project-constructed carriers, so, unlike `Challenge.lean`, the
 extension imports `HodgePilot`: the certified claim is "the shipped declaration
 inhabits this stated type" (existence flags in `Nonempty` form), which is the

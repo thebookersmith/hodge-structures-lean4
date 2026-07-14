@@ -11,14 +11,22 @@ instance, the neutral-Tannakian ingredient list at weight 0, the categorical
 splitting, the Chow group's defining relation, the algebraic de Rham `H⁰`
 computations, E1-fullness of the comparison functor at polarizable words,
 the certified marriage, the proper-scope marriage, and the staged comodule
-equivalence at polarizable objects), and the flags N–U (the metrizable-scope
+equivalence at polarizable objects), the flags N–U (the metrizable-scope
 acyclicity of the sheafified cochain sheaves, the degreewise
 sections-versus-cochains identification at paracompact scope, the
 unconditional space-level descent equivalence, the proven site agreement of
 the Cartier divisor groups, the divisor cycle-class site-move receipt, the
 pairing-shaped assignment on divisor data with principal vanishing in both
 slots, unconditional fullness of the comparison functor, and the
-functor-level comodule equivalence at polarizable scope). Statements here
+functor-level comodule equivalence at polarizable scope), and the flags
+V–Z2 (the ℙ¹ golden-path headliners: the point-divisor cycle class of
+the projective line in `F¹` with membership by construction, its degree-4
+self-pairing value in `F²` with membership by construction, the
+deliberately-trivial zero-acceptance calibration receipt, the ring-level
+two-chart residue nonvanishing, the chart isomorphism of the standard
+chart ring, and the nonvanishing of the point-divisor class in
+`H^1(X, O^*)` in the sense of Mathlib's `Sheaf.H`, with its falsifier
+suite). Statements here
 carry `sorry`;
 `SolutionExt.lean` states the identical theorems witnessed by the shipped
 declarations; `comparator_ext.json` pairs them.
@@ -36,7 +44,11 @@ analytic/algebraic de Rham complexes, the junction template, the category
 `HodgeStructCat`, the cycle/Chow tower, the Hodge-class predicates, the
 comparison functor `toComod`, the sheafified cochain complex and its
 global-sections layer, the constant `ℚ`-sheaf carrier, the Cartier divisor
-groups on their two sites, and the ℤ-module pairing carriers).  None of
+groups on their two sites, the ℤ-module pairing carriers, the
+projective-line object `p1` with its divisor datum and classes, the chart
+rings `HomogeneousLocalization.Away`, the presented Kähler-form modules of
+the two-chart triple, and the smooth-proper Hodge-class predicate at the
+zero class).  None of
 these has a pure-Mathlib spelling —
 they are precisely the project's new-to-the-ecosystem content.  So, unlike
 the pure-Mathlib challenges, these challenge statements **must import
@@ -58,7 +70,7 @@ the modules do.
 
 **Integration status.**  Every flag statement below references a declaration
 shipped and imported by the `HodgePilot` root, per `formalization.yaml` and
-the full-build axiom witness `audit/axiom_audit_full_build_2026-07-14_3817.log`,
+the full-build axiom witness `audit/axiom_audit_full_build_2026-07-14_3974.log`,
 in which each referenced declaration appears with the standard axiom
 footprint.
 -/
@@ -66,7 +78,7 @@ footprint.
 noncomputable section
 
 open CategoryTheory MonoidalCategory Limits AlgebraicGeometry TopologicalSpace
-  Opposite
+  Opposite HomogeneousLocalization
 open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.DeRhamSheaf HodgePilot.Hyper HodgePilot.StalkDetect HodgePilot.Junction
   HodgePilot.DLog HodgePilot.CycleClassOne HodgePilot.ChartsSmoothAffine
@@ -77,10 +89,14 @@ open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.SingularResolution HodgePilot.CochainAcyclic HodgePilot.CochainGlobal
   HodgePilot.AcyclicDescent HodgePilot.DescentUnconditional
   HodgePilot.CartierClass HodgePilot.CycCarrier HodgePilot.CyclePairing
+  HodgePilot.ProjectiveLine HodgePilot.ProjectiveLineUnits
+  HodgePilot.CalibrationZero HodgePilot.TwoChartResidue
 open scoped Manifold ContDiff
 
 set_option maxHeartbeats 1000000
 set_option synthInstance.maxHeartbeats 1000000
+
+attribute [local instance] MvPolynomial.gradedAlgebra
 
 universe u v
 
@@ -910,6 +926,230 @@ ceilings:
 * nothing here makes the Hodge conjecture statable. -/
 theorem comod_isEquivalence_at_polarizable (V : HodgeStructCat.{0} 0)
     (hV : V.Polarizable) : (toComod V).IsEquivalence :=
+  sorry
+
+/-! ## Flag V — the point-divisor cycle class of the projective line in `F¹`
+(`ProjectiveLine.lean`)
+
+Source: `HodgePilot.ProjectiveLine.dinfCycleClass` with its membership
+receipt `HodgePilot.ProjectiveLine.dinfCycleClass_mem` (golden-path wave 1).
+-/
+
+/-- **Challenge V** (the point-divisor cycle class of ℙ¹, in `F¹` of the
+degree-2 de Rham hypercohomology, membership by construction). For
+`p1 = Proj ℂ[X₀, X₁]` (the pin's only ℙⁿ-shaped object) and the
+point-divisor datum `dinf` glued via the pin's Mayer–Vietoris sheaf
+condition, the divisor-level cycle class `dinfCycleClass` — the shipped
+`cdivCycleClassC` at the structure morphism, evaluated at the moved datum
+`dinfAffine` — lies in the first step of the naive Hodge filtration of the
+degree-2 algebraic de Rham hypercohomology of `p1`.
+
+WHAT IS CLAIMED: exactly this membership, and it holds **by construction**
+— the codomain of the shipped map is the filtration step
+(`CartierClass.cdivCycleClass_mem`); this is a definitional receipt, not a
+computation.  WHAT IS NOT CLAIMED, each calibration copied verbatim in
+substance from `ProjectiveLine.lean`'s own claim-discipline section:
+* `dinfCycleClass` is **not claimed to be nonzero** — for all this
+  statement says, it could be zero (the nonvanishing of Flag Z2 lives on
+  the `H¹(X, O^*)` carrier and is NOT transported along the cycle-class
+  map here);
+* classically the glued datum presents the divisor of a point; **no such
+  identification is stated**: no Weil divisor is attached to it
+  (`CartierClass.CartierWeilComparison` remains an unproved named `Prop`),
+  no order of vanishing is computed, and `dinf` itself is not claimed to
+  be nonzero;
+* the target filtration is the **naive** (brutal-truncation) filtration;
+  **no degeneration, no Hodge decomposition, and no comparison theorem
+  with any other cohomology theory** is formalized, claimed, or implied;
+* `H¹(X, O^*)` is *classically* the Picard group, but **no Picard group is
+  constructed and no such identification is claimed**;
+* nothing here makes the Hodge conjecture statable. -/
+theorem dinfCycleClass_mem_F1 :
+    (dinfCycleClass : hyperHdR (cRingHom ProjectiveLine.structMor) 2) ∈
+      hodgeFiltrationDR (cRingHom ProjectiveLine.structMor) 1 2 :=
+  sorry
+
+/-! ## Flag W — the degree-4 self-pairing value of the point divisor in `F²`
+(`ProjectiveLine.lean`)
+
+Source: `HodgePilot.ProjectiveLine.dinfPairedInto` with its membership
+receipt `HodgePilot.ProjectiveLine.dinfPairedInto_mem` (golden-path wave 1;
+the pairing consumed is Flag S's, whose ceilings all apply).
+-/
+
+/-- **Challenge W** (the landed self-pairing of the point divisor of ℙ¹, in
+`F²` of the degree-4 hypercohomology, membership by construction). The
+shipped `pairedClassInto` at the structure morphism of `p1`, evaluated at
+the divisor data of `dinf` in both slots (two copies of the same
+point-divisor datum), lies in the second step of the naive filtration of
+the degree-4 hypercohomology carrier.
+
+WHAT IS CLAIMED: exactly this membership, and it holds **by construction**
+— the codomain of the shipped landing is the filtration subtype
+(`CyclePairing.pairedIntoFull_mem`); a definitional receipt, not a
+computation.  WHAT IS NOT CLAIMED, each calibration load-bearing, copied
+from `ProjectiveLine.lean` and `CyclePairing.lean` and extended by the
+project's standing negative-calibration discipline:
+* the pairing evaluated here is the constructed pairing-shaped assignment
+  of Flag S, with every one of its ceilings: it is **NOT the cup
+  product**, it is **NOT identified with any classical intersection
+  pairing**, and **no canonicity is claimed** for the exhibited choices;
+* `dinfPairedInto` is **not claimed to be nonzero** — and, beyond the
+  usual silence, the project records the opposite expectation: for the
+  genuine degree-4 cohomology group of a curve the classical expectation
+  for this self-pairing value is ZERO (classically `H⁴` of a curve
+  vanishes), so **no degree-4 nonvanishing will ever be attempted on ℙ¹
+  in this development** — this membership is a landing receipt for the
+  pairing machinery, not a step toward a degree-4 nonvanishing;
+* the filtration is the **naive** (brutal-truncation) filtration; no
+  degeneration, no Hodge decomposition, and no comparison theorem with
+  any other cohomology theory is formalized, claimed, or implied;
+* nothing here makes the Hodge conjecture statable. -/
+theorem dinfPairedInto_mem_F2 :
+    (dinfPairedInto : affineZHyperH p1 (pairAnchorAffine p1)
+        (reindexZ (deRhamSheafZComplexN (cRingHom ProjectiveLine.structMor))) 4) ∈
+      affineZHodgeFiltration p1 (pairAnchorAffine p1)
+        (reindexZ (deRhamSheafZComplexN (cRingHom ProjectiveLine.structMor))) 2 4 :=
+  sorry
+
+/-! ## Flag X — the zero class is accepted (`CalibrationZero.lean`)
+
+Source: `HodgePilot.CalibrationZero.isHodgeClassProper_zero` (the first
+nonvacuity calibration receipt, outside-review guard N5).
+-/
+
+/-- **Challenge X** (the zero class is accepted — deliberately trivial).
+For every ℂ-scheme with smooth-proper structure morphism, every relative
+dimension `d` and every `p`, the zero Betti class satisfies the
+Hodge-class predicate at smooth-proper scope:
+`HodgeFlagProper.IsHodgeClassProper g d p 0`.
+
+**Deliberately trivial**, and entitled exactly as such, verbatim from
+`CalibrationZero.lean`: the images of `0` under the predicate's maps are
+`0`, and `0` lies in every subgroup image.  This flag entitles exactly the
+sentence "the zero class is accepted" and no more: it says nothing about
+any nonzero class, it does not calibrate the predicate's extension beyond
+nonemptiness of the accepted set, and it proves no nonvanishing of any
+class in any carrier.  It is the first nonvacuity calibration receipt of
+the golden-path campaign, certified here so the device records the
+calibration ladder's rungs at their honest heights.  Nothing here makes
+the Hodge conjecture statable. -/
+theorem isHodgeClassProper_zero_accepted {X : Scheme.{0}}
+    (g : X ⟶ Spec (CommRingCat.of ℂ)) (d : ℕ) [SmoothOfRelativeDimension d g]
+    [AlgebraicGeometry.IsProper g] (p : ℕ) :
+    IsHodgeClassProper g d p 0 :=
+  sorry
+
+/-! ## Flag Y — the two-chart residue nonvanishing, at ring level
+(`TwoChartResidue.lean`)
+
+Source: `HodgePilot.TwoChartResidue.edgeClass_ne_zero` (ℙ¹ golden-path W3
+Step 1, ring level).
+-/
+
+/-- **Challenge Y** (the ring-level two-chart residue nonvanishing). Over
+every nontrivial commutative base ring `A`, the class of `dz/z` in the
+cokernel of the two-chart difference map on presented degree-1 Kähler
+forms is nonzero — the residue functional (the `T⁰`-coefficient of the
+Euler lift, keyed so `dz/z` has residue `1`) kills every form extending to
+either chart.
+
+WHAT IS CLAIMED: exactly this nonvanishing of a cokernel class.  WHAT IS
+NOT CLAIMED, copied verbatim in substance from `TwoChartResidue.lean`'s
+own what-it-is-not section — everything lives on exactly **three named
+rings**: the two chart polynomial rings `A[X]` (coordinates `z` and `w`)
+and the overlap Laurent ring `A[T;T⁻¹]`:
+* **no scheme, no ℙ¹ object, no sheaf, no site, no hypercohomology, and
+  no Mayer–Vietoris statement of any kind is constructed, stated, or
+  claimed** — the three rings are *classically* the two affine chart
+  coordinate rings of the projective line and their overlap, and the
+  difference map is *classically* the degree-1 edge of a two-chart
+  Mayer–Vietoris comparison, but those readings are citations, not
+  content;
+* the nonvanishing is about the cokernel of an explicit `A`-linear map
+  between presented modules of 1-forms; **no nonvanishing of any
+  cohomology group is claimed** and no cohomology group is constructed;
+* this is exactly the ring-level input a future graded-level rung would
+  consume; that rung does not exist in this development;
+* no comparison with any other cohomology theory is stated or implied;
+  nothing here makes the Hodge conjecture statable. -/
+theorem two_chart_edgeClass_ne_zero (A : Type u) [CommRing A] [Nontrivial A] :
+    edgeClass A ≠ 0 :=
+  sorry
+
+/-! ## Flag Z1 — the chart ring of the projective line is a polynomial ring
+(`ProjectiveLineUnits.lean`)
+
+Source: `HodgePilot.ProjectiveLineUnits.awayXZeroPolyEquiv` (golden-path
+wave 2, Part 1 headline — G1e).
+-/
+
+/-- **Challenge Z1** (the chart isomorphism). The chart ring
+`(ℂ[X₀,X₁]_{X₀})₀` of the standard chart `D₊(X₀)` of the projective
+line — the pin's `HomogeneousLocalization.Away` at `X₀` — is `ℂ`-algebra
+isomorphic to the polynomial ring in one variable over `ℂ`.
+
+WHAT IS CLAIMED: exactly the existence (in `Nonempty` form) of this
+isomorphism of `ℂ`-algebras, at the single grade-zero `ℂ`-structure of
+`ProjectiveLineUnits.instAlgebraAwayC` (the variable corresponds to the
+coordinate fraction `X₁/X₀`, an exhibited choice — **no canonicity is
+claimed** for it).  WHAT IS NOT CLAIMED, copied from
+`ProjectiveLineUnits.lean`'s own claim-discipline section: this is an
+exhibited isomorphism of `ℂ`-algebras of the named chart ring and nothing
+more — **no smoothness statement of any kind is made** in the source
+module or certified here; nothing here makes the Hodge conjecture
+statable. -/
+theorem awayXZeroPolyEquiv_exists :
+    Nonempty (Away (MvPolynomial.homogeneousSubmodule (Fin 2) ℂ) (MvPolynomial.X 0)
+      ≃ₐ[ℂ] MvPolynomial (Fin 1) ℂ) :=
+  sorry
+
+/-! ## Flag Z2 — the nonvanishing of the point-divisor class, with its
+falsifier suite (`ProjectiveLineUnits.lean`)
+
+Sources: `HodgePilot.ProjectiveLineUnits.dinfClass_ne_zero` (THE
+nonvanishing, golden-path wave 2), with the negative control
+`HodgePilot.ProjectiveLineUnits.cdivClass_divOf_zElt` and the
+statement-drift guards `HodgePilot.ProjectiveLineUnits.dinf_receipt` /
+`HodgePilot.ProjectiveLineUnits.dinfClass_receipt` as conjoined witnesses
+(Flag S's multiple-witness shape).
+-/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge Z2** (the nonvanishing of the point-divisor class, with
+its falsifier suite). For the projective line `p1`, conjointly:
+* **the nonvanishing**: the class `dinfClass` of the point-divisor datum
+  `dinf` is nonzero — the entitlement, verbatim from
+  `ProjectiveLineUnits.lean`: **a nonzero class in `H^1(X, O^*)` in the
+  sense of Mathlib's `Sheaf.H`**, for `X` the projective line;
+* **the negative control**: the divisor class of the SAME coordinate
+  function `zeltK` (as a principal divisor) IS zero — a proof scheme that
+  secretly proved "every class is nonzero" would collide with this
+  conjunct;
+* **the statement-drift guards**: the subject `dinf` is wave 1's literal
+  Mayer–Vietoris glue datum, and `dinfClass` is wave 1's literal divisor
+  class — both definitionally (`rfl`-receipts in the source), so the
+  nonvanishing cannot silently drift to a different object.
+
+WHAT IS CLAIMED: exactly the conjunction above.  WHAT IS NOT CLAIMED, each
+calibration load-bearing and copied verbatim in substance from
+`ProjectiveLineUnits.lean`'s own claim-discipline section:
+* `H^1(X, O^*)` is *classically* the Picard group; **no Picard group is
+  constructed and no such identification is claimed**;
+* **no degree homomorphism is constructed**; no comparison with any other
+  cohomology theory — or any other presentation of `H^1` — is stated,
+  implied, or approached;
+* no Weil divisor, order of vanishing, or valuation appears anywhere (the
+  route is valuation-free: non-principality through section-level
+  extraction and the chart isomorphism of Flag Z1);
+* nothing here makes the Hodge conjecture statable. -/
+theorem dinfClass_ne_zero_with_falsifiers :
+    dinfClass ≠ 0 ∧
+    cdivClass p1 (divOf p1 zeltK) = 0 ∧
+    dinf = (cdivSectionsEquiv p1).symm
+      ((divisorsAb p1).obj.map (homOfLE U0_sup_U1.ge).op
+        (dinfGlued : (divisorsAb p1).obj.obj (op (U0 ⊔ U1)))) ∧
+    dinfClass = cdivClass p1 dinf :=
   sorry
 
 end ChallengeExt

@@ -18,7 +18,7 @@ declaration itself.  Each witness below is a one-liner naming the source.
 noncomputable section
 
 open CategoryTheory MonoidalCategory Limits AlgebraicGeometry TopologicalSpace
-  Opposite
+  Opposite HomogeneousLocalization
 open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.DeRhamSheaf HodgePilot.Hyper HodgePilot.StalkDetect HodgePilot.Junction
   HodgePilot.DLog HodgePilot.CycleClassOne HodgePilot.ChartsSmoothAffine
@@ -29,10 +29,14 @@ open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.SingularResolution HodgePilot.CochainAcyclic HodgePilot.CochainGlobal
   HodgePilot.AcyclicDescent HodgePilot.DescentUnconditional
   HodgePilot.CartierClass HodgePilot.CycCarrier HodgePilot.CyclePairing
+  HodgePilot.ProjectiveLine HodgePilot.ProjectiveLineUnits
+  HodgePilot.CalibrationZero HodgePilot.TwoChartResidue
 open scoped Manifold ContDiff
 
 set_option maxHeartbeats 1000000
 set_option synthInstance.maxHeartbeats 1000000
+
+attribute [local instance] MvPolynomial.gradedAlgebra
 
 universe u v
 
@@ -318,5 +322,73 @@ theorem comod_full_unconditional (V : HodgeStructCat.{0} 0)
 theorem comod_isEquivalence_at_polarizable (V : HodgeStructCat.{0} 0)
     (hV : V.Polarizable) : (toComod V).IsEquivalence :=
   toComod_isEquivalence V hV
+
+/-! ## Flag V — `HodgePilot.ProjectiveLine.dinfCycleClass_mem`. -/
+
+/-- **Challenge V**, witnessed by
+`HodgePilot.ProjectiveLine.dinfCycleClass_mem`. -/
+theorem dinfCycleClass_mem_F1 :
+    (dinfCycleClass : hyperHdR (cRingHom ProjectiveLine.structMor) 2) ∈
+      hodgeFiltrationDR (cRingHom ProjectiveLine.structMor) 1 2 :=
+  dinfCycleClass_mem
+
+/-! ## Flag W — `HodgePilot.ProjectiveLine.dinfPairedInto_mem`. -/
+
+/-- **Challenge W**, witnessed by
+`HodgePilot.ProjectiveLine.dinfPairedInto_mem`. -/
+theorem dinfPairedInto_mem_F2 :
+    (dinfPairedInto : affineZHyperH p1 (pairAnchorAffine p1)
+        (reindexZ (deRhamSheafZComplexN (cRingHom ProjectiveLine.structMor))) 4) ∈
+      affineZHodgeFiltration p1 (pairAnchorAffine p1)
+        (reindexZ (deRhamSheafZComplexN (cRingHom ProjectiveLine.structMor))) 2 4 :=
+  dinfPairedInto_mem
+
+/-! ## Flag X — `HodgePilot.CalibrationZero.isHodgeClassProper_zero`. -/
+
+/-- **Challenge X**, witnessed by
+`HodgePilot.CalibrationZero.isHodgeClassProper_zero`. -/
+theorem isHodgeClassProper_zero_accepted {X : Scheme.{0}}
+    (g : X ⟶ Spec (CommRingCat.of ℂ)) (d : ℕ) [SmoothOfRelativeDimension d g]
+    [AlgebraicGeometry.IsProper g] (p : ℕ) :
+    IsHodgeClassProper g d p 0 :=
+  isHodgeClassProper_zero g d p
+
+/-! ## Flag Y — `HodgePilot.TwoChartResidue.edgeClass_ne_zero`. -/
+
+/-- **Challenge Y**, witnessed by
+`HodgePilot.TwoChartResidue.edgeClass_ne_zero`. -/
+theorem two_chart_edgeClass_ne_zero (A : Type u) [CommRing A] [Nontrivial A] :
+    edgeClass A ≠ 0 :=
+  edgeClass_ne_zero A
+
+/-! ## Flag Z1 — `HodgePilot.ProjectiveLineUnits.awayXZeroPolyEquiv`. -/
+
+/-- **Challenge Z1**, witnessed by
+`HodgePilot.ProjectiveLineUnits.awayXZeroPolyEquiv`. -/
+theorem awayXZeroPolyEquiv_exists :
+    Nonempty (Away (MvPolynomial.homogeneousSubmodule (Fin 2) ℂ) (MvPolynomial.X 0)
+      ≃ₐ[ℂ] MvPolynomial (Fin 1) ℂ) :=
+  ⟨awayXZeroPolyEquiv⟩
+
+/-! ## Flag Z2 — `HodgePilot.ProjectiveLineUnits.dinfClass_ne_zero` with
+`HodgePilot.ProjectiveLineUnits.cdivClass_divOf_zElt`,
+`HodgePilot.ProjectiveLineUnits.dinf_receipt` and
+`HodgePilot.ProjectiveLineUnits.dinfClass_receipt`. -/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge Z2**, witnessed by
+`HodgePilot.ProjectiveLineUnits.dinfClass_ne_zero` (the nonvanishing) with
+the negative control `HodgePilot.ProjectiveLineUnits.cdivClass_divOf_zElt`
+and the statement-drift guards
+`HodgePilot.ProjectiveLineUnits.dinf_receipt` /
+`HodgePilot.ProjectiveLineUnits.dinfClass_receipt`. -/
+theorem dinfClass_ne_zero_with_falsifiers :
+    dinfClass ≠ 0 ∧
+    cdivClass p1 (divOf p1 zeltK) = 0 ∧
+    dinf = (cdivSectionsEquiv p1).symm
+      ((divisorsAb p1).obj.map (homOfLE U0_sup_U1.ge).op
+        (dinfGlued : (divisorsAb p1).obj.obj (op (U0 ⊔ U1)))) ∧
+    dinfClass = cdivClass p1 dinf :=
+  ⟨dinfClass_ne_zero, cdivClass_divOf_zElt, dinf_receipt, dinfClass_receipt⟩
 
 end ChallengeExt
