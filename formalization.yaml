@@ -810,6 +810,16 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.ProjectivityWitness.IsProjectiveWitnessed"
+    file: "HodgePilot/ProjectivityWitness.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProjectivityWitness.isProjectiveWitnessed_p1"
+    file: "HodgePilot/ProjectivityWitness.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
   - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
     file: "HodgePilot/CycSplitEngine.lean"
     sorry_count: 0
@@ -898,7 +908,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3982 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3996 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1392,6 +1402,12 @@ alignment:
       module: "HodgePilot/ProjectiveLineSmooth.lean"
       status: "proved"
       note: "the last instance the proper-scope Hodge predicate needed on P^1: generic-n standard-smoothness of polynomial algebras over C (existence-form class inhabited from the library's submersive-presentation anchor; no such instance at the Mathlib pin - upstream-shaped), transported to both Proj chart rings along wave 2's C-algebra isomorphisms, and assembled into SmoothOfRelativeDimension 1 for the structure morphism via the pin's Zariski-local-at-source consumption pattern on the standard chart cover; receipt: the smooth+proper instance pair the predicate machinery consumes synthesizes by inferInstance with no hypothesized binders (no predicate statement is made in this module); relative dimension only, never Krull; nothing here makes the Hodge conjecture statable"
+
+    - source: "a projectivity-witness predicate: existence of a closed immersion into some Proj C[X_0..X_n] (the scope refinement requested by the outside reviews; classical referent Hartshorne II.4 for projectivity vs properness - the relation is deliberately NOT formalized)"
+      lean: "HodgePilot.ProjectivityWitness.IsProjectiveWitnessed, HodgePilot.ProjectivityWitness.IsProjectiveWitnessedOver, HodgePilot.ProjectivityWitness.isProjectiveWitnessed_of_over, HodgePilot.ProjectivityWitness.isProjectiveWitnessed_p1, HodgePilot.ProjectivityWitness.isProjectiveWitnessedOver_structMor, HodgePilot.ProjectivityWitness.projectiveLine_eq_projModel"
+      module: "HodgePilot/ProjectivityWitness.lean"
+      status: "proved"
+      note: "the named projectivity predicate the reviews asked to see definable: a scheme is projective-witnessed iff some pin-sense closed immersion into Proj of a standard graded polynomial ring over C exists, with an over-C refinement demanding structure-morphism compatibility and the implication over->bare proved; the projective line witnesses both via the identity immersion, and rfl-receipts tie the generic n=1 model to the golden path's literal p1 and structMor; NO equivalence with IsProper or any classical/pin projectivity notion is claimed or proved in either direction - the predicate is a statement-tower ingredient, not a theorem about projectivity; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
