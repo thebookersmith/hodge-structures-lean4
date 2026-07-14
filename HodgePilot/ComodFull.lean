@@ -1,13 +1,17 @@
 import HodgePilot.ComodEquiv
 
-/-! # Stage-6 fullness at polarizable words: `toComod V` is full
+/-! # Stage-6 fullness: `toComod V` is full — unconditionally
 
 Track B unit B9 (item E1 of the Stage-6 ladder of
 `reconstruction_design_memo.md` §6 Stage 6, §4(c) — citations of the memo's
-names): the named `Prop` `ToComodFullAtPolarizableWords` of
-`GeneratedSub.lean` is **proved** here (`toComodFullAtPolarizableWords`),
-which retires it, together with the polarizable-`V` corollary
-`toComod_full_of_polarizable` via `forall_word_polarizable`.
+names): the comparison functor is proved **full with no polarizability
+hypothesis** (`toComod_full`). The named `Prop`
+`ToComodFullAtPolarizableWords` of `GeneratedSub.lean` is **proved** here
+(`toComodFullAtPolarizableWords`), which retires it, and the
+polarizable-`V` corollary `toComod_full_of_polarizable` is kept via
+`forall_word_polarizable`; both are corollaries of `toComod_full` (kept per
+the named-`Prop` retirement discipline — their hypotheses are not needed by
+the underlying proof).
 
 Main results:
 
@@ -33,26 +37,34 @@ Main results:
   particular with all Hodge piece projections; hence it is the underlying
   map of a morphism of Hodge structures between the words.
 
-* **`toComodFullAtPolarizableWords`** — the staged fullness `Prop`, proved
-  at exactly its own scope: under the per-word polarizability hypothesis,
-  every morphism of transported comodules between members of `⟨V⟩` is the
-  image of a morphism of `⟨V⟩` (conjugation by the presentation legs reduces
-  to word-to-word intertwiners, which `homOfIntertwiner` bundles; the sum
-  over the legs reassembles by the retract totality identities and lands on
-  the nose through the identity-on-carriers `toComod`).
+* **`toComod_full`** — fullness of the comparison functor, with **no
+  polarizability hypothesis**: every morphism of transported comodules
+  between members of `⟨V⟩` is the image of a morphism of `⟨V⟩` (conjugation
+  by the presentation legs reduces to word-to-word intertwiners, which
+  `homOfIntertwiner` bundles; the sum over the legs reassembles by the
+  retract totality identities and lands on the nose through the
+  identity-on-carriers `toComod`). The staged `Prop` is retired as the
+  corollary `toComodFullAtPolarizableWords`, and the polarizable-`V` form
+  `toComod_full_of_polarizable` is likewise kept as a corollary.
 
 ## What is NOT claimed (standing claim ceilings)
 
-* Fullness is proved **at the `Prop`'s own scope only**. The comparison
-  functor `toComod V` is full for every polarizable `V`, hence fully
-  faithful with the unconditional `toComod_faithful` of `GeneratedSub.lean`.
-  **No essential surjectivity, no equivalence of categories, and no
-  Tannaka-type or reconstruction-type statement is proved or claimed**;
-  items E2–E4 of the Stage-6 ladder remain later units, and the memo's two
-  R3 lemmas (`exists_mono_biproduct_regular`,
-  `iSup_range_matrixCoeffComodHom_eq_top`) are still not on disk in any
-  form. "Tannaka", "Tannakian" and "reconstruction" appear in this module
-  only inside negations or citations of the design memo's names.
+* Fullness of `toComod V` holds **unconditionally** (`toComod_full`
+  consumes no polarizability hypothesis), hence with the unconditional
+  `toComod_faithful` of `GeneratedSub.lean` the comparison functor is fully
+  faithful unconditionally. Polarizability is consumed only by essential
+  surjectivity (classically expected: only essential surjectivity needs the
+  semisimplicity that polarizations provide). **No essential surjectivity
+  and no equivalence of categories is proved in THIS module**; items E2–E4
+  of the Stage-6 ladder are shipped in the sibling `HodgePilot.ComodSurj`
+  at their own scopes — the memo's first R3 lemma
+  (`exists_mono_biproduct_regular`), the covering-route replacement of the
+  second (`iSup_range_matrixCoeffComodHom_eq_top`), essential surjectivity
+  at polarizable scope, and a plain `ℚ`-linear equivalence at polarizable
+  scope with no monoidal/tensor comparison. No Tannaka-type or
+  reconstruction-type statement is proved or claimed anywhere: "Tannaka",
+  "Tannakian" and "reconstruction" appear in this module only inside
+  negations or citations of the design memo's names.
 * **CAVEAT (definitional honesty, standing for every use of the name):** the
   agreement of `mumfordTateGroup V` with the *classical* Mumford–Tate group
   of `V` — the smallest `ℚ`-algebraic subgroup of `GL(V)` whose real points
@@ -530,18 +542,20 @@ private def toLinearMapAddHom (X Y : HodgeStructCat.{0} 0) :
     (X ⟶ Y) →+ (X.carrier →ₗ[ℚ] Y.carrier) :=
   AddMonoidHom.mk' HodgeHom.toLinearMap fun _ _ => rfl
 
-/-- **The staged fullness `Prop` of `GeneratedSub.lean`, proved — and
-thereby retired — at exactly its own scope**: under the per-word
-polarizability hypothesis, the comparison functor `toComod V` is full.
-Together with the unconditional `toComod_faithful` this makes `toComod V`
-fully faithful at that scope. No essential surjectivity, no equivalence of
-categories, and no Tannaka-type or reconstruction-type statement is proved
-or claimed; items E2–E4 of the Stage-6 ladder remain later units. The
-Mumford–Tate caveat of `MumfordTate.lean` applies verbatim to every mention
-of the licensed name. Nothing here makes the Hodge conjecture statable. -/
-theorem toComodFullAtPolarizableWords (V : HodgeStructCat.{0} 0) :
-    ToComodFullAtPolarizableWords V := by
-  intro _ X Y φ
+/-- **Fullness of the comparison functor — unconditional**: for every
+weight-0 rational Hodge structure `V`, with **no polarizability
+hypothesis**, every morphism of transported comodules between members of
+`⟨V⟩` is the image of a morphism of `⟨V⟩`. Together with the unconditional
+`toComod_faithful` of `GeneratedSub.lean`, `toComod V` is fully faithful
+unconditionally; polarizability is consumed only by essential surjectivity
+(`HodgePilot.ComodSurj`). No essential surjectivity and no equivalence of
+categories is proved in this module, and no Tannaka-type or
+reconstruction-type statement is proved or claimed. The Mumford–Tate caveat
+of `MumfordTate.lean` applies verbatim to every mention of the licensed
+name. Nothing here makes the Hodge conjecture statable. -/
+theorem toComod_full (V : HodgeStructCat.{0} 0)
+    (X Y : GeneratedSub V) (φ : (toComod V).obj X ⟶ (toComod V).obj Y) :
+    ∃ f : X ⟶ Y, (toComod V).map f = φ := by
   obtain ⟨ψ, hψ, hψeq⟩ : ∃ ψ : X.obj.carrier →ₗ[ℚ] Y.obj.carrier,
       (LinearMap.rTensor (mtCoalgebra V) ψ ∘ₗ (thePresentation V X).coaction
         = (thePresentation V Y).coaction ∘ₗ ψ)
@@ -570,12 +584,27 @@ theorem toComodFullAtPolarizableWords (V : HodgeStructCat.{0} 0) :
   exact ObjectProperty.hom_ext _ (ComodCat.hom_ext _ _ (ComodHom.ext fun x =>
     LinearMap.congr_fun (hmain.trans hψeq) x))
 
-/-- **Fullness of the comparison functor for polarizable `V`** (the per-word
-hypothesis discharged by `forall_word_polarizable` of B8.5): every morphism
-of transported comodules between members of `⟨V⟩` is the image of a morphism
-of `⟨V⟩`. Same claim ceilings as `toComodFullAtPolarizableWords`; no
-essential surjectivity, no equivalence of categories, and no Tannaka-type or
-reconstruction-type statement is proved or claimed. -/
+/-- **The staged fullness `Prop` of `GeneratedSub.lean`, proved — and
+thereby retired.** Kept per the named-`Prop` retirement discipline; the
+per-word polarizability antecedent it quantifies is **not needed by the
+proof** — this is a corollary of the unconditional `toComod_full`, which
+discards the antecedent. Same claim ceilings as `toComod_full`: no
+essential surjectivity, no equivalence of categories, and no Tannaka-type
+or reconstruction-type statement is proved or claimed in this module. The
+Mumford–Tate caveat of `MumfordTate.lean` applies verbatim to every mention
+of the licensed name. Nothing here makes the Hodge conjecture statable. -/
+theorem toComodFullAtPolarizableWords (V : HodgeStructCat.{0} 0) :
+    ToComodFullAtPolarizableWords V := by
+  intro _ X Y φ
+  exact toComod_full V X Y φ
+
+/-- **Fullness of the comparison functor for polarizable `V`** — the
+historical polarizable-scope form, kept for its consumers; it is a
+corollary of the unconditional `toComod_full` (through the retired staged
+`Prop`), and its `hV` is **not needed by the underlying proof**. Same claim
+ceilings as `toComod_full`: no essential surjectivity, no equivalence of
+categories, and no Tannaka-type or reconstruction-type statement is proved
+or claimed in this module. -/
 theorem toComod_full_of_polarizable (V : HodgeStructCat.{0} 0)
     (hV : V.Polarizable) (X Y : GeneratedSub V)
     (φ : (toComod V).obj X ⟶ (toComod V).obj Y) :

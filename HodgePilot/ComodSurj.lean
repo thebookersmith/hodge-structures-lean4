@@ -44,29 +44,37 @@ Main results:
   `mixLeft_pieceFunctional_memberCoaction`), so the polarization splitting of
   `Semisimple.lean` cuts out a member mapped bijectively onto the image.
 
-* **`toComod_isEquivalence_of_polarizable`** (E4) — for polarizable `V`, the
-  comparison functor exhibits the generated subcategory `⟨V⟩` as equivalent
-  to the category of finite-dimensional comodules over its coefficient Hopf
-  algebra (the 'Mumford–Tate' object strictly in the
-  reconstruction-memo-§7 sense; the definitional caveat — no proven
-  agreement with the classical Mumford–Tate group — propagates verbatim).
-  No unqualified Tannaka-type or duality-type claim is made. Stated in
-  `Nonempty` existence form via the pin's full + faithful + essentially
-  surjective packaging, with every hypothesis discharged as a local fact
-  from `toComod_full_of_polarizable` at the polarizability hypothesis —
-  never as a global instance.
+* **`toComod_isEquivalence` / `toComod_isEquivalence_of_polarizable`**
+  (E4) — for polarizable `V`, the comparison functor `toComod V` is an
+  equivalence of `⟨V⟩` with the category of finite-dimensional comodules
+  over the coalgebra underlying its coefficient Hopf algebra (the
+  'Mumford–Tate' object strictly in the reconstruction-memo-§7 sense; the
+  definitional caveat — no proven agreement with the classical Mumford–Tate
+  group — propagates verbatim). The functor-level
+  `(toComod V).IsEquivalence` is exported; the `Nonempty` existence form is
+  kept as a corollary for the device surface. Fullness and faithfulness
+  hold unconditionally (`toComod_full`, `toComod_faithful`); the
+  polarizability hypothesis is consumed only by essential surjectivity,
+  discharged as a local fact — never as a global instance. The equivalence
+  is plain `ℚ`-linear; the monoidal/tensor structures of the two sides are
+  not compared. No unqualified Tannaka-type or duality-type claim is made.
 
 ## What is NOT claimed (standing claim ceilings)
 
 * **This is not a Tannaka reconstruction or duality theorem.** The codomain
   `FComodCat ℚ (mtCoalgebra V)` is the category of finite-dimensional
   comodules over the CONSTRUCTED coefficient coalgebra of the word diagram
-  of `V` — a staged object built in `CoeffCoalgebra.lean` — not the
-  representation category of any group recovered from a fiber functor. An
-  equivalence with this staged codomain is not a reconstruction statement,
-  and none is asserted. "Tannaka", "Tannakian", "reconstruction" and
-  "duality" appear in this module only inside negations or citations of the
-  design memo's names.
+  of `V` — a staged object built in `CoeffCoalgebra.lean`, recovered from
+  the word fiber functor as its coend (that much IS constructed and is not
+  disclaimed). What is NOT claimed is the strong Tannakian content: no
+  `Aut^⊗(ω)` identification and no tensor content is claimed — the
+  equivalence is plain `ℚ`-linear; the monoidal/tensor structures of the
+  two sides are not compared (equivalently, the codomain is comodules over
+  the coalgebra underlying the constructed Hopf algebra). An equivalence
+  with this staged codomain in this plain-linear sense is not a
+  reconstruction statement, and none is asserted. "Tannaka", "Tannakian",
+  "reconstruction" and "duality" appear in this module only inside
+  negations or citations of the design memo's names.
 * Every statement here carries explicit per-object polarizability
   hypotheses (`hV : V.Polarizable`, or the polarization data it yields). No
   category-level semisimplicity is asserted anywhere: the splitting steps
@@ -1022,26 +1030,46 @@ end EssSurj
 
 section Packaging
 
-/-- **E4, the staged equivalence at polarizable scope**: for polarizable
-`V`, the comparison functor exhibits the generated subcategory `⟨V⟩` as
-equivalent to the category of finite-dimensional comodules over its
-coefficient Hopf algebra (the 'Mumford–Tate' object strictly in the
+/-- **E4, functor-level form: the comparison functor is an equivalence at
+polarizable scope** — for polarizable `V`, `toComod V` itself is full,
+faithful and essentially surjective, hence an equivalence onto the staged
+codomain `FComodCat ℚ (mtCoalgebra V)`. Fullness and faithfulness hold
+unconditionally (`toComod_full`, `toComod_faithful`); the polarizability
+hypothesis is consumed only by essential surjectivity
+(`essSurj_toComod_of_polarizable`) — each discharged as a local fact, never
+installed as a global instance. The equivalence is plain `ℚ`-linear; the
+monoidal/tensor structures of the two sides are not compared. No
+unqualified Tannaka-type or duality-type claim is made; the codomain is the
+CONSTRUCTED staged coalgebra — its recovery from the word fiber functor as
+a coend is the constructed content, and no `Aut^⊗(ω)` identification and no
+tensor content is claimed (see the module docstring); the Mumford–Tate
+caveat propagates verbatim; nothing here makes the Hodge conjecture
+statable. -/
+theorem toComod_isEquivalence (V : HodgeStructCat.{0} 0)
+    (hV : V.Polarizable) : (toComod V).IsEquivalence := by
+  haveI hfull : (toComod V).Full :=
+    ⟨fun {X Y} φ => toComod_full V X Y φ⟩
+  haveI hsurj : (toComod V).EssSurj :=
+    ⟨fun M => essSurj_toComod_of_polarizable V hV M⟩
+  exact {}
+
+/-- **E4, the staged equivalence at polarizable scope, in `Nonempty`
+packaging** (kept for the device surface): for polarizable `V`, the
+generated subcategory `⟨V⟩` is equivalent to the category of
+finite-dimensional comodules over the coalgebra underlying its coefficient
+Hopf algebra (the 'Mumford–Tate' object strictly in the
 reconstruction-memo-§7 sense; the definitional caveat — no proven agreement
-with the classical Mumford–Tate group — propagates verbatim). No unqualified
-Tannaka-type or duality-type claim is made; the codomain is the CONSTRUCTED
-staged coalgebra, not a category recovered from a fiber functor (see the
-module docstring); nothing here makes the Hodge conjecture statable. The
-fullness and essential-surjectivity hypotheses are discharged as local facts
-from `toComod_full_of_polarizable` and `essSurj_toComod_of_polarizable` at
-`hV` — never installed as global instances. -/
+with the classical Mumford–Tate group — propagates verbatim). The witness
+is the comparison functor itself, by `toComod_isEquivalence`; the
+`Nonempty` form erases that witness, so consume the functor-level theorem
+when the witness matters. The equivalence is plain `ℚ`-linear; the
+monoidal/tensor structures of the two sides are not compared. No
+unqualified Tannaka-type or duality-type claim is made; nothing here makes
+the Hodge conjecture statable. -/
 theorem toComod_isEquivalence_of_polarizable (V : HodgeStructCat.{0} 0)
     (hV : V.Polarizable) :
     Nonempty (GeneratedSub V ≌ FComodCat.{0} ℚ (mtCoalgebra V)) := by
-  haveI hfull : (toComod V).Full :=
-    ⟨fun {X Y} φ => toComod_full_of_polarizable V hV X Y φ⟩
-  haveI hsurj : (toComod V).EssSurj :=
-    ⟨fun M => essSurj_toComod_of_polarizable V hV M⟩
-  haveI : (toComod V).IsEquivalence := {}
+  haveI := toComod_isEquivalence V hV
   exact ⟨(toComod V).asEquivalence⟩
 
 end Packaging

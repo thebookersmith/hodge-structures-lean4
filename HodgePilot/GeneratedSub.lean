@@ -43,22 +43,30 @@ rational Hodge structure `V` we construct
 
 ## What is NOT claimed (calibration; standing claim ceilings)
 
-* **No Tannaka reconstruction, no equivalence of categories.** This module
-  constructs a functor and proves it faithful; essential surjectivity (memo
-  Stage 6, E2–E4) is not attempted. The two Stage-6 lemmas are recorded as
-  TODO statements only (memo §11 R3 discipline):
-  TODO (Stage 6, not proven here): every finite-dimensional
-  `mtCoalgebra V`-comodule embeds, as a comodule, in a finite biproduct of
-  copies of the regular comodule `ComodCat.regular ℚ (mtCoalgebra V)`.
-  TODO (Stage 6, not proven here): the regular comodule decomposes into
-  finite biproducts of the tautological word comodules.
-* **Fullness is proven at exactly the polarizable-words scope, and no
-  broader.** The named `Prop` `ToComodFullAtPolarizableWords` (stated below
-  at the honest hypothesis scope: per-word polarizability) is PROVED in
-  `HodgePilot.ComodFull` (`toComodFullAtPolarizableWords`), which retires
-  it; no essential surjectivity, no equivalence, and no category-level
-  semisimplicity is asserted anywhere, and no fullness is claimed for any
-  scope beyond the stated hypotheses.
+* **No Tannaka reconstruction.** This module constructs a functor and
+  proves it faithful; essential surjectivity (memo Stage 6, E2–E4) is not
+  attempted HERE — it is shipped in the sibling `HodgePilot.ComodSurj` at
+  polarizable scope, together with a plain `ℚ`-linear equivalence
+  (`toComod_isEquivalence`; no monoidal/tensor comparison, no Tannaka-type
+  or duality-type claim). Status of the two Stage-6 lemmas originally
+  recorded here as TODOs (memo §11 R3 discipline): the first — every
+  finite-dimensional `mtCoalgebra V`-comodule embeds, as a comodule, in a
+  finite biproduct of copies of the regular comodule
+  `ComodCat.regular ℚ (mtCoalgebra V)` — is discharged
+  (`exists_mono_biproduct_regular` in `HodgePilot.ComodSurj`); the second —
+  the regular comodule decomposes into finite biproducts of the
+  tautological word comodules — was superseded by the covering-route lemma
+  (`iSup_range_matrixCoeffComodHom_eq_top` there) and remains unproven as
+  originally stated.
+* **Fullness (and faithfulness) of the comparison functor hold
+  unconditionally.** `toComod_full` in `HodgePilot.ComodFull` proves
+  fullness with no polarizability hypothesis; the named `Prop`
+  `ToComodFullAtPolarizableWords` (stated below at its historical per-word
+  hypothesis scope) is PROVED there (`toComodFullAtPolarizableWords`),
+  which retires it, and both it and `toComod_full_of_polarizable` are
+  corollaries of the unconditional theorem. Polarizability is consumed only
+  by essential surjectivity (`HodgePilot.ComodSurj`); no category-level
+  semisimplicity is asserted anywhere.
 * **"Mumford–Tate" caveat, propagated verbatim from `MumfordTate.lean`:** the
   agreement of `mumfordTateGroup V` with the *classical* Mumford–Tate group
   (smallest ℚ-algebraic subgroup of `GL(V)` through the Deligne torus) is not
@@ -672,30 +680,38 @@ def wordTriangle : wordIncl V ⋙ toComod V ≅ wordToFComod V :=
 
 end WordTriangle
 
-/-! ## Fullness: staged only (the B8.5 gap)
+/-! ## Fullness: the staged `Prop` (historical B8.5 staging, since proved)
 
 The reconstruction memo's fullness argument (§4(c)(3)) is the semisimple
 Schur/isotypic matching; it requires every tensor word of `V` to be a
 semisimple object, which the memo derives from polarizability of the words.
-Tensor/dual stability of polarizations is **not on disk** (the surfaced gap
-B8.5 of the wave-10 scout), so fullness is recorded here as a named,
-normalization-free, never-used `Prop` at the honest hypothesis scope, and is
-**not claimed** for any `V`. No category-level semisimplicity is asserted:
+At staging time tensor/dual stability of polarizations was not on disk (the
+surfaced gap B8.5 of the wave-10 scout), so fullness was recorded here as a
+named, normalization-free, never-used `Prop` at what was then the honest
+hypothesis scope, and claimed for no `V` in this module. `ComodFull.lean`
+has since proved the `Prop` — and proved fullness **unconditionally**
+(`toComod_full`): the polarizability antecedent turned out not to be needed
+for fullness; it is consumed only by essential surjectivity
+(`HodgePilot.ComodSurj`). No category-level semisimplicity is asserted:
 the hypothesis quantifies polarizability per word object only. -/
 
 section FullnessStaged
 
 variable (V : HodgeStructCat.{0} 0)
 
-/-- **Staged fullness statement — PROVED at exactly this scope in
-`ComodFull.lean` (`toComodFullAtPolarizableWords`), which retires this
-`Prop`.** Under per-word polarizability hypotheses, the comparison functor
-is full. (The proof there implements the Hodge piece projections as
-`ℂ`-valued functionals on the coefficient coalgebra descended along the
-coend, rather than the reconstruction memo §4(c)(3) Schur/isotypic route.)
-No essential surjectivity, no equivalence of categories, and no Tannaka-type
-or reconstruction-type statement is proved or claimed there or here; the
-Mumford–Tate caveat of `MumfordTate.lean` applies verbatim. -/
+/-- **Staged fullness statement — PROVED in `ComodFull.lean`
+(`toComodFullAtPolarizableWords`), which retires this `Prop`.** Under
+per-word polarizability hypotheses, the comparison functor is full. The
+antecedent is in fact **not needed**: fullness holds unconditionally
+(`toComod_full` there), and this `Prop`'s proof is a corollary of it. (The
+proof implements the Hodge piece projections as `ℂ`-valued functionals on
+the coefficient coalgebra descended along the coend, rather than the
+reconstruction memo §4(c)(3) Schur/isotypic route.) No essential
+surjectivity and no equivalence of categories is proved there or here
+(those live in `HodgePilot.ComodSurj`, at polarizable scope, plain
+`ℚ`-linear), and no Tannaka-type or reconstruction-type statement is proved
+or claimed; the Mumford–Tate caveat of `MumfordTate.lean` applies
+verbatim. -/
 def ToComodFullAtPolarizableWords : Prop :=
   (∀ p : ℕ × ℕ, (word V p).Polarizable) →
     ∀ (X Y : GeneratedSub V) (φ : (toComod V).obj X ⟶ (toComod V).obj Y),

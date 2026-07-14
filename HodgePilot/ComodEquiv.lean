@@ -56,21 +56,30 @@ Main results:
 
 ## What is NOT claimed (standing claim ceilings)
 
-* **Fullness of the comparison functor is NOT proven in this module.** The
-  staged `Prop` `ToComodFullAtPolarizableWords` of `GeneratedSub.lean` is
-  proven in the sibling `HodgePilot.ComodFull` (at exactly its stated
-  polarizable-words scope, and no broader); THIS module supplies ONLY the
-  sub-Hodge-structure of rational Hodge classes, the kill lemmas, the
-  polarization-orthogonal unit/word projectors with their naturality, and
-  the descended class functional on `mtCoalgebra V` — the sibling's proof
-  uses its own piece functionals and does not consume this module's ladder.
-  `toComod_faithful` (shipped in `GeneratedSub.lean`) holds
-  unconditionally.
-* The essential surjectivity of `toComod V` onto any subcategory of
-  `FComodCat ℚ (mtCoalgebra V)` is not proven and not claimed, nor are the
-  memo's two R3 lemmas (`exists_mono_biproduct_regular`,
-  `iSup_range_matrixCoeffComodHom_eq_top`) on disk in any form.
-  Consequently no equivalence out of `⟨V⟩` is asserted anywhere.
+* **Fullness of the comparison functor is NOT proven in this module.** It
+  is proven in the sibling `HodgePilot.ComodFull` — in fact
+  **unconditionally** (`toComod_full`, no polarizability hypothesis; the
+  staged `Prop` `ToComodFullAtPolarizableWords` of `GeneratedSub.lean` and
+  the polarizable-`V` form `toComod_full_of_polarizable` are corollaries of
+  it, kept per the named-`Prop` retirement discipline). THIS module
+  supplies ONLY the sub-Hodge-structure of rational Hodge classes, the kill
+  lemmas, the polarization-orthogonal unit/word projectors with their
+  naturality, and the descended class functional on `mtCoalgebra V` — the
+  sibling's proof uses its own piece functionals and does not consume this
+  module's ladder. `toComod_faithful` (shipped in `GeneratedSub.lean`)
+  holds unconditionally; polarizability is consumed only by essential
+  surjectivity.
+* The essential surjectivity of `toComod V` and the staged equivalence are
+  likewise NOT proven in this module: they are shipped in the sibling
+  `HodgePilot.ComodSurj` at polarizable scope — the memo's first R3 lemma
+  (`exists_mono_biproduct_regular`), the covering-route replacement of the
+  second (`iSup_range_matrixCoeffComodHom_eq_top`),
+  `essSurj_toComod_of_polarizable` (E3), and the E4 packaging
+  (`toComod_isEquivalence`, with `Nonempty` corollary
+  `toComod_isEquivalence_of_polarizable`): a plain `ℚ`-linear equivalence
+  with the staged codomain, with no monoidal/tensor comparison and no
+  Tannaka-type or duality-type claim. Nothing in THIS module contributes to
+  or asserts any of those statements.
 * Nothing here states or proves a Tannaka-type theorem: "Tannaka",
   "Tannakian" and "reconstruction" appear in this module only inside
   negations or citations of the design memo's names. What is proven is

@@ -107,6 +107,7 @@ import HodgePilot.CochainGlobal
 import HodgePilot.DescentUnconditional
 import HodgePilot.CycSplitEngine
 import HodgePilot.CycCarrier
+import HodgePilot.CyclePairing
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4089,3 +4090,81 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.CycCarrier.cartierδAffine_eq_siteMove
 #print axioms HodgePilot.CycCarrier.cdivClass_siteMove
 #print axioms HodgePilot.CycCarrier.cdivCycleClass_siteMove
+#print axioms HodgePilot.CyclePairing.pbSection
+#print axioms HodgePilot.CyclePairing.pbSection_snd
+#print axioms HodgePilot.CyclePairing.pbSplittingOfFactors
+#print axioms HodgePilot.CyclePairing.spliceClass_pbSES_map_eq_zero_of_factors
+#print axioms HodgePilot.CyclePairing.comp_reindexZ_d_of_comp_d_eq_zero_two
+#print axioms HodgePilot.CyclePairing.singleToReindexZTwo
+#print axioms HodgePilot.CyclePairing.singleToBrutalTruncGETwo
+#print axioms HodgePilot.CyclePairing.singleToReindexZTwo_f_two
+#print axioms HodgePilot.CyclePairing.singleToBrutalTruncGETwo_f_two
+#print axioms HodgePilot.CyclePairing.singleToBrutalTruncGETwo_ι
+#print axioms HodgePilot.CyclePairing.singleShiftedHomTwo
+#print axioms HodgePilot.CyclePairing.chernShapeTwo
+#print axioms HodgePilot.CyclePairing.chernShapeTwo_apply
+#print axioms HodgePilot.CyclePairing.singleFunctorTwo_obj_eq
+#print axioms HodgePilot.CyclePairing.zModValueIso
+#print axioms HodgePilot.CyclePairing.zModValueIso_naturality
+#print axioms HodgePilot.CyclePairing.addEquiv₀_comp_mk₀
+#print axioms HodgePilot.CyclePairing.pairAnchor
+#print axioms HodgePilot.CyclePairing.anchorPoint
+#print axioms HodgePilot.CyclePairing.pairIn
+#print axioms HodgePilot.CyclePairing.projective_sheafFiber_pairAnchor
+#print axioms HodgePilot.CyclePairing.pairedTarget
+#print axioms HodgePilot.CyclePairing.pairedSES_shortExact
+#print axioms HodgePilot.CyclePairing.pairedClass
+#print axioms HodgePilot.CyclePairing.pairedClassHom
+#print axioms HodgePilot.CyclePairing.pairedClassHom_apply
+#print axioms HodgePilot.CyclePairing.pairedClass_add
+#print axioms HodgePilot.CyclePairing.pairedClass_zero_right
+#print axioms HodgePilot.CyclePairing.pairedClass_principal_left
+#print axioms HodgePilot.CyclePairing.pairData
+#print axioms HodgePilot.CyclePairing.PairingLeftAdditive
+#print axioms HodgePilot.CyclePairing.pairedDivClass
+#print axioms HodgePilot.CyclePairing.pairedDivClass_eq_moved
+#print axioms HodgePilot.CyclePairing.pairedDivClass_divOf_right
+#print axioms HodgePilot.CyclePairing.pairData_divOf_factors
+#print axioms HodgePilot.CyclePairing.pairedClass_divOf_left
+#print axioms HodgePilot.CyclePairing.toAffineSite
+#print axioms HodgePilot.CyclePairing.toAffineSite_preservesFiniteLimits
+#print axioms HodgePilot.CyclePairing.toAffineSite_preservesFiniteColimits
+#print axioms HodgePilot.CyclePairing.pairAnchorAffine
+#print axioms HodgePilot.CyclePairing.counitAt
+#print axioms HodgePilot.CyclePairing.counitAt_comp
+#print axioms HodgePilot.CyclePairing.map_comp_counit
+#print axioms HodgePilot.CyclePairing.affineZHyperH
+#print axioms HodgePilot.CyclePairing.affineZHyperHMap
+#print axioms HodgePilot.CyclePairing.affineZHodgeFiltration
+#print axioms HodgePilot.CyclePairing.pairedTargetAffine
+#print axioms HodgePilot.CyclePairing.pairedTargetCompat
+#print axioms HodgePilot.CyclePairing.dPresheafZ_comp_dPresheafZ
+#print axioms HodgePilot.CyclePairing.dSheafZ_comp_dSheafZ
+#print axioms HodgePilot.CyclePairing.deRhamSheafZComplexN
+#print axioms HodgePilot.CyclePairing.deRhamSheafZComplexN_X
+#print axioms HodgePilot.CyclePairing.deRhamSheafZComplexN_d
+#print axioms HodgePilot.CyclePairing.dAbSite
+#print axioms HodgePilot.CyclePairing.dlogSite_comp_dAbSite
+#print axioms HodgePilot.CyclePairing.drSiteValueIso
+#print axioms HodgePilot.CyclePairing.dlogMod
+#print axioms HodgePilot.CyclePairing.drSiteValueIso_comp_d
+#print axioms HodgePilot.CyclePairing.dlogMod_comp_d
+#print axioms HodgePilot.CyclePairing.dlogWedgePresheaf
+#print axioms HodgePilot.CyclePairing.dlogWedgePresheaf_comp_d
+#print axioms HodgePilot.CyclePairing.dlogWedgeRestricted
+#print axioms HodgePilot.CyclePairing.dlogWedgeRestricted_comp_d
+#print axioms HodgePilot.CyclePairing.pairedTargetWedge
+#print axioms HodgePilot.CyclePairing.pairedTargetWedge_comp_d
+#print axioms HodgePilot.CyclePairing.pairedTargetWedge_comp_complex_d
+#print axioms HodgePilot.CyclePairing.pairedSingleTwo
+#print axioms HodgePilot.CyclePairing.pairedIntoTrunc
+#print axioms HodgePilot.CyclePairing.pairedIntoFull
+#print axioms HodgePilot.CyclePairing.pairedIntoFull_apply
+#print axioms HodgePilot.CyclePairing.pairedIntoFull_mem
+#print axioms HodgePilot.CyclePairing.pairedClassInto
+#print axioms HodgePilot.CyclePairing.pairedClassInto_coe
+#print axioms HodgePilot.CyclePairing.pairedClassInto_zero_right
+#print axioms HodgePilot.CyclePairing.pairedClassInto_principal_left
+#print axioms HodgePilot.CyclePairing.pairedClassInto_divOf_left
+#print axioms HodgePilot.toComod_full
+#print axioms HodgePilot.toComod_isEquivalence

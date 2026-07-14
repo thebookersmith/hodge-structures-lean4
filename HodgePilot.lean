@@ -116,3 +116,4 @@ import HodgePilot.CochainGlobal
 import HodgePilot.DescentUnconditional
 import HodgePilot.CycSplitEngine
 import HodgePilot.CycCarrier
+import HodgePilot.CyclePairing
