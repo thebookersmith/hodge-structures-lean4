@@ -900,6 +900,16 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.PredicateAcceptance.bettiEdgeClass"
+    file: "HodgePilot/PredicateAcceptance.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.PredicateAcceptance.isHodgeClassProper_bettiEdge_of_receipts"
+    file: "HodgePilot/PredicateAcceptance.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
   - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
     file: "HodgePilot/CycSplitEngine.lean"
     sorry_count: 0
@@ -988,7 +998,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 4365 declarations axiom-audited in CI (standard three
+    Kernel-checked; 4426 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1524,6 +1534,12 @@ alignment:
       module: "HodgePilot/ProjectiveLineDetection.lean"
       status: "proved"
       note: "wave 3's parked named Prop GradedTruncationDetection now CARRIES A PROOF TERM at its literal spelling: the degree->=2 vanishing shipped by the degree-4 calibration makes the sigma>=1 truncation a single-object complex, and a new generic degree-1 single-complex device (upstream-shaped, the degree-1 companion of the shipped degree-0 equivalence) plus the shipped site transports assemble the additive equivalence H^2(sigma>=1) = H^1(P1, Omega^1-sheaf); consequences: the graded representative of the first Chern class IS the dlog image on H^1 for EVERY divisor, the point divisor's representative is pinned through the bridge to the site-moved dlog image of the proven-nonzero units class, the truncated carrier is unconditionally nontrivial, and principal divisors die at the graded level (negative control); the ONE remaining square - identifying that image with wave 3's nonzero Mayer-Vietoris edge class, up to a sign unit - is the NAMED UNPROVED Prop GradedEdgeIdentification (obstruction receipt in its docstring), consumed only as an explicit hypothesis in the conditional nonvanishing theorem; InterferenceExclusion is NOT needed at the truncated level and gates only the lift to full H^2; nothing here makes the Hodge conjecture statable"
+
+    - source: "the predicate-acceptance rung on the projective line: a Betti-side degree-2 class in the Hodge predicate's exact carrier and the acceptance theorem conditional on two named receipts (classical referent: the (1,1)-class of a point on P^1 as a Hodge class; the claim shipped is the constructed-carrier instance with the comparison-flavored steps as named unproved receipts)"
+      lean: "HodgePilot.PredicateAcceptance.bettiEdgeClass, HodgePilot.PredicateAcceptance.dinfCycleClassSpace, HodgePilot.PredicateAcceptance.dinfCycleClassSpace_receipt, HodgePilot.PredicateAcceptance.DinfSpaceFiltration, HodgePilot.PredicateAcceptance.DinfJunctionEvaluation, HodgePilot.PredicateAcceptance.isHodgeClassProper_bettiEdge_of_receipts, HodgePilot.PredicateAcceptance.isHodgeClassProper_bettiEdge_iff, HodgePilot.PredicateAcceptance.BettiEdgeNonvanishing, HodgePilot.PredicateAcceptance.edgeRoute_restriction_eq_zero, HodgePilot.PredicateAcceptance.edgeRoute_constOne_eq_zero"
+      module: "HodgePilot/PredicateAcceptance.lean"
+      status: "proved"
+      note: "the G4 acceptance rung, honestly gated: a Betti-side degree-2 class constructed IN THE PREDICATE'S EXACT CARRIER (the rational Betti module of the analytic point-space) by the Mayer-Vietoris edge of a mixed constant-sheaf section over an explicit chart/slit/half-plane open tower cut by one continuous coordinate, with restriction and terminal-object receipts and chart-extendable negative controls; the smooth-proper binder pair synthesizes on the projective line with no hypothesized binders; the acceptance theorem IsHodgeClassProper at p=1 is PROVED conditionally on exactly two NAMED UNPROVED receipts consumed only as explicit hypotheses - DinfSpaceFiltration (the site-to-space filtration transport of the by-construction membership) and DinfJunctionEvaluation (the junction evaluation at wave 1's literal cycle class; blocking spelling verbatim in the Prop) - with four supporting naturality lemmas proved and banked in scratch for the receipt-closing wave; the class's nonvanishing is the separate named gap BettiEdgeNonvanishing (never assumed, never used); the constant-sheaf carrier is never called singular cohomology; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
