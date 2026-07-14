@@ -125,3 +125,4 @@ import HodgePilot.ProjectiveLineSmooth
 import HodgePilot.ProjectivityWitness
 import HodgePilot.ProjectiveLineGraded
 import HodgePilot.CalibrationDegreeFour
+import HodgePilot.ProjectivePlane
