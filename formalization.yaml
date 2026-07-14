@@ -733,6 +733,31 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
+    file: "HodgePilot/CycSplitEngine.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CycSplitEngine.pbSES_map_tensorSheafify_shortExact"
+    file: "HodgePilot/CycSplitEngine.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CycCarrier.sheafComposeEquiv"
+    file: "HodgePilot/CycCarrier.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CycCarrier.cdivSiteAgreement"
+    file: "HodgePilot/CycCarrier.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CycCarrier.cdivCycleClass_siteMove"
+    file: "HodgePilot/CycCarrier.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -796,7 +821,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3661 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3739 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1250,6 +1275,17 @@ alignment:
       module: "HodgePilot/DescentUnconditional.lean"
       status: "proved"
       note: "the conditional descent assemblies with their acyclicity binders discharged by CochainAcyclic: on a metrizable strongly-locally-contractible space the sheaf cohomology of the constant Q-sheaf is unconditionally identified, as additive groups in every degree, with the cohomology of global sections of the sheafified cochain complex, instantiated at CPoints and SPoints of finite-type C-algebras smooth of relative dimension d (the SLC input exists only at smooth scope, as disclosed); this is NOT an identification with singular cohomology - that remains the named Prop P4 - and the module ships the one-line composition receipt that would retire P4 the moment a cohomology-level global-sections identification exists; nothing here makes the Hodge conjecture statable"
+
+    - source: "short exact sequences of abelian sheaves with pointwise-split fiber complexes have short exact image under pointwise tensor followed by sheafification (the flatness-style splitting mechanism for the divisor-pairing engine, stated fiberwise)"
+      lean: "HodgePilot.CycSplitEngine.monoidalPreadditive_functorCategory, HodgePilot.CycSplitEngine.tensorSheafify, HodgePilot.CycSplitEngine.shortExact_of_forall_fiber_splitting, HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify, HodgePilot.CycSplitEngine.pbSES_map_tensorSheafify_shortExact, HodgePilot.CycSplitEngine.projective_sheafFiber_unit"
+      module: "HodgePilot/CycSplitEngine.lean"
+      status: "proved"
+      note: "the hT-discharge engine of the cycle-class track: a generic MonoidalPreadditive instance for functor categories (upstream-shaped), the sheafified-pointwise-tensor endofunctor with rfl endpoint identifications, stalkwise splitting transported through the fiber-of-tensor isomorphisms (Sites/Point machinery), short-exactness detection via the conservative family of points, and the discharge at the pullback of a short exact sequence along a map from a sheaf with projective fibers - in particular the monoidal unit; NO pairing, cup product, or intersection product on any (hyper)cohomology carrier is constructed, claimed, or implied (the pairing is a future rung); nothing here makes the Hodge conjecture statable"
+    - source: "equivalences of sheaf categories induced by equivalences of value categories, with transport of Ext, connecting classes, and divisor data across the abelian-groups-vs-Z-modules and Zariski-vs-affine-site presentations (SGA 4-style change of values/sites at construction level)"
+      lean: "HodgePilot.CycCarrier.sheafComposeEquiv, HodgePilot.CycCarrier.zSheafCarrierEquiv, HodgePilot.CycCarrier.spliceClass_mapExactFunctor, HodgePilot.CycCarrier.cartierδMod_eq, HodgePilot.CycCarrier.tensorUnit_eq_constantSheaf, HodgePilot.CycCarrier.cdivSiteAgreement, HodgePilot.CycCarrier.cdivCycleClass_siteMove"
+      module: "HodgePilot/CycCarrier.lean"
+      status: "proved"
+      note: "carrier transports for the cycle-class engine: a fully generic sheaf-category equivalence from any value-category equivalence (preserving sheafification; Mathlib-only sections, upstream-shaped), its Z-modules-vs-abelian-groups instantiation with exactness packages both ways, Ext transport and re-anchoring equivalences, the Cartier short exact sequence and its connecting class moved to the module carrier, the monoidal unit identified with the Z-constant sheaf by rfl, the named documentation Prop CartierClass.CDivSiteAgreement now PROVED (small-Zariski vs small-affine agreement of Cartier divisor groups), and the alignment receipt that the divisor-level cycle class of moved divisor data is the first Chern class of the moved divisor class at chernOneF's home carrier; NO pairing, cup product, or intersection product on any (hyper)cohomology carrier is constructed, claimed, or implied; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
