@@ -800,6 +800,16 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: "comparator_ext.json"
+  - declaration: "HodgePilot.ProjectiveLineSmooth.instIsStandardSmoothOfRelativeDimensionPoly"
+    file: "HodgePilot/ProjectiveLineSmooth.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProjectiveLineSmooth.instSmoothOfRelativeDimensionStructMor"
+    file: "HodgePilot/ProjectiveLineSmooth.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
   - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
     file: "HodgePilot/CycSplitEngine.lean"
     sorry_count: 0
@@ -888,7 +898,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3974 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3982 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1376,6 +1386,12 @@ alignment:
       module: "HodgePilot/ProjectiveLineUnits.lean"
       status: "proved"
       note: "golden-path wave 2, the first genuine nonvanishing theorem on the calibration object: each Proj chart of P^1 is exhibited as a polynomial ring in one variable over C by a C-algebra isomorphism (one grade-zero constants source shared by both charts, with the constants comparison proved at the function-field germ - no instance diamond), and the class of wave 1's point-divisor datum is PROVED nonzero in H^1(X, O^*) in the sense of Mathlib's Sheaf.H, valuation-free via non-principality (chart units are constants; the endgame closes in the function-field units, never the overlap ring); shipped with its falsifier suite - the same machinery proves the principal-divisor class of the coordinate function IS zero (the negative control), the range exclusion of the point divisor from principal divisors, rfl-receipts pinning the theorem's subject to wave 1's literal Mayer-Vietoris glue datum (definitional receipts, labelled as receipts), nontriviality of the carrier group, and small-affine-site transport of the nonvanishing; NO Picard group is constructed or identified, NO degree homomorphism is claimed, and no de Rham or Betti nonvanishing is stated (those are the separately-planned calibration rungs); nothing here makes the Hodge conjecture statable"
+
+    - source: "smoothness of the projective line over C: the structure morphism is smooth of relative dimension one (Hartshorne II.8 / EGA IV.17 for the classical referent; here as Mathlib's AlgebraicGeometry.SmoothOfRelativeDimension instance)"
+      lean: "HodgePilot.ProjectiveLineSmooth.instIsStandardSmoothOfRelativeDimensionPoly, HodgePilot.ProjectiveLineSmooth.isStandardSmoothOfRelativeDimension_away, HodgePilot.ProjectiveLineSmooth.locally_isStandardSmooth_away, HodgePilot.ProjectiveLineSmooth.awayι_structMor, HodgePilot.ProjectiveLineSmooth.instSmoothOfRelativeDimensionStructMor, HodgePilot.ProjectiveLineSmooth.instSmoothStructMor"
+      module: "HodgePilot/ProjectiveLineSmooth.lean"
+      status: "proved"
+      note: "the last instance the proper-scope Hodge predicate needed on P^1: generic-n standard-smoothness of polynomial algebras over C (existence-form class inhabited from the library's submersive-presentation anchor; no such instance at the Mathlib pin - upstream-shaped), transported to both Proj chart rings along wave 2's C-algebra isomorphisms, and assembled into SmoothOfRelativeDimension 1 for the structure morphism via the pin's Zariski-local-at-source consumption pattern on the standard chart cover; receipt: the smooth+proper instance pair the predicate machinery consumes synthesizes by inferInstance with no hypothesized binders (no predicate statement is made in this module); relative dimension only, never Krull; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
