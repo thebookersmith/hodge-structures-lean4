@@ -113,6 +113,7 @@ import HodgePilot.ProjectiveLine
 import HodgePilot.TwoChartResidue
 import HodgePilot.ProjectiveLineUnits
 import HodgePilot.ProjectiveLineSmooth
+import HodgePilot.ProjectivityWitness
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4338,3 +4339,17 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.ProjectiveLineSmooth.iSup_basicOpen_X_eq_top
 #print axioms HodgePilot.ProjectiveLineSmooth.instSmoothOfRelativeDimensionStructMor
 #print axioms HodgePilot.ProjectiveLineSmooth.instSmoothStructMor
+#print axioms HodgePilot.ProjectivityWitness.projModel
+#print axioms HodgePilot.ProjectivityWitness.projectiveLine_eq_projModel
+#print axioms HodgePilot.ProjectivityWitness.modelGradeZero_algebraMap_bijective
+#print axioms HodgePilot.ProjectivityWitness.modelGradeZeroEquiv
+#print axioms HodgePilot.ProjectivityWitness.modelStructMor
+#print axioms HodgePilot.ProjectivityWitness.modelStructMor_one
+#print axioms HodgePilot.ProjectivityWitness.IsProjectiveWitnessed
+#print axioms HodgePilot.ProjectivityWitness.IsProjectiveWitnessedOver
+#print axioms HodgePilot.ProjectivityWitness.isProjectiveWitnessed_of_over
+#print axioms HodgePilot.ProjectivityWitness.isClosedImmersion_id
+#print axioms HodgePilot.ProjectivityWitness.isProjectiveWitnessed_projModel
+#print axioms HodgePilot.ProjectivityWitness.isProjectiveWitnessedOver_modelStructMor
+#print axioms HodgePilot.ProjectivityWitness.isProjectiveWitnessed_p1
+#print axioms HodgePilot.ProjectivityWitness.isProjectiveWitnessedOver_structMor
