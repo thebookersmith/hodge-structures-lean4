@@ -112,6 +112,7 @@ import HodgePilot.CalibrationZero
 import HodgePilot.ProjectiveLine
 import HodgePilot.TwoChartResidue
 import HodgePilot.ProjectiveLineUnits
+import HodgePilot.ProjectiveLineSmooth
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4329,3 +4330,11 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.ProjectiveLineUnits.nontrivial_unitsH1
 #print axioms HodgePilot.ProjectiveLineUnits.dinfClassAffine_ne_zero
 #print axioms HodgePilot.ProjectiveLineUnits.cdivClassAffine_dinfAffine_ne_zero
+#print axioms HodgePilot.ProjectiveLineSmooth.instIsStandardSmoothOfRelativeDimensionPoly
+#print axioms HodgePilot.ProjectiveLineSmooth.isStandardSmoothOfRelativeDimension_away
+#print axioms HodgePilot.ProjectiveLineSmooth.fin_two_ne_one_sub
+#print axioms HodgePilot.ProjectiveLineSmooth.locally_isStandardSmooth_away
+#print axioms HodgePilot.ProjectiveLineSmooth.awayι_structMor
+#print axioms HodgePilot.ProjectiveLineSmooth.iSup_basicOpen_X_eq_top
+#print axioms HodgePilot.ProjectiveLineSmooth.instSmoothOfRelativeDimensionStructMor
+#print axioms HodgePilot.ProjectiveLineSmooth.instSmoothStructMor
