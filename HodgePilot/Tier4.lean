@@ -119,6 +119,7 @@ import HodgePilot.CalibrationDegreeFour
 import HodgePilot.ProjectivePlane
 import HodgePilot.CycSpliceIterate
 import HodgePilot.StatementScope
+import HodgePilot.ProjectiveLineDetection
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4692,3 +4693,38 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.StatementScope.hodgeShapeOfInputsProjective_iff_proper
 #print axioms HodgePilot.StatementScope.projectiveScope_p1
 #print axioms HodgePilot.StatementScope.properBinders_p1
+#print axioms HodgePilot.ProjectiveLineDetection.singleShiftedHom_naturality
+#print axioms HodgePilot.ProjectiveLineDetection.isIso_singleShiftedHom
+#print axioms HodgePilot.ProjectiveLineDetection.singleOneToHyper
+#print axioms HodgePilot.ProjectiveLineDetection.singleOneToHyper_apply
+#print axioms HodgePilot.ProjectiveLineDetection.chernShape_eq_hyperHMap
+#print axioms HodgePilot.ProjectiveLineDetection.singleOneToHyper_bijective
+#print axioms HodgePilot.ProjectiveLineDetection.singleOneHyperEquiv
+#print axioms HodgePilot.ProjectiveLineDetection.singleOneHyperEquiv_apply
+#print axioms HodgePilot.ProjectiveLineDetection.singleOneToHyper_naturality
+#print axioms HodgePilot.ProjectiveLineDetection.isZero_deRhamSheafAb
+#print axioms HodgePilot.ProjectiveLineDetection.isZero_truncOne_X
+#print axioms HodgePilot.ProjectiveLineDetection.truncOneXOneIso
+#print axioms HodgePilot.ProjectiveLineDetection.truncSingleXIso
+#print axioms HodgePilot.ProjectiveLineDetection.truncSingleXIso_one_hom
+#print axioms HodgePilot.ProjectiveLineDetection.truncOneIso
+#print axioms HodgePilot.ProjectiveLineDetection.chernOneSingle_comp_truncOneIso
+#print axioms HodgePilot.ProjectiveLineDetection.truncationBridgeAff
+#print axioms HodgePilot.ProjectiveLineDetection.truncationBridgeAff_chernOneTrunc
+#print axioms HodgePilot.ProjectiveLineDetection.instPreservesFiniteLimitsSiteToSpaceFunctor
+#print axioms HodgePilot.ProjectiveLineDetection.instPreservesFiniteColimitsSiteToSpaceFunctor
+#print axioms HodgePilot.ProjectiveLineDetection.omegaSiteToSpace
+#print axioms HodgePilot.ProjectiveLineDetection.truncationBridge
+#print axioms HodgePilot.ProjectiveLineDetection.gradedTruncationDetection
+#print axioms HodgePilot.ProjectiveLineDetection.truncationBridge_symm_edgeClassH_ne_zero
+#print axioms HodgePilot.ProjectiveLineDetection.nontrivial_hyperHTruncTwo
+#print axioms HodgePilot.ProjectiveLineDetection.dinfCycleClassTrunc
+#print axioms HodgePilot.ProjectiveLineDetection.dinfCycleClassTrunc_def
+#print axioms HodgePilot.ProjectiveLineDetection.dinfCycleClassTrunc_ι
+#print axioms HodgePilot.ProjectiveLineDetection.dinfCycleClass_mem_witness
+#print axioms HodgePilot.ProjectiveLineDetection.truncationBridgeAff_dinfCycleClassTrunc
+#print axioms HodgePilot.ProjectiveLineDetection.truncationBridge_dinfCycleClassTrunc
+#print axioms HodgePilot.ProjectiveLineDetection.chernOneTrunc_principal
+#print axioms HodgePilot.ProjectiveLineDetection.GradedEdgeIdentification
+#print axioms HodgePilot.ProjectiveLineDetection.truncationBridge_dinfCycleClassTrunc_ne_zero_of_identification
+#print axioms HodgePilot.ProjectiveLineDetection.dinfCycleClassTrunc_ne_zero_of_identification
