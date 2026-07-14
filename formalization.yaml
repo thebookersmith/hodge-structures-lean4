@@ -703,6 +703,36 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.CochainGlobal.gammaComparison"
+    file: "HodgePilot/CochainGlobal.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CochainGlobal.gammaComparison_surjective"
+    file: "HodgePilot/CochainGlobal.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CochainGlobal.gammaQuotientEquiv"
+    file: "HodgePilot/CochainGlobal.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.DescentUnconditional.unconditionalSpaceDescentEquiv"
+    file: "HodgePilot/DescentUnconditional.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.DescentUnconditional.spaceDescentEquivCPoints"
+    file: "HodgePilot/DescentUnconditional.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.DescentUnconditional.sheafHEquivOfSectionsCohomologyEquiv"
+    file: "HodgePilot/DescentUnconditional.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -766,7 +796,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3623 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3661 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1209,6 +1239,17 @@ alignment:
       module: "HodgePilot/CochainAcyclic.lean"
       status: "proved"
       note: "the S5e theorem, assembled from the parametric acyclicity engine (AcyclicClassC), the flasque embedding (FlasqueEmbed), and the relative Gamma-surjectivity lemma (SingularGammaRel): on a paracompact Hausdorff space all of whose opens are paracompact - in particular on any metrizable space, and in particular on the analytic point-spaces CPoints A and SPoints of any finite-type C-algebra - every sheafified cochain sheaf has subsingleton sheaf cohomology in every positive degree; this is a sheaf-cohomology statement about the sheafified cochain carriers ONLY: the identification of sheaf cohomology with singular cohomology remains the named, undeclared, unproven Prop P4 (SingularSheafComparison), untouched by this module; nothing here makes the Hodge conjecture statable"
+
+    - source: "the comparison of global singular cochains with global sections of the sheafified cochain complex: constructed map, kernel characterization, and degreewise surjectivity on paracompact Hausdorff spaces (Warner Ch. 5 / Spanier 6.7-6.8 territory, at exactly the degreewise scope proven)"
+      lean: "HodgePilot.CochainGlobal.gammaComparison, HodgePilot.CochainGlobal.ker_gammaComparison, HodgePilot.CochainGlobal.gammaComparison_surjective, HodgePilot.CochainGlobal.gammaQuotientEquiv, HodgePilot.CochainGlobal.gammaComparison_injective_degreeZero"
+      module: "HodgePilot/CochainGlobal.lean"
+      status: "proved"
+      note: "the comparison chain map from global singular cochains to global sections of the sheafified cochain complex, with kernel exactly the locally-zero cochains in every degree on any space, degreewise surjectivity on every paracompact Hausdorff space (first-vertex selection-cochain device), the degreewise group identification of sections with cochains-modulo-locally-zero, and degree-0 injectivity; the COHOMOLOGICAL identification (that the locally-zero subcomplex is cohomologically trivial) is NOT proven and is explicitly negated in the module: the in-module probe established that every known proof routes through chain-level barycentric subdivision machinery absent from this Mathlib pin (grep receipts recorded), so H-level comparison remains exactly the named Prop P4 (SingularSheafComparison); nothing here makes the Hodge conjecture statable"
+    - source: "sheaf cohomology of the constant sheaf is computed by global sections of the sheafified cochain complex on metrizable strongly-locally-contractible spaces (the descent/hypercohomology assembly, now unconditional via the acyclicity theorem)"
+      lean: "HodgePilot.DescentUnconditional.unconditionalSpaceDescentEquiv, HodgePilot.DescentUnconditional.spaceDescentEquivCPoints, HodgePilot.DescentUnconditional.spaceDescentEquivSPoints, HodgePilot.DescentUnconditional.sheafHEquivOfSectionsCohomologyEquiv, HodgePilot.DescentUnconditional.spaceDescentZeroEquivSlc"
+      module: "HodgePilot/DescentUnconditional.lean"
+      status: "proved"
+      note: "the conditional descent assemblies with their acyclicity binders discharged by CochainAcyclic: on a metrizable strongly-locally-contractible space the sheaf cohomology of the constant Q-sheaf is unconditionally identified, as additive groups in every degree, with the cohomology of global sections of the sheafified cochain complex, instantiated at CPoints and SPoints of finite-type C-algebras smooth of relative dimension d (the SLC input exists only at smooth scope, as disclosed); this is NOT an identification with singular cohomology - that remains the named Prop P4 - and the module ships the one-line composition receipt that would retire P4 the moment a cohomology-level global-sections identification exists; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
