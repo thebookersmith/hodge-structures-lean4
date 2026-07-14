@@ -106,3 +106,6 @@ import HodgePilot.ProperFormsAssembly
 import HodgePilot.ContentAnchor
 import HodgePilot.HodgeFlagProper
 import HodgePilot.ExtSplice
+import HodgePilot.AcyclicClassC
+import HodgePilot.SingularGamma
+import HodgePilot.ComodSurj

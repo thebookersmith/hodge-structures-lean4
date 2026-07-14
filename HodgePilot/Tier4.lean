@@ -97,6 +97,9 @@ import HodgePilot.ProperFormsAssembly
 import HodgePilot.ContentAnchor
 import HodgePilot.HodgeFlagProper
 import HodgePilot.ExtSplice
+import HodgePilot.AcyclicClassC
+import HodgePilot.SingularGamma
+import HodgePilot.ComodSurj
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -3845,3 +3848,89 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.ExtSplice.spliceClass_zero
 #print axioms HodgePilot.ExtSplice.spliceHom
 #print axioms HodgePilot.ExtSplice.spliceClass_eq_zero_of_splitting
+#print axioms HodgePilot.AcyclicClassC.subsingleton_ext_one_of_liftable
+#print axioms HodgePilot.AcyclicClassC.subsingleton_ext_succ_of_shortExact
+#print axioms HodgePilot.AcyclicClassC.IsSectionsSurjectiveKernel
+#print axioms HodgePilot.AcyclicClassC.isSectionsSurjectiveKernel_of_injective
+#print axioms HodgePilot.AcyclicClassC.exists_lift_of_isSectionsSurjectiveKernel
+#print axioms HodgePilot.AcyclicClassC.subsingleton_H_one_of_isSectionsSurjectiveKernel
+#print axioms HodgePilot.AcyclicClassC.subsingleton_H_of_isSectionsSurjectiveKernel_class
+#print axioms HodgePilot.AcyclicClassC.space_isSectionsSurjectiveKernel_of_injective
+#print axioms HodgePilot.AcyclicClassC.space_subsingleton_H_one_of_isSectionsSurjectiveKernel
+#print axioms HodgePilot.AcyclicClassC.space_subsingleton_H_of_isSectionsSurjectiveKernel_class
+#print axioms HodgePilot.SingularGamma.res_res'
+#print axioms HodgePilot.SingularGamma.app_res
+#print axioms HodgePilot.SingularGamma.res_zero'
+#print axioms HodgePilot.SingularGamma.res_add'
+#print axioms HodgePilot.SingularGamma.res_sum'
+#print axioms HodgePilot.SingularGamma.hom_sum_apply
+#print axioms HodgePilot.SingularGamma.exists_stalk_toSheafify_preimage
+#print axioms HodgePilot.SingularGamma.stalk_presheafToSheaf_map_toSheafify
+#print axioms HodgePilot.SingularGamma.stalkFunctor_map_partitionEndo_apply_eq_zero
+#print axioms HodgePilot.SingularGamma.partitionEndoSheaf_app_disjoint
+#print axioms HodgePilot.SingularGamma.pairOpens
+#print axioms HodgePilot.SingularGamma.pairHoms
+#print axioms HodgePilot.SingularGamma.pairSections
+#print axioms HodgePilot.SingularGamma.pairSections_isCompatible
+#print axioms HodgePilot.SingularGamma.extendByZero_existsUnique
+#print axioms HodgePilot.SingularGamma.extendByZero
+#print axioms HodgePilot.SingularGamma.extendByZero_res
+#print axioms HodgePilot.SingularGamma.extendByZero_res_compl
+#print axioms HodgePilot.SingularGamma.extendByZero_eq
+#print axioms HodgePilot.SingularGamma.extendByZero_res_of_le
+#print axioms HodgePilot.SingularGamma.sum_res_drop
+#print axioms HodgePilot.SingularGamma.res_psum
+#print axioms HodgePilot.SingularGamma.locFinSum_existsUnique
+#print axioms HodgePilot.SingularGamma.locFinSum
+#print axioms HodgePilot.SingularGamma.locFinSum_res
+#print axioms HodgePilot.SingularGamma.locFinSum_unique
+#print axioms HodgePilot.SingularGamma.locFinSum_res_adequate
+#print axioms HodgePilot.SingularGamma.locFinSum_add
+#print axioms HodgePilot.SingularGamma.sum_partitionEndo_app_apply
+#print axioms HodgePilot.SingularGamma.sum_stalkFunctor_map_partitionEndo_apply
+#print axioms HodgePilot.SingularGamma.sum_partitionEndoSheaf_app_apply
+#print axioms HodgePilot.SingularGamma.partitionEndoSheaf_app_supp
+#print axioms HodgePilot.SingularGamma.partitionSum_eq_id
+#print axioms HodgePilot.SingularGamma.exists_pack
+#print axioms HodgePilot.SingularGamma.comp_app_apply_eq_zero
+#print axioms HodgePilot.SingularGamma.app_injective_of_mono
+#print axioms HodgePilot.SingularGamma.exists_local_lift
+#print axioms HodgePilot.SingularGamma.existsUnique_section_preimage
+#print axioms HodgePilot.SingularGamma.exists_subordinate_partition
+#print axioms HodgePilot.SingularGamma.exists_correction
+#print axioms HodgePilot.SingularGamma.gammaSurjective_of_shortExact_sheafifiedCochain
+#print axioms HodgePilot.rTensor_pairLeft_assoc_symm
+#print axioms HodgePilot.pairLeft_lTensor
+#print axioms HodgePilot.sum_tmul_pairLeft
+#print axioms HodgePilot.matrixCoeffComodHom
+#print axioms HodgePilot.matrixCoeffComodHom_toLinearMap
+#print axioms HodgePilot.matrixCoeffComodHom_apply
+#print axioms HodgePilot.iSup_range_matrixCoeffComodHom_eq_top
+#print axioms HodgePilot.coactionCoordHom
+#print axioms HodgePilot.coactionCoordHom_apply
+#print axioms HodgePilot.coaction_eq_sum_coordHom
+#print axioms HodgePilot.eq_zero_of_forall_coactionCoordHom_eq_zero
+#print axioms HodgePilot.comodCatHasFiniteProducts
+#print axioms HodgePilot.comodCatHasFiniteBiproducts
+#print axioms HodgePilot.exists_mono_biproduct_regular
+#print axioms HodgePilot.mixLeft_pieceFunctional_memberCoaction
+#print axioms HodgePilot.ker_rTensor_eq_range_rTensor_subtype
+#print axioms HodgePilot.pieceMap_mem_of_comodHom
+#print axioms HodgePilot.comapSubHodge
+#print axioms HodgePilot.mem_comapSubHodge_iff
+#print axioms HodgePilot.subMember
+#print axioms HodgePilot.subMemberIncl
+#print axioms HodgePilot.prodMember
+#print axioms HodgePilot.prodMemberFst
+#print axioms HodgePilot.prodMemberSnd
+#print axioms HodgePilot.CoveredSub
+#print axioms HodgePilot.coveredSub_mono
+#print axioms HodgePilot.coveredSub_bot
+#print axioms HodgePilot.coveredSub_sup
+#print axioms HodgePilot.coveredSub_biSup
+#print axioms HodgePilot.bot_coaction_stable
+#print axioms HodgePilot.exists_comodHom_range_eq
+#print axioms HodgePilot.exists_injective_comodHom_range_eq
+#print axioms HodgePilot.exists_iso_of_injective_covered
+#print axioms HodgePilot.essSurj_toComod_of_polarizable
+#print axioms HodgePilot.toComod_isEquivalence_of_polarizable
