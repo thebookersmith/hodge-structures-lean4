@@ -150,7 +150,7 @@ The library has grown well beyond the original pilot. The tour below is
 organized by layer; for the exhaustive, per-declaration statement of scope and
 fidelity, read [`formalization.yaml`](formalization.yaml). A single headline
 figure: as of the latest audit witness in [`audit/`](audit/), the library
-comprises **3,591 kernel-audited declarations** across over one hundred files,
+comprises **3,623 kernel-audited declarations** across over one hundred files,
 all on the standard three axioms with zero sorries. That number grows; the
 `audit/` logs and `formalization.yaml` are the live source of truth, and this
 README hardcodes no other counts.
@@ -383,15 +383,19 @@ certificate that the project proves exactly what these pure-Mathlib statements
 say. If it did not, `Solution` would fail to build.
 
 The extension pair `ChallengeExt.lean` / `SolutionExt.lean` (paired by
-[`comparator_ext.json`](comparator_ext.json)) does the same for fourteen
+[`comparator_ext.json`](comparator_ext.json)) does the same for sixteen
 headline flags that have no pure-Mathlib spelling — the c₁ map into F¹, the
 manifold theorems (affine and all-smooth-scheme), the one-variable resolution,
 the junction shapes with their named-hypothesis inputs carried as explicit
 binders, the abelian instance, the neutral-Tannakian ingredient list at weight
 0 (unbundled into Mathlib vocabulary), the categorical splitting isomorphism,
 the Chow group's defining relation, the algebraic de Rham `H⁰` computations,
-E1-fullness of the comparison functor at polarizable words, and the certified
-marriage. These statements
+E1-fullness of the comparison functor at polarizable words, the certified
+marriage, the proper-scope marriage (the smooth-proper Hodge-class predicate
+is the registry predicate at the constructed data — properness carried,
+consumed by nothing), and the staged comodule equivalence at per-object
+polarizability (constructed-coalgebra codomain; not a reconstruction
+statement). These statements
 reference project-constructed carriers, so, unlike `Challenge.lean`, the
 extension imports `HodgePilot`: the certified claim is "the shipped declaration
 inhabits this stated type" (existence flags in `Nonempty` form), which is the

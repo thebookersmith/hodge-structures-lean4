@@ -647,7 +647,7 @@ status:
     file: "HodgePilot/HodgeFlagProper.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.AcyclicClassC.subsingleton_H_of_isSectionsSurjectiveKernel_class"
     file: "HodgePilot/AcyclicClassC.lean"
     sorry_count: 0
@@ -675,6 +675,31 @@ status:
     comparator_config: ""
   - declaration: "HodgePilot.toComod_isEquivalence_of_polarizable"
     file: "HodgePilot/ComodSurj.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator_ext.json"
+  - declaration: "HodgePilot.FlasqueEmbed.godementEmbedFlasque"
+    file: "HodgePilot/FlasqueEmbed.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.FlasqueEmbed.isFlasque_of_injective"
+    file: "HodgePilot/FlasqueEmbed.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.SingularGammaRel.gammaSurjective_rel"
+    file: "HodgePilot/SingularGammaRel.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain"
+    file: "HodgePilot/CochainAcyclic.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_cpoints"
+    file: "HodgePilot/CochainAcyclic.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
@@ -741,7 +766,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3591 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3623 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1168,6 +1193,22 @@ alignment:
       module: "HodgePilot/ComodSurj.lean"
       status: "proved"
       note: "the Stage-6 completion of the comodule comparison: matrix-coefficient comodule homomorphisms out of the tautological word comodules jointly span the coefficient coalgebra; every finite-dimensional comodule embeds in a finite biproduct of regulars (coaction coordinates; derived finite-biproduct instances); essential surjectivity at polarizable scope in existence form (preimage-SubHodge plus polarization splitting); and the packaging: for polarizable V the comparison functor exhibits the generated subcategory as equivalent to the category of finite-dimensional comodules over the CONSTRUCTED coefficient Hopf algebra - the staged codomain, not a reconstruction; no Tannaka-type or duality-type claim is made, no category-level semisimplicity is asserted, every statement carries explicit per-object polarizability hypotheses, and the Mumford-Tate name carries its definitional caveat wherever it appears; nothing here makes the Hodge conjecture statable"
+
+    - source: "every abelian sheaf embeds in a flasque sheaf (the Godement construction: product of skyscrapers on stalks), and injective abelian sheaves are flasque (Godement, Topologie algebrique et theorie des faisceaux, II.4.3; Hartshorne III.2)"
+      lean: "HodgePilot.FlasqueEmbed.godementSheaf, HodgePilot.FlasqueEmbed.godementSheaf_isFlasque, HodgePilot.FlasqueEmbed.godementEmbedFlasque, HodgePilot.FlasqueEmbed.isFlasque_of_injective, HodgePilot.FlasqueEmbed.isFlasque_restrict"
+      module: "HodgePilot/FlasqueEmbed.lean"
+      status: "proved"
+      note: "fully generic topology/sheaf content with Mathlib-only imports (an upstream-shaped module): the Godement sheaf of pointwise stalk families is flasque, every abelian sheaf on a topological space admits a monomorphism into it, injective abelian sheaves are flasque (via the embedding and retract stability), and flasqueness restricts along open embeddings; no acyclicity of any concrete sheaf is stated here, and no comparison with any other cohomology theory; nothing here makes the Hodge conjecture statable"
+    - source: "surjectivity of sections over a paracompact open against sheafified cochain kernels - the relative form of the Gamma-surjectivity lemma (Godement II.3.7 pattern, relativized to opens)"
+      lean: "HodgePilot.SingularGammaRel.exists_subordinate_partition_rel, HodgePilot.SingularGammaRel.exists_correction_rel, HodgePilot.SingularGammaRel.gammaSurjective_rel, HodgePilot.SingularGammaRel.relativeLemmaW"
+      module: "HodgePilot/SingularGammaRel.lean"
+      status: "proved"
+      note: "the SingularGamma partition/correction calculus re-run over an arbitrary open W with paracompact subspace topology while staying on the ambient space: subordinate partitions relative to W (closure transport along the open inclusion), the correction family with supports intersected with W, and the relative Lemma W - for every short exact sequence of abelian sheaves on X whose kernel is a sheafified cochain sheaf, sections over W surject; same claim discipline as SingularGamma: 'singular' only for genuine presheaf-level cochain objects, no acyclicity claimed in this module, nothing identifies sheaf cohomology with singular cohomology in any degree; nothing here makes the Hodge conjecture statable"
+    - source: "vanishing of higher sheaf cohomology of the sheafified cochain sheaves on paracompact Hausdorff spaces with hereditarily paracompact topology, in particular on metrizable spaces (the classical soft/fine acyclicity conclusion, reached here through flasque embeddings and relative Gamma-surjectivity; cf. Godement II.4, Warner Ch. 5)"
+      lean: "HodgePilot.CochainAcyclic.flasqueCokernel_sheafifiedCochain, HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain, HodgePilot.CochainAcyclic.paracompactSpace_opens_of_metrizableSpace, HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_of_metrizable, HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_cpoints, HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_spoints"
+      module: "HodgePilot/CochainAcyclic.lean"
+      status: "proved"
+      note: "the S5e theorem, assembled from the parametric acyclicity engine (AcyclicClassC), the flasque embedding (FlasqueEmbed), and the relative Gamma-surjectivity lemma (SingularGammaRel): on a paracompact Hausdorff space all of whose opens are paracompact - in particular on any metrizable space, and in particular on the analytic point-spaces CPoints A and SPoints of any finite-type C-algebra - every sheafified cochain sheaf has subsingleton sheaf cohomology in every positive degree; this is a sheaf-cohomology statement about the sheafified cochain carriers ONLY: the identification of sheaf cohomology with singular cohomology remains the named, undeclared, unproven Prop P4 (SingularSheafComparison), untouched by this module; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
