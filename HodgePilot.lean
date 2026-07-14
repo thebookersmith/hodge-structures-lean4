@@ -112,3 +112,5 @@ import HodgePilot.ComodSurj
 import HodgePilot.FlasqueEmbed
 import HodgePilot.SingularGammaRel
 import HodgePilot.CochainAcyclic
+import HodgePilot.CochainGlobal
+import HodgePilot.DescentUnconditional

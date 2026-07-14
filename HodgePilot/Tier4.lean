@@ -103,6 +103,8 @@ import HodgePilot.ComodSurj
 import HodgePilot.FlasqueEmbed
 import HodgePilot.SingularGammaRel
 import HodgePilot.CochainAcyclic
+import HodgePilot.CochainGlobal
+import HodgePilot.DescentUnconditional
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -3969,3 +3971,41 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_of_metrizable
 #print axioms HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_cpoints
 #print axioms HodgePilot.CochainAcyclic.subsingleton_H_sheafifiedCochain_spoints
+#print axioms HodgePilot.CochainGlobal.gammaSingularComplex
+#print axioms HodgePilot.CochainGlobal.gammaSheafifiedComplex
+#print axioms HodgePilot.CochainGlobal.gammaComparison
+#print axioms HodgePilot.CochainGlobal.gammaComparison_f_apply
+#print axioms HodgePilot.CochainGlobal.pres_res_res
+#print axioms HodgePilot.CochainGlobal.unit_res
+#print axioms HodgePilot.CochainGlobal.unit_partitionEndo_app
+#print axioms HodgePilot.CochainGlobal.LocallyZero
+#print axioms HodgePilot.CochainGlobal.gammaComparison_eq_zero_iff
+#print axioms HodgePilot.CochainGlobal.locallyZeroSubgroup
+#print axioms HodgePilot.CochainGlobal.ker_gammaComparison
+#print axioms HodgePilot.CochainGlobal.SimplexIn
+#print axioms HodgePilot.CochainGlobal.corestrict
+#print axioms HodgePilot.CochainGlobal.pushSimplex
+#print axioms HodgePilot.CochainGlobal.ambient_pushSimplex
+#print axioms HodgePilot.CochainGlobal.pushSimplex_corestrict
+#print axioms HodgePilot.CochainGlobal.corestrict_pushSimplex
+#print axioms HodgePilot.CochainGlobal.ι_res_cochain
+#print axioms HodgePilot.CochainGlobal.selectCochain
+#print axioms HodgePilot.CochainGlobal.ι_selectCochain
+#print axioms HodgePilot.CochainGlobal.res_selectCochain
+#print axioms HodgePilot.CochainGlobal.exists_localRep
+#print axioms HodgePilot.CochainGlobal.exists_adequate_open
+#print axioms HodgePilot.CochainGlobal.gammaComparison_surjective
+#print axioms HodgePilot.CochainGlobal.gammaQuotientEquiv
+#print axioms HodgePilot.CochainGlobal.point_eq_vertexPt
+#print axioms HodgePilot.CochainGlobal.eq_zero_of_locallyZero_degreeZero
+#print axioms HodgePilot.CochainGlobal.gammaComparison_injective_degreeZero
+#print axioms HodgePilot.CochainGlobal.gammaComparison_surjective_of_metrizable
+#print axioms HodgePilot.CochainGlobal.gammaQuotientEquiv_of_metrizable
+#print axioms HodgePilot.CochainGlobal.gammaComparison_surjective_cpoints
+#print axioms HodgePilot.CochainGlobal.gammaComparison_surjective_spoints
+#print axioms HodgePilot.DescentUnconditional.spaceDescentEquivOfParacompactOpens
+#print axioms HodgePilot.DescentUnconditional.unconditionalSpaceDescentEquiv
+#print axioms HodgePilot.DescentUnconditional.spaceDescentEquivCPoints
+#print axioms HodgePilot.DescentUnconditional.spaceDescentEquivSPoints
+#print axioms HodgePilot.DescentUnconditional.sheafHEquivOfSectionsCohomologyEquiv
+#print axioms HodgePilot.DescentUnconditional.spaceDescentZeroEquivSlc
