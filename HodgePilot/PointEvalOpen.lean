@@ -2,7 +2,9 @@ import HodgePilot.HodgeFlagAffine
 
 /-! # Evaluation of sections over arbitrary opens at analytic points
 
-Rung P1 of the proper-scope campaign: the evaluation-at-opens layer.
+Rung R1 of the proper-scope campaign (rungs labelled R1–R4 to avoid
+collision with the classical named `Prop`s P1–P6 of
+`HodgePilot.HodgePredicate`): the evaluation-at-opens layer.
 `HodgePilot.HodgeFlagAffine.sPointEval` evaluates GLOBAL sections at a
 scheme-theoretic ℂ-point; this file extends the evaluation to sections
 over an arbitrary Zariski open `U` containing the underlying point.  The

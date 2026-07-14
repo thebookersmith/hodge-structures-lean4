@@ -307,6 +307,23 @@ On top of these:
   general `p` is constructed; **no junction composite is claimed to be an
   isomorphism** (that is the unproved comparison statement), and **nothing here
   makes the Hodge conjecture statable.**
+- The **smooth-proper Hodge-class predicate with every input constructed**
+  (`PointEvalOpen`, `LocalChartRealize`, `ProperFormsAssembly`,
+  `HodgeFlagProper` — campaign rungs R1–R4): the affine restriction is removed.
+  Per-chart section realizations over arbitrary Zariski opens assemble, through
+  the same whisker/dense-subsite-adjunction pattern, into a comparison chain map
+  at scheme generality (`formsInputProper`), and the certified predicate is
+  instantiated at it: `IsHodgeClassProper`, for a ℂ-scheme whose structure
+  morphism is smooth of relative dimension `d` and proper, with the analytic
+  input certified at exactly the `ChartsResolution.quasiIso_augmentSingleCharts`
+  scope. The classical reading of this predicate is exactly as strong as the
+  named unproved `Prop`s P2 (comparison) and P6 (Hodge–de Rham degeneration)
+  plus the canonicity of the constructed inputs, and no stronger; properness is
+  carried by the definition and consumed by nothing in its body (it is this
+  pin's weakening of the classical projectivity hypothesis); **no map out of
+  the algebraic de Rham side is claimed to be an isomorphism or
+  quasi-isomorphism**, and **nothing here makes the Hodge conjecture
+  statable.**
 
 **Complex-manifold structure on smooth ℂ-schemes' point spaces.** Slice charts
 on the ℂ-points of a submersive presentation, via the analytic inverse function

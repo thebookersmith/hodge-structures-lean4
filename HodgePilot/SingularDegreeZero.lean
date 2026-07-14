@@ -5,7 +5,8 @@ import HodgePilot.LocallyContractible
 /-!
 # The degree-0 comparison: sheaf cohomology of the constant sheaf vs. singular cohomology
 
-This file proves the **degree-0 rung** (stage D0 of the P4 campaign memo) of the
+This file proves the **degree-0 rung** (stage D0 of the P4-`Prop`
+(`SingularSheafComparison`) campaign memo) of the
 future comparison between the program's two cohomology carriers, and only that
 rung.  The two carriers are, verbatim per the comparison discipline:
 

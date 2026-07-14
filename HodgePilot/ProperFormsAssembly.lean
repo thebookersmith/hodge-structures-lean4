@@ -1,16 +1,18 @@
 import HodgePilot.LocalChartRealize
 
 /-! # Pointwise assembly of the chartwise forms data over arbitrary opens
-# of a ℂ-scheme (proper-scope campaign, rung P3)
+# of a ℂ-scheme (proper-scope campaign, rung R3)
 
-Rung P3 of the proper-scope campaign: the per-chart section realization
+Rung R3 of the proper-scope campaign (rungs labelled R1–R4 to avoid
+collision with the classical named `Prop`s P1–P6 of
+`HodgePilot.HodgePredicate`): the per-chart section realization
 over arbitrary Zariski opens of a (not-necessarily-affine) ℂ-scheme, its
 restriction naturality, its d-compatibility, and the cross-chart
 compatibility (`IsCompat`) of the realized family — the mirror of
 `HodgePilot.HodgeFlagAffine` §§9–11 with every `[IsAffine X]` hypothesis
 removed.
 
-**Scope reassessment against the landed rung P2** (recorded here because
+**Scope reassessment against the landed rung R2** (recorded here because
 it changes the design of the assembly memo): the design memo priced this
 rung with a two-layer pointwise choice — an affine open through each
 point, then a basic open of its ring — with choice-independence within
@@ -267,7 +269,7 @@ theorem secRealizeChartOpen_add (c : GluedChart sX d) (p : ℕ) (W : X.Opens)
   exact Subtype.ext (funext fun _ => rfl)
 
 /-- **Restriction naturality of the per-chart section realization** (the
-input to the presheaf-level assembly of rung P4): realizing the
+input to the presheaf-level assembly of rung R4): realizing the
 restriction of a section to `V ≤ W` is restricting the realization. -/
 theorem secRealizeChartOpen_res (c : GluedChart sX d) (p : ℕ)
     {V W : X.Opens} (hVW : V ≤ W) (x : DR ℂ (Sec (cRingHom sX) W) p) :
@@ -430,7 +432,7 @@ The packaging of the realized family as an element of the
 compatible-families subgroup of `HodgePilot.AnalyticFormsCharts`, and as
 an additive map in the de Rham section — the deliverable of this rung.
 The chain map, the whiskering to the affine site, and every junction- or
-flag-shaped consequence are rung P4's and are deliberately NOT here. -/
+flag-shaped consequence are rung R4's and are deliberately NOT here. -/
 
 section FamilyAssembly
 

@@ -4,14 +4,16 @@ import HodgePilot.HodgeFlagCertified
 /-! # The proper-scope flag: the Hodge-class predicate at smooth-proper
 # scope, with the forms input constructed
 
-Rung P4 of the proper-scope campaign — the finisher.
+Rung R4 of the proper-scope campaign — the finisher.  (Campaign rungs
+are labelled R1–R4 to avoid collision with the classical named `Prop`s
+P1–P6 of `HodgePilot.HodgePredicate`, which are unrelated.)
 `HodgePilot.HodgeFlagCertified.IsHodgeClassProperCertified` shipped the
 Hodge-class predicate SHAPE at smooth-proper scope with every input slot
 instantiated at constructed (and, for the augmentation, certified) data
 EXCEPT the forms input `u`, which remained a hypothesis: it was
 constructed only at affine scope
 (`HodgePilot.HodgeFlagAffine.formsInputCharts`, whose realization
-calculus is keyed at the global section ring).  Rungs P1–P3
+calculus is keyed at the global section ring).  Rungs R1–R3
 (`HodgePilot.PointEvalOpen`, `HodgePilot.LocalChartRealize`,
 `HodgePilot.ProperFormsAssembly`) re-keyed that calculus at arbitrary
 Zariski opens and assembled, per open `W`, the additive map
@@ -292,7 +294,7 @@ the proper-scope campaign, constructed: from the space-side algebraic de
 Rham sheaf complex of `X` to the pushforward along `π` of the chartwise
 analytic de Rham complex, assembled from the per-chart section
 realizations over arbitrary Zariski opens
-(`HodgePilot.ProperFormsAssembly`, rungs P1–P3) through the
+(`HodgePilot.ProperFormsAssembly`, campaign rungs R1–R3) through the
 whisker/dense-subsite-adjunction pattern of `HodgePilot.HodgeFlagAffine`
 §12.  A constructed morphism of complexes; **no claim is made that it is
 (or induces) an isomorphism or a quasi-isomorphism**; no comparison

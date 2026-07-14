@@ -3,7 +3,9 @@ import HodgePilot.PointEvalOpen
 /-! # The local chart realization calculus: evaluation-realization of
 # sections over Zariski opens in glued-chart coordinates
 
-Rung P2 of the proper-scope campaign: the `HodgePilot.HodgeFlagAffine`
+Rung R2 of the proper-scope campaign (rungs labelled R1–R4 to avoid
+collision with the classical named `Prop`s P1–P6 of
+`HodgePilot.HodgePredicate`): the `HodgePilot.HodgeFlagAffine`
 §§2-8 realization calculus, re-keyed at section rings of Zariski opens
 (in particular affine opens) of a ℂ-scheme.  The affine file's calculus
 evaluates GLOBAL sections in chart coordinates; on a scheme whose global

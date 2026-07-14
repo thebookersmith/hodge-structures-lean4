@@ -146,14 +146,17 @@ nowhere here: the predicate simply reads the space-side carrier.
 
 ## Normalization
 
-No comparison map is constructed anywhere in this development, so no
-normalization is chosen: no `(2πi)^p` twist convention is pinned by
-anything in this file, and the named `Prop`s are existence-form
-statements, so none of them pins one either (for the classical twist
-conventions see Deligne, *Hodge cycles on abelian varieties*, LNM 900
-(1982), §1).  Membership in `F^p` is invariant under rescaling the
-(classical) comparison by `(2πi)^p`, since classically `F^p` is a
-ℂ-subspace.
+No comparison map is *claimed to be an isomorphism* anywhere in this
+development; the constructed realizations
+(`HodgePilot.HodgeFlagAffine.formsInputCharts`,
+`HodgePilot.HodgeFlagProper.formsInputProper`) embody the untwisted
+convention, and no `(2πi)^p` twist convention is pinned by anything in
+this file — the named `Prop`s are existence-form statements, so none of
+them pins one either (for the classical twist conventions see Deligne,
+*Hodge cycles on abelian varieties*, LNM 900 (1982), §1).  Membership in
+`F^p` is invariant under rescaling the (classical) comparison by
+`(2πi)^p`, since classically `F^p` is a ℂ-subspace, so no normalization
+is effectively pinned.
 
 ## Scalar structures
 

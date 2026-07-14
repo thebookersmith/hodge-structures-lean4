@@ -72,7 +72,8 @@ degree** on the schemes the construction actually reaches.
 **Not claimed, anywhere:** no statement is made about the scheme-level
 hypercohomology `HodgePilot.DeRhamSheaf.hyperHdR` of `𝔾ₘ` (relating the
 cohomology of global sections to hypercohomology is an affine-descent
-statement — compare the S5 acyclicity engine of the P4 campaign — and is
+statement — compare the S5 acyclicity engine of the P4-`Prop`
+(`SingularSheafComparison`) campaign — and is
 untouched here); no Betti-side or constant-sheaf-cohomology statement is
 made; no comparison theorem with any other cohomology theory is stated,
 implied, or approached; no degeneration statement is made; no Hodge-
