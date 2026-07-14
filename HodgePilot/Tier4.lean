@@ -124,6 +124,7 @@ import HodgePilot.PredicateAcceptance
 import HodgePilot.AcceptanceReceipts
 import HodgePilot.AffineVanishing
 import HodgePilot.GradedEdgeProof
+import HodgePilot.ExclusionEngine
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4882,3 +4883,87 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.GradedEdgeProof.gradedEdgeIdentification_receipt
 #print axioms HodgePilot.GradedEdgeProof.dinfCycleClassTrunc_ne_zero
 #print axioms HodgePilot.GradedEdgeProof.truncationBridge_dinfCycleClassTrunc_ne_zero
+#print axioms HodgePilot.ExclusionEngine.imageSubgroup
+#print axioms HodgePilot.ExclusionEngine.imageSubgroup_def
+#print axioms HodgePilot.ExclusionEngine.mem_imageSubgroup
+#print axioms HodgePilot.ExclusionEngine.mem_imageSubgroup_of_eq
+#print axioms HodgePilot.ExclusionEngine.zero_mem_imageSubgroup
+#print axioms HodgePilot.ExclusionEngine.imageSubgroup_mono
+#print axioms HodgePilot.ExclusionEngine.imageSubgroup_eq_range
+#print axioms HodgePilot.ExclusionEngine.ExcludedFrom
+#print axioms HodgePilot.ExclusionEngine.excludedFrom_iff
+#print axioms HodgePilot.ExclusionEngine.not_excludedFrom_apply
+#print axioms HodgePilot.ExclusionEngine.not_excludedFrom_zero
+#print axioms HodgePilot.ExclusionEngine.ExcludedFrom.ne_zero
+#print axioms HodgePilot.ExclusionEngine.ExcludedFrom.ne_apply
+#print axioms HodgePilot.ExclusionEngine.imageSubgroup_eq_bot_of_forall_eq_zero
+#print axioms HodgePilot.ExclusionEngine.excludedFrom_of_forall_eq_zero
+#print axioms HodgePilot.ExclusionEngine.excludedFrom_anti
+#print axioms HodgePilot.ExclusionEngine.imageSubgroup_eq_bot_of_subsingleton
+#print axioms HodgePilot.ExclusionEngine.imageSubgroup_eq_top_of_subsingleton
+#print axioms HodgePilot.ExclusionEngine.not_excludedFrom_of_subsingleton
+#print axioms HodgePilot.ExclusionEngine.range_eq_bot_of_forall_eq_zero
+#print axioms HodgePilot.ExclusionEngine.notMem_range_of_forall_eq_zero
+#print axioms HodgePilot.ExclusionEngine.lt_of_eq_bot_of_mem_of_ne_zero
+#print axioms HodgePilot.ExclusionEngine.divisorClassImage
+#print axioms HodgePilot.ExclusionEngine.divisorClassImage_receipt
+#print axioms HodgePilot.ExclusionEngine.principalClassImage
+#print axioms HodgePilot.ExclusionEngine.principalClassImage_receipt
+#print axioms HodgePilot.ExclusionEngine.principalClassImage_eq_bot
+#print axioms HodgePilot.ExclusionEngine.principalClassImage_le_divisorClassImage
+#print axioms HodgePilot.ExclusionEngine.chernOneImage
+#print axioms HodgePilot.ExclusionEngine.divisorCycleImage
+#print axioms HodgePilot.ExclusionEngine.divisorCycleImage_receipt
+#print axioms HodgePilot.ExclusionEngine.divisorCycleImage_le_chernOneImage
+#print axioms HodgePilot.ExclusionEngine.principalCycleImage
+#print axioms HodgePilot.ExclusionEngine.principalCycleImage_eq_bot
+#print axioms HodgePilot.ExclusionEngine.principalCycleImage_le_divisorCycleImage
+#print axioms HodgePilot.ExclusionEngine.spliceImage
+#print axioms HodgePilot.ExclusionEngine.spliceImage_receipt
+#print axioms HodgePilot.ExclusionEngine.spliceNInto_mem_spliceImage
+#print axioms HodgePilot.ExclusionEngine.zero_mem_spliceImage
+#print axioms HodgePilot.ExclusionEngine.spliceLandImage
+#print axioms HodgePilot.ExclusionEngine.spliceImage_le_spliceLandImage
+#print axioms HodgePilot.ExclusionEngine.ExcludedAtLevel
+#print axioms HodgePilot.ExclusionEngine.excludedAtLevel_iff
+#print axioms HodgePilot.ExclusionEngine.not_excludedAtLevel_spliceNInto
+#print axioms HodgePilot.ExclusionEngine.spliceLand_one_pairedClass
+#print axioms HodgePilot.ExclusionEngine.spliceNInto_one_eq
+#print axioms HodgePilot.ExclusionEngine.pairedImage
+#print axioms HodgePilot.ExclusionEngine.pairedImage_le_spliceLandImage
+#print axioms HodgePilot.ExclusionEngine.BoundedDegreeSpanBridge
+#print axioms HodgePilot.ExclusionEngine.BoundedDegreeExclusionBridge
+#print axioms HodgePilot.ExclusionEngine.BridgeAdequacy
+#print axioms HodgePilot.ExclusionEngine.boundedDegreeSpanBridge_of_adequacy
+#print axioms HodgePilot.ExclusionEngine.boundedDegreeExclusionBridge_of_adequacy
+#print axioms HodgePilot.ExclusionEngine.dinfClass_mem_divisorClassImage
+#print axioms HodgePilot.ExclusionEngine.dinfClass_excludedFrom_principal
+#print axioms HodgePilot.ExclusionEngine.dinfClass_notMem_principalClassImage
+#print axioms HodgePilot.ExclusionEngine.principalClassImage_lt_divisorClassImage_p1
+#print axioms HodgePilot.ExclusionEngine.dinfCycleClass_mem_divisorCycleImage
+#print axioms HodgePilot.ExclusionEngine.divisorTruncImage
+#print axioms HodgePilot.ExclusionEngine.principalTruncImage
+#print axioms HodgePilot.ExclusionEngine.dinfCycleClassTrunc_mem_divisorTruncImage
+#print axioms HodgePilot.ExclusionEngine.principalTruncImage_eq_bot
+#print axioms HodgePilot.ExclusionEngine.dinfCycleClassTrunc_excludedFrom_principal
+#print axioms HodgePilot.ExclusionEngine.dinfCycleClassTrunc_notMem_principalTruncImage
+#print axioms HodgePilot.ExclusionEngine.principalTruncImage_lt_divisorTruncImage
+#print axioms HodgePilot.ExclusionEngine.subsingleton_spliceLevelOne_p1
+#print axioms HodgePilot.ExclusionEngine.spliceImage_p1_one_eq_bot
+#print axioms HodgePilot.ExclusionEngine.spliceImage_p1_one_eq_top
+#print axioms HodgePilot.ExclusionEngine.not_excludedAtLevel_one_p1
+#print axioms HodgePilot.ExclusionEngine.dinfPairedInto_mem_spliceImage
+#print axioms HodgePilot.ExclusionEngine.spliceNInto_one_dinf_engine
+#print axioms HodgePilot.ExclusionEngine.pairedImage_p1_eq_bot
+#print axioms HodgePilot.ExclusionEngine.linesTuple
+#print axioms HodgePilot.ExclusionEngine.linesTuple_zero
+#print axioms HodgePilot.ExclusionEngine.linesTuple_one
+#print axioms HodgePilot.ExclusionEngine.spliceNInto_linesTuple
+#print axioms HodgePilot.ExclusionEngine.linesPairedInto_mem_spliceImage
+#print axioms HodgePilot.ExclusionEngine.linesTupleSwap
+#print axioms HodgePilot.ExclusionEngine.linesTransposedInto
+#print axioms HodgePilot.ExclusionEngine.linesTransposedInto_mem_spliceImage
+#print axioms HodgePilot.ExclusionEngine.selfPair_mem_spliceImage
+#print axioms HodgePilot.ExclusionEngine.zsmul_combination_mem_spliceImage
+#print axioms HodgePilot.ExclusionEngine.linesPaired_sub_transposed_mem_spliceImage
+#print axioms HodgePilot.ExclusionEngine.linesPairedInto_mem_pairedImage

@@ -133,3 +133,4 @@ import HodgePilot.PredicateAcceptance
 import HodgePilot.AcceptanceReceipts
 import HodgePilot.AffineVanishing
 import HodgePilot.GradedEdgeProof
+import HodgePilot.ExclusionEngine
