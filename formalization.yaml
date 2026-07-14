@@ -648,6 +648,36 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.AcyclicClassC.subsingleton_H_of_isSectionsSurjectiveKernel_class"
+    file: "HodgePilot/AcyclicClassC.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.SingularGamma.partitionSum_eq_id"
+    file: "HodgePilot/SingularGamma.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.SingularGamma.gammaSurjective_of_shortExact_sheafifiedCochain"
+    file: "HodgePilot/SingularGamma.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.exists_mono_biproduct_regular"
+    file: "HodgePilot/ComodSurj.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.essSurj_toComod_of_polarizable"
+    file: "HodgePilot/ComodSurj.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.toComod_isEquivalence_of_polarizable"
+    file: "HodgePilot/ComodSurj.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -711,7 +741,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3505 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3591 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1122,6 +1152,22 @@ alignment:
       module: "HodgePilot/ExtSplice.lean"
       status: "proved"
       note: "generic homological statements in an abelian category with HasExt, and nothing else: the pullback of a short exact sequence along a map into its third object is short exact with extension class the Yoneda composite of that map with the original class; degree-1 classes splice additively with a fixed extension class into degree 2 (spliceHom, an AddMonoidHom); splittings make both the class and the splice vanish; no (hyper)cohomology pairing of any kind is constructed, claimed, or implied - in particular no cup product; nothing here makes the Hodge conjecture statable"
+
+    - source: "acyclicity of an abstract class of abelian sheaves from a sections-surjectivity property (the classical soft/fine-sheaf acyclicity pattern on paracompact spaces, cf. Godement II.3, recast as a parametric engine; the classical class-membership instantiation is deliberately not made)"
+      lean: "HodgePilot.AcyclicClassC.IsSectionsSurjectiveKernel, HodgePilot.AcyclicClassC.isSectionsSurjectiveKernel_of_injective, HodgePilot.AcyclicClassC.subsingleton_ext_one_of_liftable, HodgePilot.AcyclicClassC.subsingleton_H_one_of_isSectionsSurjectiveKernel, HodgePilot.AcyclicClassC.subsingleton_H_of_isSectionsSurjectiveKernel_class"
+      module: "HodgePilot/AcyclicClassC.lean"
+      status: "proved"
+      note: "a parametric acyclicity engine, honestly scoped: the design-stage ladder (quotient-stability of the bare sections-surjective-kernel predicate) was proven FALSE during construction (the bare predicate is equivalent to degree-one vanishing only; quotient-stability is obstructed in Ext^2) and replaced by strictly true statements - injective sheaves are sections-surjective kernels; the predicate alone kills degree-one Sheaf.H; and for ANY abstract class of abelian sheaves on a site with terminal object that is sections-surjective and stable under cokernels of injective embeddings, membership forces Sheaf.H to be a subsingleton in every positive degree, with the class hypotheses CONSUMED as hypotheses, never asserted; no concrete sheaf is claimed to satisfy any class hypothesis, no acyclicity of any concrete sheaf is claimed, and no comparison with any other cohomology theory is stated; nothing here makes the Hodge conjecture statable"
+    - source: "partition-style summation calculus for sheafified cochain kernels, and surjectivity of global sections against such kernels on paracompact Hausdorff spaces (the Warner Ch. 5 / Godement II.3.7 pattern, reorganized to locally finite sums of sections with no chain homotopies)"
+      lean: "HodgePilot.SingularGamma.partitionEndoSheaf_app_disjoint, HodgePilot.SingularGamma.extendByZero, HodgePilot.SingularGamma.locFinSum, HodgePilot.SingularGamma.partitionSum_eq_id, HodgePilot.SingularGamma.gammaSurjective_of_shortExact_sheafifiedCochain"
+      module: "HodgePilot/SingularGamma.lean"
+      status: "proved"
+      note: "the sheafified cochain sheaves carry a partition-sum calculus - sheaf-level disjoint vanishing, extension by zero via two-element-cover gluing, locally finite summation of sections with uniqueness/adequate-restriction/additivity receipts, and the partition-sum identity recovering any section from its partition-endomorphism images - and on a paracompact Hausdorff space every short exact sequence of abelian sheaves whose kernel is a sheafified cochain sheaf has surjective induced map on global sections (local lifts, kernel-valued differences, the classical correction family with triple-overlap cocycle bookkeeping, glued); 'singular' names only the genuine presheaf-level cochain objects and the sheaf-level carriers are sheafified cochain sheaves throughout; no acyclicity is claimed, no cohomology group is mentioned, and nothing identifies sheaf cohomology with singular cohomology in any degree; nothing here makes the Hodge conjecture statable"
+    - source: "every finite-dimensional comodule embeds in a finite biproduct of regular comodules, and essential surjectivity plus equivalence packaging of the comparison functor at polarizable scope (Deligne-Milne framework, staged-codomain construction level)"
+      lean: "HodgePilot.matrixCoeffComodHom, HodgePilot.iSup_range_matrixCoeffComodHom_eq_top, HodgePilot.exists_mono_biproduct_regular, HodgePilot.essSurj_toComod_of_polarizable, HodgePilot.toComod_isEquivalence_of_polarizable"
+      module: "HodgePilot/ComodSurj.lean"
+      status: "proved"
+      note: "the Stage-6 completion of the comodule comparison: matrix-coefficient comodule homomorphisms out of the tautological word comodules jointly span the coefficient coalgebra; every finite-dimensional comodule embeds in a finite biproduct of regulars (coaction coordinates; derived finite-biproduct instances); essential surjectivity at polarizable scope in existence form (preimage-SubHodge plus polarization splitting); and the packaging: for polarizable V the comparison functor exhibits the generated subcategory as equivalent to the category of finite-dimensional comodules over the CONSTRUCTED coefficient Hopf algebra - the staged codomain, not a reconstruction; no Tannaka-type or duality-type claim is made, no category-level semisimplicity is asserted, every statement carries explicit per-object polarizability hypotheses, and the Mumford-Tate name carries its definitional caveat wherever it appears; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
