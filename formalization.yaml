@@ -885,6 +885,21 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.ProjectiveLineDetection.gradedTruncationDetection"
+    file: "HodgePilot/ProjectiveLineDetection.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProjectiveLineDetection.truncationBridgeAff_chernOneTrunc"
+    file: "HodgePilot/ProjectiveLineDetection.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProjectiveLineDetection.nontrivial_hyperHTruncTwo"
+    file: "HodgePilot/ProjectiveLineDetection.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
   - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
     file: "HodgePilot/CycSplitEngine.lean"
     sorry_count: 0
@@ -973,7 +988,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 4330 declarations axiom-audited in CI (standard three
+    Kernel-checked; 4365 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1503,6 +1518,12 @@ alignment:
       module: "HodgePilot/StatementScope.lean"
       status: "proved"
       note: "the same Hodge-class predicate SHAPE and conjecture SHAPE as the proper-scope siblings, with quantifier scope SmoothOfRelativeDimension + the in-house projectivity witness predicate (the classically-intended scope); the proper-scope variants are unchanged and remain alongside; the ONLY proved relation between the two variants is a definitional-agreement drift-guard (Iff.rfl on schemes carrying both hypothesis sets - explicitly NOT a scope implication; projective-implies-proper is classical, EGA II 5.5.3, and NOT formalized); the projective line satisfies the new scope with instances and witnesses already on disk (per-X receipt, no general implication); like its siblings this is a statement SHAPE parameterized over inputs - nothing here makes the Hodge conjecture statable"
+
+    - source: "the sigma>=1-truncation bridge on the projective line, proved (the graded piece of degree-2 de Rham hypercohomology is H^1 of the degree-1 de Rham sheaf; classical referent: the Hodge-de Rham graded comparison on a curve, Hartshorne III.7 / Deligne LNM 900 - the claim shipped is the P1 instance about the CONSTRUCTED carriers)"
+      lean: "HodgePilot.ProjectiveLineDetection.truncationBridge, HodgePilot.ProjectiveLineDetection.gradedTruncationDetection, HodgePilot.ProjectiveLineDetection.singleOneHyperEquiv, HodgePilot.ProjectiveLineDetection.truncationBridgeAff_chernOneTrunc, HodgePilot.ProjectiveLineDetection.truncationBridge_dinfCycleClassTrunc, HodgePilot.ProjectiveLineDetection.nontrivial_hyperHTruncTwo, HodgePilot.ProjectiveLineDetection.chernOneTrunc_principal, HodgePilot.ProjectiveLineDetection.GradedEdgeIdentification, HodgePilot.ProjectiveLineDetection.dinfCycleClassTrunc_ne_zero_of_identification"
+      module: "HodgePilot/ProjectiveLineDetection.lean"
+      status: "proved"
+      note: "wave 3's parked named Prop GradedTruncationDetection now CARRIES A PROOF TERM at its literal spelling: the degree->=2 vanishing shipped by the degree-4 calibration makes the sigma>=1 truncation a single-object complex, and a new generic degree-1 single-complex device (upstream-shaped, the degree-1 companion of the shipped degree-0 equivalence) plus the shipped site transports assemble the additive equivalence H^2(sigma>=1) = H^1(P1, Omega^1-sheaf); consequences: the graded representative of the first Chern class IS the dlog image on H^1 for EVERY divisor, the point divisor's representative is pinned through the bridge to the site-moved dlog image of the proven-nonzero units class, the truncated carrier is unconditionally nontrivial, and principal divisors die at the graded level (negative control); the ONE remaining square - identifying that image with wave 3's nonzero Mayer-Vietoris edge class, up to a sign unit - is the NAMED UNPROVED Prop GradedEdgeIdentification (obstruction receipt in its docstring), consumed only as an explicit hypothesis in the conditional nonvanishing theorem; InterferenceExclusion is NOT needed at the truncated level and gates only the lift to full H^2; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
