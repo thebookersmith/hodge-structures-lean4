@@ -118,6 +118,7 @@ import HodgePilot.ProjectiveLineGraded
 import HodgePilot.CalibrationDegreeFour
 import HodgePilot.ProjectivePlane
 import HodgePilot.CycSpliceIterate
+import HodgePilot.StatementScope
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4683,5 +4684,11 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.CycSpliceIterate.spliceOne_dinfPairData
 #print axioms HodgePilot.CycSpliceIterate.spliceTwo_dinf_eq_dinfPairedDivClass
 #print axioms HodgePilot.CycSpliceIterate.spliceNInto_one_dinf
-#print axioms HodgePilot.CycSpliceIterate.DivisorPresentation
+#print axioms HodgePilot.CycSpliceIterate.DivisorPresentationCellular
 #print axioms HodgePilot.CycSpliceIterate.CycBettiTransport
+#print axioms HodgePilot.StatementScope.IsHodgeClassOfInputsProjective
+#print axioms HodgePilot.StatementScope.isHodgeClassOfInputsProjective_iff_proper
+#print axioms HodgePilot.StatementScope.hodgeShapeOfInputsProjective
+#print axioms HodgePilot.StatementScope.hodgeShapeOfInputsProjective_iff_proper
+#print axioms HodgePilot.StatementScope.projectiveScope_p1
+#print axioms HodgePilot.StatementScope.properBinders_p1

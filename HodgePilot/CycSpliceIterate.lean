@@ -51,10 +51,13 @@ Deliverables, in the order they appear:
   shipped `pairedTargetWedge` and, on the projective line, to the golden-path
   class `ProjectiveLine.dinfPairedInto`;
 * **the two named documentation `Prop`s** (stated, never proved, never
-  consumed): `DivisorPresentation` (the moving-lemma-shaped presentation +
-  descent bridge to the Chow group) and `CycBettiTransport` (the P2-shaped
-  transport of the de Rham companion to a Betti-valued class relative to a
-  hypothesized comparison input).
+  consumed): `DivisorPresentationCellular` (the divisor-generation
+  presentation + descent statement, stated and named for the
+  projective-space/cellular class where divisor generation is classically
+  true; the earlier general-`X` reading, named `DivisorPresentation`, was
+  deleted 2026-07-14 after outside review #5 — see the `Prop`'s docstring)
+  and `CycBettiTransport` (the P2-shaped transport of the de Rham companion
+  to a Betti-valued class relative to a hypothesized comparison input).
 
 ## Claim discipline (the ceilings; each clause is load-bearing)
 
@@ -70,15 +73,19 @@ cycle map on the Chow group, canonicity not claimed.**
 * **This is NOT the cycle class map**: its domain is tuples of divisor data,
   not the Chow group `Scheme.ChowGroup X p` — descent of the assignment
   through rational equivalence on a presentation of the Chow group is the
-  named `Prop` `DivisorPresentation` (stated, never proved, never consumed).
+  named `Prop` `DivisorPresentationCellular` (stated for the cellular scope
+  only, never proved, never consumed; for general `X` a global divisor
+  presentation is expected to FAIL — see its docstring for the four
+  legitimate general routes, citation-only).
 * **The 3.0 statement's parameter is NOT produced here**: the cycle-class
   parameter `cyc` of `HodgePilot.HodgePredicate` is Betti-valued
   (`Scheme.ChowGroup X p →+ bettiQ T (2 * p)`, on the sheaf-Betti carrier of
   the analytic total space), while every class this module lands is on the
-  algebraic de Rham side.  The two named `Prop`s `DivisorPresentation` and
-  `CycBettiTransport` name exactly the two gaps (domain and codomain) between
-  this module's assignment and that parameter; neither is proved, assumed, or
-  consumed anywhere.
+  algebraic de Rham side.  The two named `Prop`s `DivisorPresentationCellular`
+  (the domain gap, at cellular scope only) and `CycBettiTransport` (the
+  codomain gap) name the two gaps between this module's assignment and that
+  parameter; neither is proved, assumed, or consumed anywhere, and for
+  general `X` the domain gap deliberately has NO named `Prop` here.
 * **No cup product and no intersection product on any carrier is
   constructed, claimed, or implied**; the words "intersection" and
   "cup product" occur in this module only inside such negations.  No
@@ -617,7 +624,8 @@ normalized to the shipped p = 1 composite at `n = 0` and to the shipped
 p = 2 pairing at `n = 1`, both by `rfl`).  It is **not** claimed to be the
 cup product; it is **not** identified with any classical intersection
 pairing or product structure; it is **not** a cycle class map on the Chow
-group (`DivisorPresentation` names that gap); **no canonicity is claimed**
+group (`DivisorPresentationCellular` names that gap, at cellular scope
+only — see its docstring); **no canonicity is claimed**
 for the exhibited choices.  Nothing here makes the Hodge conjecture
 statable. -/
 def spliceN (n : ℕ) (xs : Fin (n + 1) → (pairAnchor X ⟶ divisorsMod X)) :
@@ -1072,37 +1080,71 @@ theorem spliceNInto_one_dinf :
 end GoldenPath
 
 /-! ## 7. The two named documentation `Prop`s (rung D4; stated, never proved,
-never consumed)
+never consumed; re-scoped 2026-07-14, outside review #5)
 
-These name exactly the two gaps between this module's assignment and the 3.0
+These name the two gaps between this module's assignment and the 3.0
 statement's cycle-class parameter `cyc : Scheme.ChowGroup X p →+ bettiQ T (2p)`
 (`HodgePilot.HodgePredicate`): the domain gap (tuples of divisor data vs the
-Chow group) and the codomain gap (algebraic de Rham vs sheaf-Betti).  Neither
-is proved, assumed, or consumed anywhere in this development. -/
+Chow group — named at cellular scope ONLY, where divisor generation is
+classically true; the earlier general-`X` reading was deleted) and the
+codomain gap (algebraic de Rham vs sheaf-Betti).  Neither is proved, assumed,
+or consumed anywhere in this development. -/
 
 section NamedProps
 
 variable (X : Scheme.{0}) [IsIntegral X]
 
-/-- **Named documentation `Prop` — divisor presentation + descent (stated,
-never proved, never consumed)**: the codimension-`(n+1)` Chow group admits a
-surjective additive presentation by (the free abelian group on)
+/-- **Named documentation `Prop` — cellular-scope divisor presentation +
+descent (stated, never proved, never consumed; renamed and re-scoped
+2026-07-14, outside review #5)**: the codimension-`(n+1)` Chow group admits
+a surjective additive presentation by (the free abelian group on)
 `(n+1)`-tuples of Cartier divisor data, through which this module's landed
-assignment factors.  The surjectivity clause is the moving-lemma-shaped /
-dévissage-shaped content (Fulton, *Intersection Theory*, 2nd ed., §11.4;
-Roberts, "Chow's moving lemma"); the factoring clause is descent of the
-assignment through rational equivalence (requirement R-1 at the Chow
-domain).  Classical calibration, stated with care: on ℙⁿ-like objects the
-even cohomology and the Chow groups are classically generated by
-intersections of divisor classes — the word "intersections" is used here
-only inside this classical citation, and **no intersection product is
-constructed or claimed in this development** — while for a general `X` the
-classical construction proceeds by dévissage, NOT by global divisor
-presentations, and this `Prop` may fail as stated; that is precisely why it
-is a named, unproved, unconsumed hypothesis and not a claim.  Nothing in
-this development proves, assumes, or consumes this statement; nothing here
-makes the Hodge conjecture statable. -/
-def DivisorPresentation [AlgebraicGeometry.IsNoetherian X] {R : Type} [CommRing R]
+assignment factors.
+
+**Scope — the name is load-bearing.**  This `Prop` is stated and named for
+the class of varieties where divisor generation is classically TRUE:
+projective spaces and, more generally, varieties with a cellular
+decomposition, where the Chow groups are generated by the closures of the
+cells and the cycle map is classically an isomorphism (Fulton,
+*Intersection Theory*, 2nd ed., Ex. 1.9.1 and Ex. 19.1.11; Grothendieck,
+"La théorie des classes de Chern", Bull. SMF 86 (1958)).  For a GENERAL
+`X` the corresponding statement is expected to be FALSE as stated — the
+classical construction of cycle classes proceeds by dévissage, NOT by
+global divisor presentations — and the earlier general-`X` reading of this
+`Prop` (named `DivisorPresentation`) has been DELETED rather than kept: a
+suspected-false-in-general statement must not sit on the books under a
+scope-neutral name.  The Lean statement still takes its scheme as a
+per-`X` parameter (house discipline: no quantification over all `X` is
+asserted; no cellularity predicate exists at this pin) — the cellular
+scope is carried by the name and this docstring, and instantiating this
+`Prop` outside the cellular class is out of scope and unsupported.
+
+**The four legitimate routes to a general-`X` cycle-class domain
+(citation-only; none is formalized here, none is claimed):**
+(1) the *cellular-restricted theorem* — prove the presentation exactly on
+the cellular class, where it is classical (Fulton Ex. 1.9.1, Ex. 19.1.11);
+(2) *dévissage / K-theory* — present cycles through `K₀` and the
+coniveau/dévissage filtration (SGA 6; Fulton, Ch. 15 and Ch. 18);
+(3) *Gysin/purity* — per-subvariety classes via cohomology with supports
+and purity, with no global divisor-tuple presentation (SGA 4½ [Cycle];
+Fulton, Ch. 19, §19.1);
+(4) the *arbitrary-subvariety presentation* — present the Chow group by
+the free abelian group on all codimension-`p` subvarieties (Fulton, §1.3)
+and assign classes subvariety-by-subvariety (fundamental classes; Fulton,
+Ch. 19), rather than by divisor tuples.
+
+The surjectivity clause is the divisor-generation content; the factoring
+clause is descent of the assignment through rational equivalence
+(requirement R-1 at the Chow domain; Fulton §11.4 and Roberts, "Chow's
+moving lemma", remain the citations for the moving-lemma-shaped
+refinements on the cellular class).  Classical calibration, stated with
+care: on ℙⁿ-like objects the even cohomology and the Chow groups are
+classically generated by intersections of divisor classes — the word
+"intersections" is used here only inside this classical citation, and
+**no intersection product is constructed or claimed in this
+development**.  Nothing in this development proves, assumes, or consumes
+this statement; nothing here makes the Hodge conjecture statable. -/
+def DivisorPresentationCellular [AlgebraicGeometry.IsNoetherian X] {R : Type} [CommRing R]
     (φ : R →+* Γ(X, ⊤)) (n : ℕ) : Prop :=
   ∃ (P : FreeAbelianGroup (Fin (n + 1) → CDiv X) →+
       Scheme.ChowGroup X ((n + 1 : ℕ) : ℕ∞))

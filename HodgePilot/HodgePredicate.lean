@@ -144,6 +144,22 @@ would be a formally different — a priori stronger — statement.  Every
 definition below takes its scheme as a variable, per-`X`, precisely so
 that no quantification over all `X` is asserted anywhere in this file.
 
+As of 2026-07-14 (outside review #5) the development also states the
+projectivity-quantified sibling of the proper-`X` shapes, in
+`HodgePilot.StatementScope` (`IsHodgeClassOfInputsProjective`,
+`hodgeShapeOfInputsProjective`): the same SHAPES with the quantifier
+scope `[AlgebraicGeometry.SmoothOfRelativeDimension d g]` plus the
+in-house witness predicate
+`HodgePilot.ProjectivityWitness.IsProjectiveWitnessedOver g` — the
+classically-intended scope (the Clay text quantifies over smooth
+projective varieties).  The shapes below are unchanged and remain the
+broader-stated proper-scope variants; the classical scope relation
+(projective over `ℂ` implies proper) is NOT formalized there, and no
+implication or equivalence between the two variants' hypotheses is
+claimed in either direction — the pin receipt above is unchanged (the
+pin itself still has no projectivity predicate; the witness predicate
+is this development's own).
+
 ## Site vs space
 
 The site-level `DeRhamSheaf.hyperHdR` (whose sections carry the
