@@ -850,6 +850,16 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.ProjectivePlane.p2"
+    file: "HodgePilot/ProjectivePlane.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProjectivePlane.linesPairedInto"
+    file: "HodgePilot/ProjectivePlane.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
   - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
     file: "HodgePilot/CycSplitEngine.lean"
     sorry_count: 0
@@ -938,7 +948,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 4135 declarations axiom-audited in CI (standard three
+    Kernel-checked; 4229 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1450,6 +1460,12 @@ alignment:
       module: "HodgePilot/CalibrationDegreeFour.lean"
       status: "proved"
       note: "the negative-calibration receipt the outside reviews asked for, in the strong form: the constructed F^2-of-degree-4 container (the literal codomain of wave 1's dinfPairedInto) is provably trivial, because the chart section rings of P^1 are singly generated C-algebras, so presented Kaehler p-forms vanish for all p >= 2 over every affine open (propagated by the shipped de Rham sheaf transfer lemmas, no site machinery), making the sigma>=2 brutal truncation termwise zero and F^2 the range of the zero map at every degree and anchor; hence dinfPairedInto = 0 as element and underlying class, with an rfl drift-guard pinning the subject to wave 1's literal landing; the FULL degree-4 hypercohomology group is deliberately NOT claimed trivial (that would need degree-0/1 vanishing input, out of scope); this is a statement about the CONSTRUCTED carrier, which is not claimed to be classical H^4; nothing here makes the Hodge conjecture statable"
+
+    - source: "the projective plane over C as a Proj scheme with its full instance package, two distinct glued line divisors on the three-chart cover, their cycle classes, and the pairing-shaped value of the two lines (the p=2 calibration object; classical referents: Hartshorne II.2/II.6 for Proj and divisors, Hartshorne I.7.8/Bezout citation-only for where a positive product expectation classically lives)"
+      lean: "HodgePilot.ProjectivePlane.p2, HodgePilot.ProjectivePlane.structMor, HodgePilot.ProjectivePlane.instIsProperStructMor, HodgePilot.ProjectivePlane.instIsIntegralP2, HodgePilot.ProjectivePlane.instIsNoetherianP2, HodgePilot.ProjectivePlane.iSup_chart_eq_top, HodgePilot.ProjectivePlane.lineOneGlue, HodgePilot.ProjectivePlane.lineTwoGlue, HodgePilot.ProjectivePlane.linesPairedDivClass, HodgePilot.ProjectivePlane.linesPairedInto"
+      module: "HodgePilot/ProjectivePlane.lean"
+      status: "proved"
+      note: "the p=2 calibration object: P^2 = Proj of the three-variable polynomial grading with properness (pin instance, FiniteType gate closed at three variables), integrality, and noetherianity as instances with no hypothesized binders; TWO distinct Cartier line divisors glued from the X1/X0 and X2/X0 transition data on the standard three-chart cover via the pin's native n-open sheaf gluing (the three-overlap agreement is one cocycle identity on the triple overlap), each with restriction and uniqueness receipts and its cycle class in the F^1 step of degree-2 hypercohomology BY CONSTRUCTION; and the pairing-shaped value of the two distinct lines landed in the F^2 step of degree-4 hypercohomology BY CONSTRUCTION - the honest future home of a POSITIVE product calibration (on P^1 the analogous value is proved zero; here the classical expectation is nonzero and nothing is claimed in either direction); NO nonvanishing, NO distinctness-of-classes, NO smoothness statement, NOT cup product, NOT intersection product, no canonicity; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
