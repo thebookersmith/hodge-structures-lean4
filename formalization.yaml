@@ -935,6 +935,26 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.ExclusionEngine.imageSubgroup"
+    file: "HodgePilot/ExclusionEngine.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ExclusionEngine.dinfCycleClassTrunc_excludedFrom_principal"
+    file: "HodgePilot/ExclusionEngine.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ExclusionEngine.principalTruncImage_lt_divisorTruncImage"
+    file: "HodgePilot/ExclusionEngine.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ExclusionEngine.spliceLand_one_pairedClass"
+    file: "HodgePilot/ExclusionEngine.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
   - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
     file: "HodgePilot/CycSplitEngine.lean"
     sorry_count: 0
@@ -1023,7 +1043,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 4515 declarations axiom-audited in CI (standard three
+    Kernel-checked; 4599 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1583,6 +1603,12 @@ alignment:
       module: "HodgePilot/AcceptanceReceipts.lean"
       status: "proved"
       note: "the first of the two named acceptance receipts is PROVED: the site-to-space filtration transport (dinfSpaceFiltration inhabits the named Prop DinfSpaceFiltration), via a truncation-transport equivalence and membership-transport lemmas; a factoring lemma toward the junction-evaluation receipt is banked; the acceptance theorem is re-exported conditional on ONLY the remaining DinfJunctionEvaluation hypothesis; the accepted class's nonvanishing remains the separate named gap; nothing here makes the Hodge conjecture statable"
+
+    - source: "an image-subgroup and exclusion-certificate engine over the development's divisor-data assignment maps, with the first nonvacuous strict separations and the classical bounded-degree bridge as named propositions (classical referents: Simpson, Algorithmic aspects of the Hodge conjecture, TCS 392 (2008); Voisin's survey for the Chow-variety closedness and the absence of uniform degree bounds; Poonen-Testa-van Luijk, Compositio 151 (2015))"
+      lean: "HodgePilot.ExclusionEngine.imageSubgroup, HodgePilot.ExclusionEngine.ExcludedFrom, HodgePilot.ExclusionEngine.dinfClass_excludedFrom_principal, HodgePilot.ExclusionEngine.principalClassImage_lt_divisorClassImage_p1, HodgePilot.ExclusionEngine.dinfCycleClassTrunc_excludedFrom_principal, HodgePilot.ExclusionEngine.principalTruncImage_lt_divisorTruncImage, HodgePilot.ExclusionEngine.not_excludedAtLevel_one_p1, HodgePilot.ExclusionEngine.spliceLand_one_pairedClass, HodgePilot.ExclusionEngine.linesPairedInto_mem_spliceImage, HodgePilot.ExclusionEngine.BoundedDegreeSpanBridge, HodgePilot.ExclusionEngine.BoundedDegreeExclusionBridge"
+      module: "HodgePilot/ExclusionEngine.lean"
+      status: "proved"
+      note: "lane B wave one - the attack phase's first artifacts: a generic image-subgroup engine (additive closure of range, collapsing to the hom range where additivity is shipped) with exclusion certificates, anti-monotonicity, and a strict-separation engine, instantiated at every landed assignment map; the first TWO nonvacuous kernel-checked strict separations - principal-image strictly below divisor-image on the projective line at the units level and at the sigma>=1-truncated de Rham level, each consuming a proven nonvanishing; the engine-native degree-4 recast including the honest bot-equals-top degeneracy and the theorem that no level-one exclusion certificate can exist on the projective line (the classical H^4-of-a-curve expectation transposed to the constructed carrier); full spanning receipts for the two-line pairing on the projective plane, whose exclusion side is honestly parked on the positive-pairing campaign; a maps-level normalization identifying the level-one landed splice with the shipped pairing generically; and the classical bounded-degree bridge as cited NAMED Props consumed by nothing, with two abstract conditionals recording exactly the hypotheses a classical instantiation would need; ceilings: constructed carriers only, NOT a Chow-variety enumeration, NOT classical bounded-degree non-representability; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
