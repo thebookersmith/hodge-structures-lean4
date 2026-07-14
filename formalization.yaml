@@ -759,9 +759,29 @@ status:
     file: "HodgePilot/ComodFull.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
-    comparator_config: ""
+    comparator_config: "comparator_ext.json"
   - declaration: "HodgePilot.toComod_isEquivalence"
     file: "HodgePilot/ComodSurj.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator_ext.json"
+  - declaration: "HodgePilot.CalibrationZero.isHodgeClassProper_zero"
+    file: "HodgePilot/CalibrationZero.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProjectiveLine.dinfCycleClass"
+    file: "HodgePilot/ProjectiveLine.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProjectiveLine.dinfPairedInto"
+    file: "HodgePilot/ProjectiveLine.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.TwoChartResidue.edgeClass_ne_zero"
+    file: "HodgePilot/TwoChartResidue.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
@@ -853,7 +873,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 3817 declarations axiom-audited in CI (standard three
+    Kernel-checked; 3904 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1324,6 +1344,17 @@ alignment:
       module: "HodgePilot/CyclePairing.lean"
       status: "proved"
       note: "the cycle-class track's pairing rung, definitional receipts labelled as receipts: divisor data (a map into the third object of the named Cartier sequence on the Z-module sheaf carrier - the pullback representative is canonical by ExtSplice.pbExtClass_eq) is spliced through the engine-discharged tensor-sheafify image of the pulled-back sequence (short-exactness PROVED at the unit-fibered anchor, not hypothesized) into Ext-degree 2, additive in the second slot with principal vanishing PROVED in each slot (instantiated at divisors of rational functions in both), and landed - additively in the second slot - in the F^2 step of the naive brutal-truncation filtration of degree-4 hypercohomology of the de Rham complex of Z-module sheaves on the small affine Zariski site, F^2-membership holding BY CONSTRUCTION (the chernOneF factoring pattern one degree up); this assignment is NOT claimed to be the cup product, is NOT identified with any classical intersection pairing or product structure on any cohomology theory, carries NO canonicity claim for its exhibited choices, and records first-slot additivity as the named unproved Prop PairingLeftAdditive (mini-Baer discharge route cited); nothing here makes the Hodge conjecture statable"
+
+    - source: "the projective line over C as a Proj scheme with its full instance package, its point divisor at infinity, and that divisor's cycle class and self-pairing value (calibration objects for the semantic-nonvacuity program; classical referents: Hartshorne II.2/II.6 for Proj and divisors on P^1)"
+      lean: "HodgePilot.ProjectiveLine.p1, HodgePilot.ProjectiveLine.structMor, HodgePilot.ProjectiveLine.instIsIntegralP1, HodgePilot.ProjectiveLine.instIsNoetherianP1, HodgePilot.ProjectiveLine.dinf, HodgePilot.ProjectiveLine.dinfCycleClass, HodgePilot.ProjectiveLine.dinfCycleClass_mem, HodgePilot.ProjectiveLine.dinfPairedInto, HodgePilot.CalibrationZero.isHodgeClassProper_zero"
+      module: "HodgePilot/ProjectiveLine.lean"
+      status: "proved"
+      note: "golden-path wave 1: P^1 = Proj of the two-variable polynomial grading, with properness (via the pin instance), integrality, and noetherianity all discharged as instances; the point divisor at infinity glued from chart data by the Mayer-Vietoris sheaf condition; its divisor class, its cycle class in the F^1 step of degree-2 de Rham hypercohomology (membership BY CONSTRUCTION - NO nonvanishing of any class is claimed in this module; nonvanishing is the separately-planned calibration rung), and its self-pairing value in the F^2 step of degree 4; plus the deliberately-trivial zero-class acceptance receipt (CalibrationZero) - the first nonvacuity calibration receipt, entitled as exactly that; nothing here makes the Hodge conjecture statable"
+    - source: "the residue functional on the two-chart Kaehler-forms picture of the projective line at ring level: forms extending to either chart have zero residue, so dz/z is not a difference of extendable forms (the classical residue computation underlying H^1_dR(P^1), at ring level only; cf. Hartshorne III.7 for the classical referent)"
+      lean: "HodgePilot.TwoChartResidue.residueLin, HodgePilot.TwoChartResidue.chartDifference, HodgePilot.TwoChartResidue.residueLin_chartDifference, HodgePilot.TwoChartResidue.dlog_tUnit_not_mem_range_chartDifference, HodgePilot.TwoChartResidue.edgeClass_ne_zero"
+      module: "HodgePilot/TwoChartResidue.lean"
+      status: "proved"
+      note: "ring-level statements about Kaehler differentials of three named rings ONLY (the two polynomial charts and their Laurent overlap): the residue functional keyed dz/z -> 1, the two-chart difference map, the vanishing of residues on its range, and the nonvanishing of the dz/z class in the cokernel - the ring-level Mayer-Vietoris edge input that a future graded rung would consume; no sheaf, no hypercohomology, no scheme-level statement, and no nonvanishing of any cohomology group is claimed; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:

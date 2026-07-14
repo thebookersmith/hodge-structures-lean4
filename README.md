@@ -1,4 +1,4 @@
-﻿# Pure Hodge Structures in Lean 4
+# Pure Hodge Structures in Lean 4
 
 [![CI](https://github.com/thebookersmith/pure-hodge-structures-lean4/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thebookersmith/pure-hodge-structures-lean4/actions/workflows/ci.yml)
 
@@ -150,7 +150,7 @@ The library has grown well beyond the original pilot. The tour below is
 organized by layer; for the exhaustive, per-declaration statement of scope and
 fidelity, read [`formalization.yaml`](formalization.yaml). A single headline
 figure: as of the latest audit witness in [`audit/`](audit/), the library
-comprises **3,817 kernel-audited declarations** across over one hundred files,
+comprises **3,904 kernel-audited declarations** across over one hundred files,
 all on the standard three axioms with zero sorries. That number grows; the
 `audit/` logs and `formalization.yaml` are the live source of truth, and this
 README hardcodes no other counts.
@@ -389,7 +389,7 @@ certificate that the project proves exactly what these pure-Mathlib statements
 say. If it did not, `Solution` would fail to build.
 
 The extension pair `ChallengeExt.lean` / `SolutionExt.lean` (paired by
-[`comparator_ext.json`](comparator_ext.json)) does the same for sixteen
+[`comparator_ext.json`](comparator_ext.json)) does the same for twenty-four
 headline flags that have no pure-Mathlib spelling — the c₁ map into F¹, the
 manifold theorems (affine and all-smooth-scheme), the one-variable resolution,
 the junction shapes with their named-hypothesis inputs carried as explicit
@@ -399,9 +399,22 @@ the Chow group's defining relation, the algebraic de Rham `H⁰` computations,
 E1-fullness of the comparison functor at polarizable words, the certified
 marriage, the proper-scope marriage (the smooth-proper Hodge-class predicate
 is the registry predicate at the constructed data — properness carried,
-consumed by nothing), and the staged comodule equivalence at per-object
+consumed by nothing), the staged comodule equivalence at per-object
 polarizability (constructed-coalgebra codomain; not a reconstruction
-statement). These statements
+statement), the metrizable-scope acyclicity of the sheafified cochain sheaves,
+the degreewise sections-versus-cochains identification at paracompact scope
+(group-level, one degree at a time; no cohomology-level statement), the
+unconditional space-level descent equivalence at metrizable
+strongly-locally-contractible scope (sheaf cohomology of the constant ℚ-sheaf
+from the global sections of the sheafified cochain complex; no identification
+with singular cohomology is stated or implied), the proven site agreement of
+the Cartier divisor groups, the divisor cycle-class site-move receipt at the
+first-Chern-class carrier, the pairing-shaped assignment on divisor data with
+principal vanishing in both slots (not claimed to be the cup product, not
+identified with any classical intersection pairing, no canonicity claimed),
+unconditional fullness of the comparison functor, and the functor-level
+comodule equivalence at polarizable scope (plain ℚ-linear; the
+monoidal/tensor structures of the two sides are not compared). These statements
 reference project-constructed carriers, so, unlike `Challenge.lean`, the
 extension imports `HodgePilot`: the certified claim is "the shipped declaration
 inhabits this stated type" (existence flags in `Nonempty` form), which is the
