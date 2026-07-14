@@ -910,6 +910,31 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.GradedEdgeProof.gradedEdgeIdentification"
+    file: "HodgePilot/GradedEdgeProof.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.GradedEdgeProof.dinfCycleClassTrunc_ne_zero"
+    file: "HodgePilot/GradedEdgeProof.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.AffineVanishing.subsingleton_hPrimeOne_affine"
+    file: "HodgePilot/AffineVanishing.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.AcceptanceReceipts.dinfSpaceFiltration"
+    file: "HodgePilot/AcceptanceReceipts.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.AcceptanceReceipts.isHodgeClassProper_bettiEdge_of_junctionEvaluation"
+    file: "HodgePilot/AcceptanceReceipts.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
   - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
     file: "HodgePilot/CycSplitEngine.lean"
     sorry_count: 0
@@ -998,7 +1023,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 4426 declarations axiom-audited in CI (standard three
+    Kernel-checked; 4515 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1540,6 +1565,24 @@ alignment:
       module: "HodgePilot/PredicateAcceptance.lean"
       status: "proved"
       note: "the G4 acceptance rung, honestly gated: a Betti-side degree-2 class constructed IN THE PREDICATE'S EXACT CARRIER (the rational Betti module of the analytic point-space) by the Mayer-Vietoris edge of a mixed constant-sheaf section over an explicit chart/slit/half-plane open tower cut by one continuous coordinate, with restriction and terminal-object receipts and chart-extendable negative controls; the smooth-proper binder pair synthesizes on the projective line with no hypothesized binders; the acceptance theorem IsHodgeClassProper at p=1 is PROVED conditionally on exactly two NAMED UNPROVED receipts consumed only as explicit hypotheses - DinfSpaceFiltration (the site-to-space filtration transport of the by-construction membership) and DinfJunctionEvaluation (the junction evaluation at wave 1's literal cycle class; blocking spelling verbatim in the Prop) - with four supporting naturality lemmas proved and banked in scratch for the receipt-closing wave; the class's nonvanishing is the separate named gap BettiEdgeNonvanishing (never assumed, never used); the constant-sheaf carrier is never called singular cohomology; nothing here makes the Hodge conjecture statable"
+
+    - source: "the graded edge identification and the unconditional graded nonvanishing of the point divisor's cycle class on the projective line (classical referent: the class of a point generates the (1,1) part of H^2(P^1); the claim shipped is the sigma>=1-truncated-level instance about the constructed carriers)"
+      lean: "HodgePilot.GradedEdgeProof.mvToCartier, HodgePilot.GradedEdgeProof.cartierδ_roundTrip, HodgePilot.GradedEdgeProof.bridge_collapse, HodgePilot.GradedEdgeProof.truncationBridge_dinfCycleClassTrunc_eq_edgeClassH, HodgePilot.GradedEdgeProof.gradedEdgeIdentification, HodgePilot.GradedEdgeProof.dinfCycleClassTrunc_ne_zero, HodgePilot.GradedEdgeProof.truncationBridge_dinfCycleClassTrunc_ne_zero"
+      module: "HodgePilot/GradedEdgeProof.lean"
+      status: "proved"
+      note: "wave 6 of the golden path retires GradedEdgeIdentification WITH AN EQUALITY, not just the existential sign-unit form: an explicit morphism of short exact sequences (built from the point divisor's local lifts) makes the Mayer-Vietoris connecting map the counit conjugate of the Cartier connecting class, so the truncation bridge sends the point divisor's sigma>=1-level representative EXACTLY to the proven-nonzero edge class - hence dinfCycleClassTrunc != 0 UNCONDITIONALLY (the first hypothesis-free nonvanishing of a cycle-class object in the development); ceiling: the nonvanishing is at the sigma>=1-TRUNCATED level only - full degree-2 hypercohomology nonvanishing remains gated on the named InterferenceExclusion; nothing here makes the Hodge conjecture statable"
+
+    - source: "vanishing of degree-1 sheaf cohomology of the structure-sheaf carrier at every affine open of the projective line (classical referent: Serre's affine vanishing, FAC / Hartshorne III.3; the claim shipped is the structure-sheaf instance on the named charts via a sections-surjectivity criterion, NOT the general theorem)"
+      lean: "HodgePilot.AffineVanishing.subsingleton_ext_one_of_app_surjective, HodgePilot.AffineVanishing.exists_unit_combination, HodgePilot.AffineVanishing.cech_correction, HodgePilot.AffineVanishing.isSectionsSurjectiveKernel_affine, HodgePilot.AffineVanishing.subsingleton_hPrimeOne_affine, HodgePilot.AffineVanishing.subsingleton_hPrimeOne_U0, HodgePilot.AffineVanishing.subsingleton_hPrimeOne_U1"
+      module: "HodgePilot/AffineVanishing.lean"
+      status: "proved"
+      note: "stage 1 of the interference wall: a GENERIC degree-1 vanishing criterion for per-object sheaf cohomology from sections-surjectivity of kernel presheaves (upstream-shaped), discharged for the structure-sheaf carrier at EVERY affine open of the projective line by an explicit Cech-correction argument on basic-open covers (chart instances included); architecture informed by B. Nugent's mathlib4 PR #36345/#35790 chain, credited in the module docstring; NO general Serre vanishing is claimed (the theorems are about the named carrier on the named scheme's affine opens); stage 2 (the Mayer-Vietoris assembly proving the named InterferenceExclusion) is the queued continuation; nothing here makes the Hodge conjecture statable"
+
+    - source: "the filtration-transport receipt of the acceptance theorem, proved; conditional acceptance narrowed to the single junction-evaluation hypothesis"
+      lean: "HodgePilot.AcceptanceReceipts.spaceTruncTransport, HodgePilot.AcceptanceReceipts.hyperHdRSpaceEquiv_mem_dRSpaceFiltrationC, HodgePilot.AcceptanceReceipts.dinfSpaceFiltration, HodgePilot.AcceptanceReceipts.deRhamJunction_dinfCycleClassSpace_factors, HodgePilot.AcceptanceReceipts.isHodgeClassProper_bettiEdge_of_junctionEvaluation"
+      module: "HodgePilot/AcceptanceReceipts.lean"
+      status: "proved"
+      note: "the first of the two named acceptance receipts is PROVED: the site-to-space filtration transport (dinfSpaceFiltration inhabits the named Prop DinfSpaceFiltration), via a truncation-transport equivalence and membership-transport lemmas; a factoring lemma toward the junction-evaluation receipt is banked; the acceptance theorem is re-exported conditional on ONLY the remaining DinfJunctionEvaluation hypothesis; the accepted class's nonvanishing remains the separate named gap; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
