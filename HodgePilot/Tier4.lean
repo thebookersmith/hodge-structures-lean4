@@ -133,6 +133,7 @@ import HodgePilot.TateTwistLayer
 import HodgePilot.AnalyticWallA
 import HodgePilot.ExclusionStaircase
 import HodgePilot.PlaneLineHomology
+import HodgePilot.TateHodgeParallel
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -5221,3 +5222,44 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.PlaneLineHomology.lineDataDistinct_iff
 #print axioms HodgePilot.PlaneLineHomology.lineCycleClass_eq_subjects
 #print axioms HodgePilot.PlaneLineHomology.lineClass_eq_subjects
+#print axioms HodgePilot.TateHodgeParallel.TwistedAlgebraicityFrame
+#print axioms HodgePilot.TateHodgeParallel.TwistedAlgebraicityFrame.ext
+#print axioms HodgePilot.TateHodgeParallel.TwistedAlgebraicityFrame.targetHom
+#print axioms HodgePilot.TateHodgeParallel.diagNegHom
+#print axioms HodgePilot.TateHodgeParallel.diagNegHom_apply
+#print axioms HodgePilot.TateHodgeParallel.TwistedAlgebraicityFrame.hodgeTarget_eq
+#print axioms HodgePilot.TateHodgeParallel.TwistedAlgebraicityFrame.hodgeTarget_zero
+#print axioms HodgePilot.TateHodgeParallel.TwistedAlgebraicityFrame.weight_eq
+#print axioms HodgePilot.TateHodgeParallel.TwistedAlgebraicityFrame.weight_twist_step
+#print axioms HodgePilot.TateHodgeParallel.TwistedAlgebraicityFrame.hodgeTarget_succ
+#print axioms HodgePilot.TateHodgeParallel.tate_H_pair
+#print axioms HodgePilot.TateHodgeParallel.tate_H_of_ne
+#print axioms HodgePilot.TateHodgeParallel.zTate_H_pair
+#print axioms HodgePilot.TateHodgeParallel.zTate_H_of_ne
+#print axioms HodgePilot.TateHodgeParallel.tensor_tate_H_of_ne
+#print axioms HodgePilot.TateHodgeParallel.tensor_tate_H_pair
+#print axioms HodgePilot.TateHodgeParallel.hodgeTateFrame
+#print axioms HodgePilot.TateHodgeParallel.hodgeTateFrame_weight
+#print axioms HodgePilot.TateHodgeParallel.hodgeTateFrame_target
+#print axioms HodgePilot.TateHodgeParallel.hodgeTateFrame_target_eq_support
+#print axioms HodgePilot.TateHodgeParallel.hodgeTateFrame_weight_eq
+#print axioms HodgePilot.TateHodgeParallel.classicalTateFrame
+#print axioms HodgePilot.TateHodgeParallel.classicalTateFrame_weight
+#print axioms HodgePilot.TateHodgeParallel.classicalTateFrame_target
+#print axioms HodgePilot.TateHodgeParallel.classicalTate_twist_additive
+#print axioms HodgePilot.TateHodgeParallel.classicalTate_unit
+#print axioms HodgePilot.TateHodgeParallel.classicalTate_twist_step
+#print axioms HodgePilot.TateHodgeParallel.tateRealization_mul
+#print axioms HodgePilot.TateHodgeParallel.classicalTate_natCast_generator
+#print axioms HodgePilot.TateHodgeParallel.classicalTate_realization_injective
+#print axioms HodgePilot.TateHodgeParallel.hodgeTateFrame_eq_classicalTateFrame
+#print axioms HodgePilot.TateHodgeParallel.parallel_weight
+#print axioms HodgePilot.TateHodgeParallel.parallel_target
+#print axioms HodgePilot.TateHodgeParallel.parallel_weight_twist_step
+#print axioms HodgePilot.TateHodgeParallel.twistHom
+#print axioms HodgePilot.TateHodgeParallel.twistHom_toLinearMap
+#print axioms HodgePilot.TateHodgeParallel.twistHom_id
+#print axioms HodgePilot.TateHodgeParallel.twist_realization_natural
+#print axioms HodgePilot.TateHodgeParallel.TateImpliesHodgeOnCMAbelian
+#print axioms HodgePilot.TateHodgeParallel.MumfordTateAgreement
+#print axioms HodgePilot.TateHodgeParallel.tateImpliesHodge_of_agreement

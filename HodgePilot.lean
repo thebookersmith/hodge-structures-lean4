@@ -142,3 +142,4 @@ import HodgePilot.TateTwistLayer
 import HodgePilot.AnalyticWallA
 import HodgePilot.ExclusionStaircase
 import HodgePilot.PlaneLineHomology
+import HodgePilot.TateHodgeParallel
