@@ -141,3 +141,4 @@ import HodgePilot.PlaneCarrierProbe
 import HodgePilot.TateTwistLayer
 import HodgePilot.AnalyticWallA
 import HodgePilot.ExclusionStaircase
+import HodgePilot.PlaneLineHomology

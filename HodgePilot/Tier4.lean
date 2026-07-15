@@ -132,6 +132,7 @@ import HodgePilot.PlaneCarrierProbe
 import HodgePilot.TateTwistLayer
 import HodgePilot.AnalyticWallA
 import HodgePilot.ExclusionStaircase
+import HodgePilot.PlaneLineHomology
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -5205,3 +5206,18 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.ExclusionStaircase.dinfCycleClass_coe_ne_zero_receipt
 #print axioms HodgePilot.ExclusionStaircase.principal_coe_eq_zero_receipt
 #print axioms HodgePilot.ExclusionStaircase.horizontalAxis_collapses_at_level_one
+#print axioms HodgePilot.PlaneLineHomology.lineRatio
+#print axioms HodgePilot.PlaneLineHomology.lineRatio_def
+#print axioms HodgePilot.PlaneLineHomology.divSection_add
+#print axioms HodgePilot.PlaneLineHomology.lineOneDatum_eq
+#print axioms HodgePilot.PlaneLineHomology.lineOneSection_eq
+#print axioms HodgePilot.PlaneLineHomology.lineOneTop_eq
+#print axioms HodgePilot.PlaneLineHomology.cdivSectionsEquiv_divOf_lineRatio
+#print axioms HodgePilot.PlaneLineHomology.lineOne_eq
+#print axioms HodgePilot.PlaneLineHomology.lineClass_eq
+#print axioms HodgePilot.PlaneLineHomology.lineCdivClass_eq
+#print axioms HodgePilot.PlaneLineHomology.lineCycleClass_eq
+#print axioms HodgePilot.PlaneLineHomology.LineDataDistinct
+#print axioms HodgePilot.PlaneLineHomology.lineDataDistinct_iff
+#print axioms HodgePilot.PlaneLineHomology.lineCycleClass_eq_subjects
+#print axioms HodgePilot.PlaneLineHomology.lineClass_eq_subjects
