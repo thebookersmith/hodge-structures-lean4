@@ -127,6 +127,7 @@ import HodgePilot.GradedEdgeProof
 import HodgePilot.ExclusionEngine
 import HodgePilot.InterferenceProof
 import HodgePilot.FullNonvanishing
+import HodgePilot.JunctionEvaluation
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -5001,3 +5002,18 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.FullNonvanishing.dinfCycleClass_ne_zero
 #print axioms HodgePilot.FullNonvanishing.nontrivial_hyperHdR_two
 #print axioms HodgePilot.FullNonvanishing.principal_cycleClass_coe_eq_zero
+#print axioms HodgePilot.JunctionEvaluation.twoPiI
+#print axioms HodgePilot.JunctionEvaluation.twoPiI_def
+#print axioms HodgePilot.JunctionEvaluation.twoPiCoeffHom
+#print axioms HodgePilot.JunctionEvaluation.twoPiCoeffHom_apply
+#print axioms HodgePilot.JunctionEvaluation.scaleTwoPiI
+#print axioms HodgePilot.JunctionEvaluation.scaleTwoPiI_def
+#print axioms HodgePilot.JunctionEvaluation.dinfJunctionEvaluation_receipt
+#print axioms HodgePilot.JunctionEvaluation.DinfJunctionEvaluationTrunc
+#print axioms HodgePilot.JunctionEvaluation.dinfJunctionEvaluation_iff_trunc
+#print axioms HodgePilot.JunctionEvaluation.dinfJunctionEvaluation_iff_bettiCarrier
+#print axioms HodgePilot.JunctionEvaluation.isHodgeClassProper_bettiEdge_of_junctionEvaluationTrunc
+#print axioms HodgePilot.JunctionEvaluation.isHodgeClassProper_bettiEdge_zsmul_of_junctionEvaluation
+#print axioms HodgePilot.JunctionEvaluation.DinfJunctionEvaluationTwisted
+#print axioms HodgePilot.JunctionEvaluation.dinfJunctionEvaluation_iff_scale_fixed_of_twisted
+#print axioms HodgePilot.JunctionEvaluation.twisted_iff_of_image_eq_zero
