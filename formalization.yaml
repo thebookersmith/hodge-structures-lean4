@@ -965,6 +965,21 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.FullNonvanishing.trunc_ι_injective"
+    file: "HodgePilot/FullNonvanishing.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.FullNonvanishing.dinfCycleClass_coe_ne_zero"
+    file: "HodgePilot/FullNonvanishing.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.FullNonvanishing.nontrivial_hyperHdR_two"
+    file: "HodgePilot/FullNonvanishing.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
   - declaration: "HodgePilot.CycSplitEngine.shortExact_map_tensorSheafify"
     file: "HodgePilot/CycSplitEngine.lean"
     sorry_count: 0
@@ -1053,7 +1068,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 4613 declarations axiom-audited in CI (standard three
+    Kernel-checked; 4631 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1619,6 +1634,12 @@ alignment:
       module: "HodgePilot/ExclusionEngine.lean"
       status: "proved"
       note: "lane B wave one - the attack phase's first artifacts: a generic image-subgroup engine (additive closure of range, collapsing to the hom range where additivity is shipped) with exclusion certificates, anti-monotonicity, and a strict-separation engine, instantiated at every landed assignment map; the first TWO nonvacuous kernel-checked strict separations - principal-image strictly below divisor-image on the projective line at the units level and at the sigma>=1-truncated de Rham level, each consuming a proven nonvanishing; the engine-native degree-4 recast including the honest bot-equals-top degeneracy and the theorem that no level-one exclusion certificate can exist on the projective line (the classical H^4-of-a-curve expectation transposed to the constructed carrier); full spanning receipts for the two-line pairing on the projective plane, whose exclusion side is honestly parked on the positive-pairing campaign; a maps-level normalization identifying the level-one landed splice with the shipped pairing generically; and the classical bounded-degree bridge as cited NAMED Props consumed by nothing, with two abstract conditionals recording exactly the hypotheses a classical instantiation would need; ceilings: constructed carriers only, NOT a Chow-variety enumeration, NOT classical bounded-degree non-representability; nothing here makes the Hodge conjecture statable"
+
+    - source: "vanishing of H^1 of the projective line's structure-sheaf carrier and the interference exclusion, proved; then the full degree-2 nonvanishing of the point divisor's cycle class (classical referents: H^1(P^1, O) = 0 and the nondegeneracy of the (1,1) class, Hartshorne III.5; the claims shipped are the constructed-carrier instances)"
+      lean: "HodgePilot.InterferenceProof.deltaO_eq_zero, HodgePilot.InterferenceProof.subsingleton_H_one_structO, HodgePilot.InterferenceProof.interferenceExclusion, HodgePilot.FullNonvanishing.hyperH_exact₁_zero, HodgePilot.FullNonvanishing.truncSES_shortExact, HodgePilot.FullNonvanishing.trunc_ι_injective, HodgePilot.FullNonvanishing.dinfCycleClass_coe_ne_zero, HodgePilot.FullNonvanishing.nontrivial_hyperHdR_two, HodgePilot.FullNonvanishing.principal_cycleClass_coe_eq_zero"
+      module: "HodgePilot/FullNonvanishing.lean"
+      status: "proved"
+      note: "the last two links of the truncated-to-full lift, both landed: (1) InterferenceProof retires the named Prop InterferenceExclusion - the Mayer-Vietoris connecting map for the structure-sheaf carrier vanishes by Laurent surjectivity, the stage-1 affine vanishing squeezes H^1 of the projective line's structure-sheaf carrier to a trivial group, and the interference map from H^1(O) to H^1(Omega^1) is zero at its literal named spelling; (2) FullNonvanishing lifts the unconditional truncated nonvanishing to THE FULL CARRIER - dinfCycleClass is nonzero in the full degree-2 de Rham hypercohomology of the projective line, unconditionally, via a minimal two-term truncation short exact sequence, a new generic first-node exactness device for the hypercohomology functor (the degree-agnostic companion of the shipped second-node device), and the interference exclusion moved across the dense subsite; shipped with the carrier-nontriviality corollary, the principal-classes-stay-zero negative control, and the rfl-pin to wave 1's literal object; ceilings: the development's constructed carrier named as such, NO classical-H^2 identification, NO comparison claims, no Serre vanishing in any generality; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
