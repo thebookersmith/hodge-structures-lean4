@@ -125,6 +125,7 @@ import HodgePilot.AcceptanceReceipts
 import HodgePilot.AffineVanishing
 import HodgePilot.GradedEdgeProof
 import HodgePilot.ExclusionEngine
+import HodgePilot.InterferenceProof
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4967,3 +4968,17 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.ExclusionEngine.zsmul_combination_mem_spliceImage
 #print axioms HodgePilot.ExclusionEngine.linesPaired_sub_transposed_mem_spliceImage
 #print axioms HodgePilot.ExclusionEngine.linesPairedInto_mem_pairedImage
+#print axioms HodgePilot.InterferenceProof.overlapRingHom_eq_iso_hom
+#print axioms HodgePilot.InterferenceProof.overlapRingHom_surjective
+#print axioms HodgePilot.InterferenceProof.overlapAlgHom_T_int
+#print axioms HodgePilot.InterferenceProof.overlapAlgHom_surjective
+#print axioms HodgePilot.InterferenceProof.laurent_section_split
+#print axioms HodgePilot.InterferenceProof.sections_split
+#print axioms HodgePilot.InterferenceProof.fromBiprodO_surjective
+#print axioms HodgePilot.InterferenceProof.deltaO_eq_zero
+#print axioms HodgePilot.InterferenceProof.subsingleton_hPrimeOne_sup
+#print axioms HodgePilot.InterferenceProof.subsingleton_hPrimeOne_top
+#print axioms HodgePilot.InterferenceProof.subsingleton_H_one_structO
+#print axioms HodgePilot.InterferenceProof.interferenceExclusion
+#print axioms HodgePilot.InterferenceProof.interferenceExclusion_receipt
+#print axioms HodgePilot.InterferenceProof.hMap_dSpaceZeroOne_eq_zero
