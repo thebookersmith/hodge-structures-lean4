@@ -4,10 +4,9 @@ import HodgePilot.ProjectiveLineUnits
 /-! # Plane line homology: the two coordinate-line classes agree
 # (`HodgePilot.PlaneLineHomology`)
 
-**DRAFT — scratch only (Opus-draft leg of the Opus/Fable pipeline).**  Not
-compiled, not integrated.  Consumes `HodgePilot.ProjectivePlane`
-(`lineOne`, `lineTwo`, and their classes) and the shipped Cartier /
-cycle-class machinery.
+Integrated and kernel-audited (shipped 2026-07-15; witness in `audit/`).
+Consumes `HodgePilot.ProjectivePlane` (`lineOne`, `lineTwo`, and their
+classes) and the shipped Cartier / cycle-class machinery.
 
 ## What this module certifies
 
