@@ -131,6 +131,7 @@ import HodgePilot.JunctionEvaluation
 import HodgePilot.PlaneCarrierProbe
 import HodgePilot.TateTwistLayer
 import HodgePilot.AnalyticWallA
+import HodgePilot.ExclusionStaircase
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -5178,3 +5179,29 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.AnalyticWallA.sepFun_wallInput_constOne_res
 #print axioms HodgePilot.AnalyticWallA.wallInput_valA_mix
 #print axioms HodgePilot.AnalyticWallA.wallInput_valB_mix
+#print axioms HodgePilot.ExclusionStaircase.dinfCycleClass_notMem_principalCycleImage
+#print axioms HodgePilot.ExclusionStaircase.dinfCycleClass_excludedFrom_principal
+#print axioms HodgePilot.ExclusionStaircase.principalCycleImage_lt_divisorCycleImage_p1
+#print axioms HodgePilot.ExclusionStaircase.dinfCycleClass_mem_chernOneImage
+#print axioms HodgePilot.ExclusionStaircase.chernOneImage_ne_bot
+#print axioms HodgePilot.ExclusionStaircase.VellichRung
+#print axioms HodgePilot.ExclusionStaircase.VellichRung.separation
+#print axioms HodgePilot.ExclusionStaircase.VellichRung.excluded
+#print axioms HodgePilot.ExclusionStaircase.dinfRung1
+#print axioms HodgePilot.ExclusionStaircase.dinfRung2
+#print axioms HodgePilot.ExclusionStaircase.dinfRung3
+#print axioms HodgePilot.ExclusionStaircase.dinfRung1_witness
+#print axioms HodgePilot.ExclusionStaircase.dinfRung2_witness
+#print axioms HodgePilot.ExclusionStaircase.dinfRung3_witness
+#print axioms HodgePilot.ExclusionStaircase.dinfRung3_divisorImage
+#print axioms HodgePilot.ExclusionStaircase.dinfRung3_principalImage
+#print axioms HodgePilot.ExclusionStaircase.transport₂₃_injective
+#print axioms HodgePilot.ExclusionStaircase.transport₂₃_witness
+#print axioms HodgePilot.ExclusionStaircase.rung2_ne_zero_of_rung3
+#print axioms HodgePilot.ExclusionStaircase.dinfCycleClassTrunc_ne_zero_via_descent
+#print axioms HodgePilot.ExclusionStaircase.dinfCycleClassTrunc_excludedFrom_principal_via_descent
+#print axioms HodgePilot.ExclusionStaircase.divisorCycleImageUntyped
+#print axioms HodgePilot.ExclusionStaircase.dinfCycleClass_coe_mem_divisorCycleImageUntyped
+#print axioms HodgePilot.ExclusionStaircase.dinfCycleClass_coe_ne_zero_receipt
+#print axioms HodgePilot.ExclusionStaircase.principal_coe_eq_zero_receipt
+#print axioms HodgePilot.ExclusionStaircase.horizontalAxis_collapses_at_level_one
