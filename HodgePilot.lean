@@ -148,3 +148,5 @@ import HodgePilot.ProjectivePlaneBridge
 import HodgePilot.ExclusionDegree
 import HodgePilot.TwistedPredicate
 import HodgePilot.OfficialEvaluation
+import HodgePilot.CechGoursat
+import HodgePilot.AnalyticWallB
