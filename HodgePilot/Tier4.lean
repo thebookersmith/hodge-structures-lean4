@@ -126,6 +126,7 @@ import HodgePilot.AffineVanishing
 import HodgePilot.GradedEdgeProof
 import HodgePilot.ExclusionEngine
 import HodgePilot.InterferenceProof
+import HodgePilot.FullNonvanishing
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -4982,3 +4983,21 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.InterferenceProof.interferenceExclusion
 #print axioms HodgePilot.InterferenceProof.interferenceExclusion_receipt
 #print axioms HodgePilot.InterferenceProof.hMap_dSpaceZeroOne_eq_zero
+#print axioms HodgePilot.FullNonvanishing.hyperH_exact₁_zero
+#print axioms HodgePilot.FullNonvanishing.hyperHMap_injective_of_subsingleton
+#print axioms HodgePilot.FullNonvanishing.projZeroIso
+#print axioms HodgePilot.FullNonvanishing.structOSingle
+#print axioms HodgePilot.FullNonvanishing.fullToStructO
+#print axioms HodgePilot.FullNonvanishing.truncSES
+#print axioms HodgePilot.FullNonvanishing.truncSES_f_receipt
+#print axioms HodgePilot.FullNonvanishing.truncSES_g_receipt
+#print axioms HodgePilot.FullNonvanishing.truncSES_shortExact
+#print axioms HodgePilot.FullNonvanishing.subsingleton_H_one_structO_affine
+#print axioms HodgePilot.FullNonvanishing.subsingleton_hyperH_structOSingle_one
+#print axioms HodgePilot.FullNonvanishing.trunc_ι_injective
+#print axioms HodgePilot.FullNonvanishing.trunc_kernel_eq_zero
+#print axioms HodgePilot.FullNonvanishing.dinfCycleClass_receipt
+#print axioms HodgePilot.FullNonvanishing.dinfCycleClass_coe_ne_zero
+#print axioms HodgePilot.FullNonvanishing.dinfCycleClass_ne_zero
+#print axioms HodgePilot.FullNonvanishing.nontrivial_hyperHdR_two
+#print axioms HodgePilot.FullNonvanishing.principal_cycleClass_coe_eq_zero

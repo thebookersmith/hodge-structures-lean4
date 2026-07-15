@@ -135,3 +135,4 @@ import HodgePilot.AffineVanishing
 import HodgePilot.GradedEdgeProof
 import HodgePilot.ExclusionEngine
 import HodgePilot.InterferenceProof
+import HodgePilot.FullNonvanishing
