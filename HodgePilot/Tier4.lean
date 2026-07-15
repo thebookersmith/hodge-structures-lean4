@@ -138,6 +138,7 @@ import HodgePilot.ProjectivePlaneChart
 import HodgePilot.ProjectivePlaneBridge
 import HodgePilot.ExclusionDegree
 import HodgePilot.TwistedPredicate
+import HodgePilot.OfficialEvaluation
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -5392,3 +5393,36 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.TwistedPredicate.isHodgeClassProperTwisted_bettiEdge_iff
 #print axioms HodgePilot.TwistedPredicate.LegacyIsHodgeClassProper
 #print axioms HodgePilot.TwistedPredicate.legacyIsHodgeClassProper_def
+#print axioms HodgePilot.OfficialEvaluation.extReanchorLeft_comp_mk₀
+#print axioms HodgePilot.OfficialEvaluation.mvδ_comp_mk₀
+#print axioms HodgePilot.OfficialEvaluation.h0SectionsEquiv_symm_comp_mk₀
+#print axioms HodgePilot.OfficialEvaluation.OfficialJunctionEvaluationTrunc
+#print axioms HodgePilot.OfficialEvaluation.officialJunctionEvaluation_iff_trunc
+#print axioms HodgePilot.OfficialEvaluation.officialJunctionEvaluation_iff_bettiCarrier
+#print axioms HodgePilot.OfficialEvaluation.FcAn
+#print axioms HodgePilot.OfficialEvaluation.twistedCoeffSheafHom
+#print axioms HodgePilot.OfficialEvaluation.twistedCoeff_apply
+#print axioms HodgePilot.OfficialEvaluation.scale_toComplexCoeffs_eq_H_map
+#print axioms HodgePilot.OfficialEvaluation.mixSectionC
+#print axioms HodgePilot.OfficialEvaluation.mixH0C
+#print axioms HodgePilot.OfficialEvaluation.edgeOneRawC
+#print axioms HodgePilot.OfficialEvaluation.edgeOneC
+#print axioms HodgePilot.OfficialEvaluation.edgeTwoRawC
+#print axioms HodgePilot.OfficialEvaluation.edgeTwoC
+#print axioms HodgePilot.OfficialEvaluation.bettiEdgeClassC
+#print axioms HodgePilot.OfficialEvaluation.H_map_twistedCoeff_bettiEdgeClass
+#print axioms HodgePilot.OfficialEvaluation.officialTarget_eq_edgeC
+#print axioms HodgePilot.OfficialEvaluation.OfficialEdgeEvaluation
+#print axioms HodgePilot.OfficialEvaluation.officialJunctionEvaluationTrunc_iff_edge
+#print axioms HodgePilot.OfficialEvaluation.officialJunctionEvaluation_iff_edge
+#print axioms HodgePilot.OfficialEvaluation.officialJunctionEvaluation_of_edge
+#print axioms HodgePilot.OfficialEvaluation.isHodgeClassProperTwisted_bettiEdge_of_officialTrunc
+#print axioms HodgePilot.OfficialEvaluation.isHodgeClassProperTwisted_bettiEdge_of_edge
+#print axioms HodgePilot.OfficialEvaluation.isHodgeClassProperTwisted_bettiEdge_zsmul_of_edge
+#print axioms HodgePilot.OfficialEvaluation.constC
+#print axioms HodgePilot.OfficialEvaluation.twistedCoeffSheafHom_constOne
+#print axioms HodgePilot.OfficialEvaluation.mixSectionC_restrict_up
+#print axioms HodgePilot.OfficialEvaluation.mixSectionC_restrict_lo
+#print axioms HodgePilot.OfficialEvaluation.slit0_eq_slitPlane
+#print axioms HodgePilot.OfficialEvaluation.slit1_eq_neg_preimage_slitPlane
+#print axioms HodgePilot.OfficialEvaluation.edgeRouteC_restriction_eq_zero
