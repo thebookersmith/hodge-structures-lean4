@@ -2100,7 +2100,13 @@ the chartwise certification at this scope is
 `HodgePilot.ChartsResolution.quasiIso_augmentSingleCharts`, committed and
 consumed by the sibling `HodgePilot.HodgeFlagCertified`, not here), and
 **no claim is made that any of the maps involved is an isomorphism**.
-Nothing here makes the Hodge conjecture statable. -/
+Nothing here makes the Hodge conjecture statable.
+
+**Legacy v1 (untwisted)** — per the 2026-07-15 Tate-twist rebase (outside
+review #8), the official-convention family lives in
+`HodgePilot.TwistedPredicate` (certified affine twin:
+`IsHodgeClassAffineCertifiedTwisted`); this untwisted spelling is kept
+verbatim as the historical variant. -/
 def IsHodgeClassAffine [IsAffine X] [SmoothOfRelativeDimension d sX] (p : ℕ)
     (c : bettiQ (TopCat.of (SPoints sX)) (2 * p)) : Prop :=
   uLegSpace (TopCat.of (SPoints sX)) (analyticDeRhamComplexChartsZ sX d)

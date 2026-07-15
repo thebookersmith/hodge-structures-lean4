@@ -322,7 +322,12 @@ transport along `e` (`Hyper.sheafHyperHMap`).  This is the leg under which
 a rational class is tested against the de Rham side.  A constructed
 additive map; **no claim is made that it is an isomorphism**.  (*Betti*
 is, as everywhere in this project, sheaf cohomology of a constant sheaf,
-*not* singular cohomology.) -/
+*not* singular cohomology.)
+
+**Legacy v1 (untwisted)** — per the 2026-07-15 Tate-twist rebase (outside
+review #8), the official-convention twin is
+`HodgePilot.TwistedPredicate.uLegSpaceTwisted`; this untwisted spelling is
+kept verbatim as the historical variant. -/
 def uLegSpace
     (K : CochainComplex (Sheaf (Opens.grothendieckTopology T)
       AddCommGrpCat.{0}) ℤ)
@@ -504,7 +509,12 @@ affine core above is the rung at which `T` and `π` are constructed
 Nothing asserts any input exists for any `X`; **no claim is made that any
 map involved is an isomorphism**; and this definition's relation to the
 classical Hodge condition is governed by the module docstring's named
-`Prop`s, exactly as for the affine core. -/
+`Prop`s, exactly as for the affine core.
+
+**Legacy v1 (untwisted)** — per the 2026-07-15 Tate-twist rebase (outside
+review #8), the official-convention twin is
+`HodgePilot.TwistedPredicate.IsHodgeClassOfInputsProperTwisted`; this
+untwisted spelling is kept verbatim as the historical variant. -/
 def IsHodgeClassOfInputsProper (g : X ⟶ Spec (CommRingCat.of ℂ))
     [AlgebraicGeometry.Smooth g] [AlgebraicGeometry.IsProper g]
     {T : TopCat.{0}} (π : T ⟶ (X : TopCat))

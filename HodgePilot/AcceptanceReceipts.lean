@@ -522,7 +522,12 @@ the separate named gap `PredicateAcceptance.BettiEdgeNonvanishing`
 (stated, never proved, never assumed, never used); the constant-sheaf
 carrier is never called singular cohomology; no comparison theorem is
 stated, implied, or approached; and nothing here makes the Hodge
-conjecture statable. -/
+conjecture statable.
+
+**Legacy v1 (untwisted)** — per the 2026-07-15 Tate-twist rebase (outside
+review #8), the official-convention twin is
+`HodgePilot.TwistedPredicate.isHodgeClassProperTwisted_bettiEdge_of_official`;
+this untwisted acceptance is kept verbatim as the historical variant. -/
 theorem isHodgeClassProper_bettiEdge_of_junctionEvaluation
     (heval : PredicateAcceptance.DinfJunctionEvaluation) :
     IsHodgeClassProper ProjectiveLine.structMor 1 1

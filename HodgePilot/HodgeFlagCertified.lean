@@ -447,7 +447,12 @@ hypothesis**: nothing asserts it exists for any proper `X`, and **no claim
 is made that any map involved is an isomorphism** (P2 and the canonicity
 of `u` are exactly what separates this shape from the classical
 filtration-form condition; the `(p,p)`-decomposition reading additionally
-costs P6 and P7).  Nothing here makes the Hodge conjecture statable. -/
+costs P6 and P7).  Nothing here makes the Hodge conjecture statable.
+
+**Legacy v1 (untwisted)** — per the 2026-07-15 Tate-twist rebase (outside
+review #8), the official-convention twin is
+`HodgePilot.TwistedPredicate.IsHodgeClassProperCertifiedTwisted`; this
+untwisted spelling is kept verbatim as the historical variant. -/
 def IsHodgeClassProperCertified (g : X ⟶ Spec (CommRingCat.of ℂ)) (d : ℕ)
     [SmoothOfRelativeDimension d g] [AlgebraicGeometry.IsProper g]
     (u : Hyper.reindexZ (DeRhamSheaf.deRhamSheafComplexSpaceN (cRingHom g)) ⟶

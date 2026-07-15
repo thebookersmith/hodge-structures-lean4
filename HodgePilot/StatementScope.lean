@@ -137,7 +137,12 @@ hypothesis sets.  **No claim is made that any map involved is an
 isomorphism**; this definition's relation to the classical Hodge
 condition is governed by the named `Prop`s of
 `HodgePilot.HodgePredicate`, exactly as for its siblings.  Nothing here
-makes the Hodge conjecture statable. -/
+makes the Hodge conjecture statable.
+
+**Legacy v1 (untwisted)** — per the 2026-07-15 Tate-twist rebase (outside
+review #8), the official-convention twin is
+`HodgePilot.TwistedPredicate.IsHodgeClassOfInputsProjectiveTwisted`; this
+untwisted spelling is kept verbatim as the historical variant. -/
 def IsHodgeClassOfInputsProjective (g : X ⟶ Spec (CommRingCat.of ℂ)) (d : ℕ)
     [SmoothOfRelativeDimension d g] (_hproj : IsProjectiveWitnessedOver g)
     {T : TopCat.{0}} (π : T ⟶ (X : TopCat))

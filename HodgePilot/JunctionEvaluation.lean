@@ -296,7 +296,13 @@ corresponding ℤ-multiple of `dinfCycleClassSpace`, which stays in the
 naive filtration; additivity of every map involved).  It does NOT assert
 the receipt, does NOT assert any class is nonzero (`k = 0` accepts the
 zero class, which `HodgePilot.CalibrationZero` accepts unconditionally
-anyway), and nothing here makes the Hodge conjecture statable. -/
+anyway), and nothing here makes the Hodge conjecture statable.
+
+**Legacy v1 (untwisted)** — per the 2026-07-15 Tate-twist rebase (outside
+review #8), the official-convention twin is
+`HodgePilot.TwistedPredicate.isHodgeClassProperTwisted_bettiEdge_zsmul_of_official`;
+this untwisted ℤ-span acceptance is kept verbatim as the historical
+variant. -/
 theorem isHodgeClassProper_bettiEdge_zsmul_of_junctionEvaluation
     (heval : PredicateAcceptance.DinfJunctionEvaluation) (k : ℤ) :
     IsHodgeClassProper ProjectiveLine.structMor 1 1

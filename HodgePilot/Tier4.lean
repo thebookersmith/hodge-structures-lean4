@@ -137,6 +137,7 @@ import HodgePilot.TateHodgeParallel
 import HodgePilot.ProjectivePlaneChart
 import HodgePilot.ProjectivePlaneBridge
 import HodgePilot.ExclusionDegree
+import HodgePilot.TwistedPredicate
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -5365,3 +5366,29 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.ExclusionDegree.dinfCycleClass_constructionDegree_eq_one
 #print axioms HodgePilot.ExclusionDegree.spliceP1LevelOneFamily
 #print axioms HodgePilot.ExclusionDegree.spliceP1_exclusionDegree_collapses
+#print axioms HodgePilot.TwistedPredicate.toComplexCoeffsTwisted
+#print axioms HodgePilot.TwistedPredicate.toComplexCoeffsTwisted_apply
+#print axioms HodgePilot.TwistedPredicate.toComplexCoeffsTwisted_zero_leg
+#print axioms HodgePilot.TwistedPredicate.toComplexCoeffsTwisted_zero
+#print axioms HodgePilot.TwistedPredicate.uLegSpaceTwisted
+#print axioms HodgePilot.TwistedPredicate.uLegSpaceTwisted_apply
+#print axioms HodgePilot.TwistedPredicate.IsHodgeClassAffineCertifiedTwisted
+#print axioms HodgePilot.TwistedPredicate.isHodgeClassAffineCertifiedTwisted_def
+#print axioms HodgePilot.TwistedPredicate.IsHodgeClassProperCertifiedTwisted
+#print axioms HodgePilot.TwistedPredicate.IsHodgeClassProperTwisted
+#print axioms HodgePilot.TwistedPredicate.isHodgeClassProperTwisted_def
+#print axioms HodgePilot.TwistedPredicate.IsHodgeClassOfInputsProperTwisted
+#print axioms HodgePilot.TwistedPredicate.isHodgeClassProperCertifiedTwisted_iff_ofInputs
+#print axioms HodgePilot.TwistedPredicate.IsHodgeClassOfInputsProjectiveTwisted
+#print axioms HodgePilot.TwistedPredicate.isHodgeClassProjectiveTwisted_iff_proper
+#print axioms HodgePilot.TwistedPredicate.drScale
+#print axioms HodgePilot.TwistedPredicate.twistedLeg_eq_drScale_untwistedLeg
+#print axioms HodgePilot.TwistedPredicate.FiltrationImageScaleInvariant
+#print axioms HodgePilot.TwistedPredicate.isHodgeClassProperCertifiedTwisted_iff_certified_of_scaleInvariant
+#print axioms HodgePilot.TwistedPredicate.isHodgeClassProperTwisted_iff_proper_of_scaleInvariant
+#print axioms HodgePilot.TwistedPredicate.isHodgeClassProperTwisted_bettiEdge_of_official
+#print axioms HodgePilot.TwistedPredicate.isHodgeClassProperTwisted_bettiEdge_zsmul_of_official
+#print axioms HodgePilot.TwistedPredicate.isHodgeClassProperTwisted_zero
+#print axioms HodgePilot.TwistedPredicate.isHodgeClassProperTwisted_bettiEdge_iff
+#print axioms HodgePilot.TwistedPredicate.LegacyIsHodgeClassProper
+#print axioms HodgePilot.TwistedPredicate.legacyIsHodgeClassProper_def

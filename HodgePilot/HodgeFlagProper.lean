@@ -368,7 +368,13 @@ is asserted anywhere.  *Betti* is, as everywhere in this project, a
 gloss for sheaf cohomology of a constant sheaf, never singular
 cohomology (the singular reading additionally requires the named `Prop`
 P4 of `HodgePilot.HodgePredicate`, untouched here).  Nothing here makes
-the Hodge conjecture statable. -/
+the Hodge conjecture statable.
+
+**Legacy v1 (untwisted)** — per the 2026-07-15 Tate-twist rebase (outside
+review #8), the official-convention twin is
+`HodgePilot.TwistedPredicate.IsHodgeClassProperTwisted` (registry
+re-export: `TwistedPredicate.LegacyIsHodgeClassProper`); this untwisted
+spelling is kept verbatim as the historical variant. -/
 def IsHodgeClassProper (g : X ⟶ Spec (CommRingCat.of ℂ)) (d : ℕ)
     [SmoothOfRelativeDimension d g] [AlgebraicGeometry.IsProper g] (p : ℕ)
     (c : bettiQ (TopCat.of (SPoints g)) (2 * p)) : Prop :=

@@ -39,7 +39,12 @@ open HodgePilot.HodgeFlagCertified HodgePilot.HodgeFlagProper
 smooth-proper structure morphism, `IsHodgeClassProper g d p 0` holds —
 the images of `0` are `0`, and `0` lies in every subgroup image.
 Deliberately trivial: this is the first nonvacuity calibration receipt,
-entitled as "the zero class is accepted" and no more. -/
+entitled as "the zero class is accepted" and no more.
+
+**Legacy v1 (untwisted)** — per the 2026-07-15 Tate-twist rebase (outside
+review #8), the official-convention twin is
+`HodgePilot.TwistedPredicate.isHodgeClassProperTwisted_zero`; this
+untwisted nonvacuity guard is kept verbatim as the historical variant. -/
 theorem isHodgeClassProper_zero {X : Scheme.{0}} (g : X ⟶ Spec (CommRingCat.of ℂ))
     (d : ℕ) [SmoothOfRelativeDimension d g] [AlgebraicGeometry.IsProper g] (p : ℕ) :
     IsHodgeClassProper g d p 0 := by

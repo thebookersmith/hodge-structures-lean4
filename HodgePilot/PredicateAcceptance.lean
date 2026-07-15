@@ -665,7 +665,13 @@ the same blocking spelling — three nested adjunction transposes
 (sheafification, dense subsite, pull–push) plus a chart-realization
 evaluation lemma — was documented at degree `0` by the golden-path
 auxiliary wave.  Stated, never proved, never assumed; consumed only as an
-explicit hypothesis of `isHodgeClassProper_bettiEdge_of_receipts`. -/
+explicit hypothesis of `isHodgeClassProper_bettiEdge_of_receipts`.
+
+**Legacy v1 (untwisted)** — per the 2026-07-15 Tate-twist rebase (outside
+review #8), the official computational goal is the twisted receipt
+`HodgePilot.TateTwistLayer.OfficialJunctionEvaluation`; this untwisted
+spelling is kept verbatim as the historical variant (see
+`TateTwistLayer.HistoricalUntwistedJunctionEvaluation`). -/
 def DinfJunctionEvaluation : Prop :=
   deRhamJunction (cRingHom ProjectiveLine.structMor)
       (sPointsToZariski ProjectiveLine.structMor)
@@ -685,7 +691,12 @@ projective line**.  The entitled sentence for this theorem: *the
 predicate accepts the constructed class, with the two named receipts as
 the exactly-remaining gap*.  It does NOT assert either receipt, it does
 NOT assert the class is nonzero, and nothing here makes the Hodge
-conjecture statable. -/
+conjecture statable.
+
+**Legacy v1 (untwisted)** — per the 2026-07-15 Tate-twist rebase (outside
+review #8), the official-convention twin is
+`HodgePilot.TwistedPredicate.isHodgeClassProperTwisted_bettiEdge_of_official`;
+this untwisted acceptance is kept verbatim as the historical variant. -/
 theorem isHodgeClassProper_bettiEdge_of_receipts
     (hmem : DinfSpaceFiltration) (heval : DinfJunctionEvaluation) :
     IsHodgeClassProper ProjectiveLine.structMor 1 1 bettiEdgeClass := by
