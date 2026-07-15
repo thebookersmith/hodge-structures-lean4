@@ -26,7 +26,17 @@ deliberately-trivial zero-acceptance calibration receipt, the ring-level
 two-chart residue nonvanishing, the chart isomorphism of the standard
 chart ring, and the nonvanishing of the point-divisor class in
 `H^1(X, O^*)` in the sense of Mathlib's `Sheaf.H`, with its falsifier
-suite). Statements here
+suite), and the flags AA–AI (the interference-and-nonvanishing arc with
+its consumers: the affine vanishing of the structure-sheaf carrier at
+every affine open of ℙ¹, the `H¹(ℙ¹, 𝒪-carrier)` vanishing with the
+retirement of the named interference-exclusion `Prop`, the retirement of
+the named truncation-detection `Prop`, the graded-`c₁`-is-dlog identity,
+the unconditional `σ≥1`-level nonvanishing with its edge-class
+identification, the FULL degree-2 nonvanishing of the point-divisor
+cycle class with its falsifier suite, the two strict separations of the
+exclusion engine's image subgroups, the projectivity-quantified
+statement-scope variant with its ℙ¹ receipts, and the
+junction-evaluation receipt equivalence). Statements here
 carry `sorry`;
 `SolutionExt.lean` states the identical theorems witnessed by the shipped
 declarations; `comparator_ext.json` pairs them.
@@ -47,8 +57,12 @@ global-sections layer, the constant `ℚ`-sheaf carrier, the Cartier divisor
 groups on their two sites, the ℤ-module pairing carriers, the
 projective-line object `p1` with its divisor datum and classes, the chart
 rings `HomogeneousLocalization.Away`, the presented Kähler-form modules of
-the two-chart triple, and the smooth-proper Hodge-class predicate at the
-zero class).  None of
+the two-chart triple, the smooth-proper Hodge-class predicate at the
+zero class, the structure-sheaf carrier `deRhamSheafSpace φC 0` with its
+free-Yoneda anchors, the `σ≥1`-truncated hypercohomology carriers and
+their truncation bridges, the exclusion engine's image subgroups, the
+projectivity-witness and statement-scope predicates, and the named
+junction-evaluation receipt `Prop`s).  None of
 these has a pure-Mathlib spelling —
 they are precisely the project's new-to-the-ecosystem content.  So, unlike
 the pure-Mathlib challenges, these challenge statements **must import
@@ -70,7 +84,7 @@ the modules do.
 
 **Integration status.**  Every flag statement below references a declaration
 shipped and imported by the `HodgePilot` root, per `formalization.yaml` and
-the full-build axiom witness `audit/axiom_audit_full_build_2026-07-14_3974.log`,
+the full-build axiom witness `audit/axiom_audit_full_build_2026-07-15_4646.log`,
 in which each referenced declaration appears with the standard axiom
 footprint.
 -/
@@ -91,6 +105,12 @@ open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.CartierClass HodgePilot.CycCarrier HodgePilot.CyclePairing
   HodgePilot.ProjectiveLine HodgePilot.ProjectiveLineUnits
   HodgePilot.CalibrationZero HodgePilot.TwoChartResidue
+  HodgePilot.ProjectiveLineGraded HodgePilot.ProjectiveLineDetection
+  HodgePilot.AffineVanishing HodgePilot.InterferenceProof
+  HodgePilot.GradedEdgeProof HodgePilot.FullNonvanishing
+  HodgePilot.ExclusionEngine HodgePilot.ProjectivityWitness
+  HodgePilot.StatementScope HodgePilot.PredicateAcceptance
+  HodgePilot.JunctionEvaluation
 open scoped Manifold ContDiff
 
 set_option maxHeartbeats 1000000
@@ -1150,6 +1170,400 @@ theorem dinfClass_ne_zero_with_falsifiers :
       ((divisorsAb p1).obj.map (homOfLE U0_sup_U1.ge).op
         (dinfGlued : (divisorsAb p1).obj.obj (op (U0 ⊔ U1)))) ∧
     dinfClass = cdivClass p1 dinf :=
+  sorry
+
+/-! ## Flag AA — the affine vanishing of the structure-sheaf carrier
+(`AffineVanishing.lean`)
+
+Source: `HodgePilot.AffineVanishing.subsingleton_hPrimeOne_affine`
+(golden-path interference wave, stage 1; the architecture follows Brian
+Nugent's mathlib4 affine-vanishing PR chain — #36345 with #35790/#35785/
+#36218 — and Kempf (1980), credited in the source module's docstring).
+-/
+
+/-- **Challenge AA** (degree-1 vanishing of the structure-sheaf carrier at
+every affine open of ℙ¹). For every affine open `V` of `p1 = Proj ℂ[X₀, X₁]`,
+the degree-1 per-object sheaf cohomology
+`H'¹(V, 𝒪) = Ext (freeYonedaSheaf JP1 V) 𝒪 1` of the structure-sheaf carrier
+`𝒪 := DeRhamSheaf.deRhamSheafSpace φC 0` is a subsingleton, in the sense of
+Mathlib's `Sheaf.H'` (`Ext` at the free-Yoneda anchor).
+
+WHAT IS CLAIMED: exactly this vanishing, at exactly these hypotheses.  WHAT
+IS NOT CLAIMED, copied verbatim in substance from `AffineVanishing.lean`'s
+own claim-discipline section:
+* everything proved is about the named carrier
+  `DeRhamSheaf.deRhamSheafSpace φC 0` on the underlying space of `p1`, at
+  affine opens of `p1`, in the sense of Mathlib's `Sheaf.H'` — **nothing is
+  claimed for any other scheme, any other sheaf, any other cohomology
+  theory, or any non-affine open**;
+* **no Serre-vanishing statement in any generality is stated or implied**;
+  no comparison with Čech, derived-functor-on-modules, or analytic
+  cohomology appears;
+* nothing here makes the Hodge conjecture statable. -/
+theorem subsingleton_hPrimeOne_affine {V : Scheme.Opens p1}
+    (hV : IsAffineOpen V) :
+    Subsingleton (Abelian.Ext (freeYonedaSheaf JP1 V) structO 1) :=
+  sorry
+
+/-! ## Flag AB — `H¹(ℙ¹, 𝒪-carrier)` vanishes, and the named `Prop`
+`InterferenceExclusion` is retired (`InterferenceProof.lean`)
+
+Sources: `HodgePilot.InterferenceProof.subsingleton_H_one_structO` and
+`HodgePilot.InterferenceProof.interferenceExclusion` — the proof of the
+named `Prop` `ProjectiveLineGraded.InterferenceExclusion`, whose docstring,
+written before the proving module, records it as the honest wall (the
+`GradedTruncationDetection` retirement pattern).
+-/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge AB** (the interference exclusion, with the `H¹`-vanishing
+that powers it). Conjointly: the first cohomology of the structure-sheaf
+carrier of the projective line is a subsingleton in the sense of Mathlib's
+`Sheaf.H`, and W3's named `Prop` `InterferenceExclusion` holds at its
+literal spelling — the map `H¹(𝒪) → H¹(Ω¹)` induced by the exterior
+differential kills every class.
+
+WHAT IS CLAIMED: exactly this conjunction.  WHAT IS NOT CLAIMED, copied
+verbatim in substance from `InterferenceProof.lean`'s own claim-discipline
+section:
+* everything is about the named constructed carriers of this development
+  (`DeRhamSheaf.deRhamSheafSpace φC 0` and the Ω¹-sheaf of
+  `ProjectiveLineGraded`); **no comparison with any other cohomology theory
+  — classical, analytic, singular, Čech, or derived-functor-on-modules — is
+  stated, implied, or approached**;
+* **no Serre vanishing in any generality is claimed**: the vanishing inputs
+  are exactly stage 1's per-affine statements (Flag AA) on this one scheme
+  and this one carrier;
+* nothing here makes the Hodge conjecture statable. -/
+theorem interferenceExclusion_with_H1_vanishing :
+    Subsingleton (Sheaf.H (deRhamSheafSpace φC 0) 1) ∧
+    InterferenceExclusion :=
+  sorry
+
+/-! ## Flag AC — W3's parked `Prop` `GradedTruncationDetection`, proved
+(`ProjectiveLineDetection.lean`)
+
+Source: `HodgePilot.ProjectiveLineDetection.gradedTruncationDetection` — the
+proof of the named `Prop` `ProjectiveLineGraded.GradedTruncationDetection`,
+whose "neither statement is proved" docstring predates the proving module
+(the `HyperHdRSpaceAgreement`/`DeRhamSpaceAgree` retirement pattern).
+-/
+
+/-- **Challenge AC** (the truncation bridge: W3's parked named `Prop`
+holds). The degree-2 hypercohomology of the `σ≥1`-truncated (reindexed)
+de Rham complex of `ℙ¹` on the small affine Zariski site is additively
+equivalent to `H¹` of the space-side Ω¹-sheaf — the named `Prop`
+`GradedTruncationDetection` carries a proof term.
+
+WHAT IS CLAIMED: exactly the existence of this additive equivalence (the
+`Prop` is the `Nonempty` form).  WHAT IS NOT CLAIMED, copied verbatim in
+substance from `ProjectiveLineDetection.lean`'s own claim-discipline
+section:
+* the bridge identifies the truncated hypercohomology with `H¹` of the
+  Ω¹-sheaf **of this development**, on the underlying space of `p1`; **no
+  comparison with any other cohomology theory — classical, analytic, Čech,
+  or otherwise — is stated, implied, or approached**;
+* the structural clarification is docstring-verbatim in the source: at the
+  TRUNCATED level there is no interference term; the passage to the full
+  `ℍ²` was gated on `InterferenceExclusion` — retired as Flag AB, with the
+  lift certified as Flag AF;
+* the filtration is the **naive** (brutal-truncation) filtration
+  throughout; no degeneration statement, no `H^{p,q}`, no Hodge-theoretic
+  content; `H¹(X, 𝒪^*)` is *classically* the Picard group and `H¹(X, Ω¹)`
+  is *classically* the home of the first Chern class of a point — **no such
+  identification is constructed or claimed**;
+* nothing here makes the Hodge conjecture statable. -/
+theorem graded_truncation_detection : GradedTruncationDetection :=
+  sorry
+
+/-! ## Flag AD — the graded `c₁` is dlog (`ProjectiveLineDetection.lean`)
+
+Source: `HodgePilot.ProjectiveLineDetection.truncationBridgeAff_chernOneTrunc`
+(THE KEY IDENTITY of the detection module, site level).
+-/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge AD** (the graded-`c₁`-is-dlog identity). Under the
+truncation bridge on the small affine Zariski site, the `σ≥1`-level
+representative of the first Chern class map is the `dlog`-induced map on
+`H¹` — for every class `x` of `H¹(ℙ¹, 𝒪^*)` (every divisor class, not just
+the point divisor's),
+`truncationBridgeAff (chernOneTrunc φC x) = Sheaf.H.map (dlogSheaf φC) 1 x`.
+
+WHAT IS CLAIMED: exactly this identity.  WHAT IS NOT CLAIMED — the ceilings
+of `ProjectiveLineDetection.lean` apply verbatim, as in Flag AC:
+* the identification is between two presentations of the constructed
+  carriers (site, carrier and anchor bookkeeping); **no comparison with any
+  other cohomology theory is stated, implied, or approached**;
+* the filtration is the **naive** (brutal-truncation) filtration; no
+  degeneration statement, no `H^{p,q}`, no Hodge-theoretic content;
+  `H¹(X, 𝒪^*)` is *classically* the Picard group and `H¹(X, Ω¹)` is
+  *classically* the home of the first Chern class of a point — **no such
+  identification is constructed or claimed**;
+* nothing here makes the Hodge conjecture statable. -/
+theorem truncationBridgeAff_chernOneTrunc (x : unitsAffineH p1 1) :
+    truncationBridgeAff (chernOneTrunc φC x) =
+      Sheaf.H.map (dlogSheaf φC) 1 x :=
+  sorry
+
+/-! ## Flag AE — the unconditional graded nonvanishing, with the edge-class
+identification pinned (`GradedEdgeProof.lean`)
+
+Sources: `HodgePilot.GradedEdgeProof.truncationBridge_dinfCycleClassTrunc_eq_edgeClassH`
+(the identification, sign pinned to `ε = 1`) and
+`HodgePilot.GradedEdgeProof.dinfCycleClassTrunc_ne_zero` (the unconditional
+nonvanishing — the retirement of the named `Prop`
+`GradedEdgeIdentification`, discharged into the shipped conditional).
+-/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge AE** (the unconditional graded nonvanishing, with the edge
+identification pinned). Conjointly: the truncation-bridge image of the
+canonical `σ≥1`-level representative of `dinfCycleClass` IS W3's edge class
+`edgeClassH` — on the nose, no sign (`ε = 1`) — and that representative is
+NONZERO, unconditionally.
+
+WHAT IS CLAIMED: exactly this conjunction.  WHAT IS NOT CLAIMED, each
+calibration copied verbatim in substance from `GradedEdgeProof.lean`'s own
+claim-discipline section:
+* **the nonvanishing obtained here is at the `σ≥1`-TRUNCATED level only**:
+  `dinfCycleClassTrunc ≠ 0` in the degree-2 hypercohomology of the
+  truncated complex.  This flag does not itself assert `dinfCycleClass ≠ 0`
+  in `ℍ²_dR(ℙ¹)` — in the source module that passage was gated on the
+  then-unproved `InterferenceExclusion` (since retired, Flag AB), and the
+  truncated-to-full lift is the separate Flag AF, certified from the
+  separate lift module;
+* every equivalence used is transport between two presentations of the
+  same sheaf-theoretic data (site, carrier and anchor bookkeeping); **no
+  comparison with any other cohomology theory — classical, analytic, Čech,
+  or otherwise — is stated, implied, or approached**, and no acyclicity
+  statement of any kind appears in the source module;
+* the pinned sign `ε = 1` is an artifact of the exhibited choices (wave 1's
+  `U0`-first glue orientation and W3's calibration); **no canonicity is
+  claimed** for those choices;
+* `H¹(X, 𝒪^*)` is *classically* the Picard group and `H¹(X, Ω¹)` is
+  *classically* the home of the first Chern class of a point; **no such
+  identification is constructed or claimed**.  Nothing here makes the Hodge
+  conjecture statable. -/
+theorem dinfCycleClassTrunc_ne_zero_with_identification :
+    truncationBridge dinfCycleClassTrunc = edgeClassH ∧
+    dinfCycleClassTrunc ≠ 0 :=
+  sorry
+
+/-! ## Flag AF — THE full nonvanishing: `dinfCycleClass ≠ 0` in the FULL
+degree-2 carrier, with its falsifier suite (`FullNonvanishing.lean`)
+
+Sources: `HodgePilot.FullNonvanishing.dinfCycleClass_coe_ne_zero` (THE
+THEOREM), with the negative control
+`HodgePilot.FullNonvanishing.principal_cycleClass_coe_eq_zero` and the
+statement-drift guard `HodgePilot.FullNonvanishing.dinfCycleClass_receipt`
+(Flag Z2's multiple-witness shape).
+-/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge AF** (THE full nonvanishing, with its falsifier suite).
+Conjointly:
+* **the nonvanishing**: the underlying class of wave 1's `F¹`-landed cycle
+  class of the point divisor is nonzero in
+  `hyperHdR (cRingHom structMor) 2` — the FULL (untruncated) degree-2
+  de Rham hypercohomology carrier of the projective line — UNCONDITIONALLY;
+* **the negative control**: principal-divisor classes stay zero in the full
+  carrier — a lift that secretly sent every divisor class to a nonzero full
+  class would collide with this conjunct; rational equivalence at `p = 1`
+  survives the truncated-to-full passage;
+* **the statement-drift guard**: `dinfCycleClass` is wave 1's literal
+  `cdivCycleClassC` at the point-divisor datum (a `rfl` receipt in the
+  source), so the nonvanishing cannot silently drift to a different object.
+
+WHAT IS CLAIMED: exactly the conjunction above.  WHAT IS NOT CLAIMED, each
+clause load-bearing and copied verbatim in substance from
+`FullNonvanishing.lean`'s own claim-discipline section:
+* the nonvanishing is exactly: the underlying class of wave 1's literal
+  `ProjectiveLine.dinfCycleClass` is nonzero in
+  `DeRhamSheaf.hyperHdR (cRingHom structMor) 2` — **the degree-2
+  hypercohomology carrier constructed by this development** (shifted homs
+  out of the constant sheaf in the standard derived category of abelian
+  sheaves on the small affine Zariski site of `p1`), with its naive
+  (brutal-truncation) filtration.  **No identification of this carrier with
+  `H²` of any other cohomology theory — classical, analytic, singular,
+  Čech, or derived-functor-on-modules — is constructed, stated, implied, or
+  approached.**  No comparison theorem is claimed anywhere;
+* no degeneration statement, no `H^{p,q}`, no Hodge-theoretic content; the
+  filtration remains the naive one.  No Serre vanishing in any generality:
+  the vanishing input is exactly the interference-proof statement (Flag AB)
+  on this one scheme and this one carrier;
+* nothing here makes the Hodge conjecture statable. -/
+theorem dinfCycleClass_coe_ne_zero_with_falsifiers :
+    (dinfCycleClass : hyperHdR (cRingHom ProjectiveLine.structMor) 2) ≠ 0 ∧
+    (∀ y : Sheaf.H (KUnitsAffine p1) 0,
+      ((cdivCycleClassC ProjectiveLine.structMor
+          (Sheaf.H.map (divisorsπAffine p1) 0 y) :
+        hodgeFiltrationDRC ProjectiveLine.structMor 1 2) :
+          hyperHdR (cRingHom ProjectiveLine.structMor) 2) = 0) ∧
+    dinfCycleClass = cdivCycleClassC ProjectiveLine.structMor dinfAffine :=
+  sorry
+
+/-! ## Flag AG — the two strict separations of the exclusion engine
+(`ExclusionEngine.lean`)
+
+Sources: `HodgePilot.ExclusionEngine.principalClassImage_lt_divisorClassImage_p1`
+(units carrier) and
+`HodgePilot.ExclusionEngine.principalTruncImage_lt_divisorTruncImage`
+(`σ≥1`-truncated de Rham carrier) — lane B's first two kernel-checked
+nonvacuous exclusion specimens.
+-/
+
+/-- **Challenge AG** (the two strict separations of image subgroups). On
+`ℙ¹`, conjointly: the image subgroup of the principal-data assignment is
+strictly contained in the image subgroup of the divisor-data assignment,
+(i) at the units carrier `H¹(ℙ¹, O^*)` — witnessed by `dinfClass`, whose
+nonvanishing is wave W2's — and (ii) at the `σ≥1`-truncated degree-2
+de Rham carrier — witnessed by the unconditionally nonzero
+`dinfCycleClassTrunc` (Flag AE).  The inverted-loss shape in both: the
+witnessing class is HIT by the full divisor-data family and EXCLUDED from
+its principal-data subfamily.
+
+WHAT IS CLAIMED: exactly these two strict inclusions of `AddSubgroup`s.
+WHAT IS NOT CLAIMED, each clause load-bearing and copied verbatim in
+substance from `ExclusionEngine.lean`'s own claim-discipline section:
+* every image subgroup here is the image of an **explicitly constructed**
+  assignment map of this development.  **This is NOT a Chow-variety
+  enumeration**: no Chow variety, no Hilbert scheme, no parameter space of
+  algebraic cycles is constructed, consumed, or approximated anywhere;
+* an exclusion certificate here says: this class of the constructed carrier
+  is not in the additive closure of the image of this constructed family.
+  **It is NOT the classical bounded-degree exclusion** ("no algebraic cycle
+  of degree ≤ d represents c") — that classical statement enters the source
+  module only as the subject of named bridge `Prop`s, never proved and
+  never consumed;
+* none of the maps whose images are separated here is a cycle class map on
+  a Chow group, and no identification with any classical assignment is
+  stated or implied; no cup product, no intersection product, no comparison
+  map or comparison theorem with any other cohomology theory; the
+  filtrations are the naive (brutal-truncation) filtrations throughout; no
+  canonicity is claimed for any exhibited choice;
+* the nonvanishing facts consumed (`dinfClass_ne_zero`,
+  `dinfCycleClassTrunc_ne_zero`) are consumed at exactly their shipped
+  entitlements — the units-carrier and `σ≥1`-truncated-carrier statements —
+  and nothing stronger is derived from them;
+* nothing here makes the Hodge conjecture statable. -/
+theorem exclusion_strict_separations_p1 :
+    principalClassImage p1 < divisorClassImage p1 ∧
+    principalTruncImage < divisorTruncImage :=
+  sorry
+
+/-! ## Flag AH — the projectivity-quantified statement-scope variant, with
+the `ℙ¹` receipts (`StatementScope.lean`)
+
+Sources: `HodgePilot.StatementScope.isHodgeClassOfInputsProjective_iff_proper`
+(the definitional drift-guard mentioning the new predicate SHAPE
+`IsHodgeClassOfInputsProjective`), `HodgePilot.StatementScope.projectiveScope_p1`
+and `HodgePilot.StatementScope.properBinders_p1` (the `ℙ¹` receipts).
+-/
+
+/-- **Challenge AH** (the projectivity-quantified statement-scope variant,
+with the `ℙ¹` receipts). Conjointly:
+* **the drift-guard pinning the variant to its proper-scope sibling**: on
+  any scheme carrying BOTH the projective-scope hypotheses
+  (`[SmoothOfRelativeDimension d g]` plus the projectivity witness) and the
+  proper-scope hypotheses (`[Smooth g]`, `[IsProper g]`), the membership
+  condition of `IsHodgeClassOfInputsProjective` — the Hodge-class predicate
+  SHAPE at the classically-intended quantifier scope — agrees with
+  `IsHodgeClassOfInputsProper` (definitional in the source; **NOT a scope
+  theorem**);
+* **the `ℙ¹` scope receipt**: the projective line satisfies the
+  projective-scope quantifier hypotheses, with both ingredients already on
+  disk (the smoothness instance and the identity-closed-immersion witness);
+* **the `ℙ¹` proper-binders receipt**: the proper-scope binders also
+  synthesize on the projective line.
+
+WHAT IS CLAIMED: exactly this conjunction.  WHAT IS NOT CLAIMED, copied
+verbatim in substance from `StatementScope.lean`'s own scope-discipline
+sections (with `ProjectivityWitness.lean`'s ceilings riding along):
+* the projectivity witness `IsProjectiveWitnessedOver` is a named predicate
+  with **no claimed equivalence to any classical or pin notion** of
+  projectivity, in either direction;
+* classically, projective over `ℂ` implies proper (EGA II 5.5.3); **that
+  implication is NOT formalized in this development, is not claimed, and
+  nothing here derives the proper-scope hypotheses from the
+  projective-scope ones or conversely** — the two statement variants are
+  NOT claimed to be equivalent, their quantifier scopes are formally
+  incomparable here, and the drift-guard holds only on schemes already
+  carrying both hypothesis sets (`Iff.rfl` in the source: the scope
+  hypotheses are used by neither body);
+* the receipts are per-`X` receipts at `ℙ¹` only; no other scheme is
+  claimed to satisfy either scope;
+* the shapes are `Prop`-valued definitions parameterized over inputs whose
+  existence is nowhere asserted (`T`, `π`, `K`, `u`, `e` — the input
+  discipline of `HodgePilot.HodgePredicate` applies verbatim, including the
+  named `Prop`s P1–P7 governing the classical reading); no instantiation of
+  either shape is claimed to exist; nothing here makes the Hodge conjecture
+  statable. -/
+theorem projective_scope_variant_with_p1_receipts :
+    (∀ {X : Scheme.{0}} (g : X ⟶ Spec (CommRingCat.of ℂ)) (d : ℕ)
+      [SmoothOfRelativeDimension d g] [AlgebraicGeometry.Smooth g]
+      [AlgebraicGeometry.IsProper g] (hproj : IsProjectiveWitnessedOver g)
+      {T : TopCat.{0}} (π : T ⟶ (X : TopCat))
+      (K : CochainComplex (Sheaf (Opens.grothendieckTopology T)
+        AddCommGrpCat.{0}) ℤ)
+      (u : reindexZ (deRhamSheafComplexSpaceN (cRingHom g)) ⟶
+        ((pushforwardAb π).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
+      (e : (CochainComplex.singleFunctor
+          (Sheaf (Opens.grothendieckTopology T) AddCommGrpCat.{0}) 0).obj
+            (bettiSheafC T) ⟶ K)
+      (p : ℕ) (c : bettiQ T (2 * p)),
+      IsHodgeClassOfInputsProjective g d hproj π K u e p c ↔
+        IsHodgeClassOfInputsProper g π K u e p c) ∧
+    (SmoothOfRelativeDimension 1 ProjectiveLine.structMor ∧
+      IsProjectiveWitnessedOver ProjectiveLine.structMor) ∧
+    (AlgebraicGeometry.Smooth ProjectiveLine.structMor ∧
+      AlgebraicGeometry.IsProper ProjectiveLine.structMor) :=
+  sorry
+
+/-! ## Flag AI — the junction-evaluation receipt equivalence
+(`JunctionEvaluation.lean`)
+
+Source: `HodgePilot.JunctionEvaluation.dinfJunctionEvaluation_iff_trunc`
+(the shipped factoring lemma of `AcceptanceReceipts`, read as an `Iff` of
+the two named `Prop`s).
+-/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge AI** (the junction-evaluation receipt equivalence). The
+named unproved receipt `PredicateAcceptance.DinfJunctionEvaluation` — the
+junction-evaluation computation gating the acceptance rung — is EQUIVALENT,
+not merely implied, to its truncated-witness spelling
+`DinfJunctionEvaluationTrunc`: the same evaluation stated at the explicit
+`σ≥1`-representative, whose site-side source complex is concentrated in the
+`Ω¹`-degree with the representative identified as the site-moved
+`dlog`-image of wave 2's literal `dinfClass`.
+
+WHAT IS CLAIMED: exactly this equivalence of the two named `Prop`s.  **No
+junction value is computed.**  WHAT IS NOT CLAIMED / NOT PROVED, copied
+verbatim in substance from `JunctionEvaluation.lean`'s own entitlement
+section:
+* `DinfJunctionEvaluation` in any spelling; the `2πi`-twisted variant
+  `DinfJunctionEvaluationTwisted`; any junction value in the analytic
+  carrier; nonvanishing of `bettiEdgeClass` or of its `ℂ`-image (the named
+  gap `PredicateAcceptance.BettiEdgeNonvanishing` — stated there, never
+  proved, never assumed, never used); any unconditional acceptance beyond
+  the zero class; that any junction map is an isomorphism or
+  quasi-isomorphism (exactly P2 of `HodgePilot.HodgePredicate`);
+* **the normalization fork is honest and unresolved**, docstring-verbatim
+  from the source: which spelling — the `2πi`-twisted one, the untwisted
+  one, or (only if the constructed carriers degenerate) both — holds for
+  the constructed junction is exactly the parked computation; the classical
+  `2πi` bookkeeping (a logarithm branch per slit open, `d log = dz/z`,
+  monodromy `2πi`, the `(2πi)^p` factor at `p = 1`) is MOTIVATION recorded
+  in a docstring, not a theorem, premise, or axiom of this development, and
+  no classical fact is imported;
+* any comparison between the constant-sheaf carrier and singular cohomology
+  (*Betti* is, as everywhere in this project, a gloss for sheaf cohomology
+  of a constant sheaf); any identification of the constructed carriers or
+  maps with classical cohomology;
+* nothing here makes the Hodge conjecture statable. -/
+theorem dinfJunctionEvaluation_iff_trunc :
+    DinfJunctionEvaluation ↔ DinfJunctionEvaluationTrunc :=
   sorry
 
 end ChallengeExt

@@ -31,6 +31,12 @@ open HodgePilot HodgePilot.Analytic HodgePilot.Betti HodgePilot.DeRhamPresheaf
   HodgePilot.CartierClass HodgePilot.CycCarrier HodgePilot.CyclePairing
   HodgePilot.ProjectiveLine HodgePilot.ProjectiveLineUnits
   HodgePilot.CalibrationZero HodgePilot.TwoChartResidue
+  HodgePilot.ProjectiveLineGraded HodgePilot.ProjectiveLineDetection
+  HodgePilot.AffineVanishing HodgePilot.InterferenceProof
+  HodgePilot.GradedEdgeProof HodgePilot.FullNonvanishing
+  HodgePilot.ExclusionEngine HodgePilot.ProjectivityWitness
+  HodgePilot.StatementScope HodgePilot.PredicateAcceptance
+  HodgePilot.JunctionEvaluation
 open scoped Manifold ContDiff
 
 set_option maxHeartbeats 1000000
@@ -390,5 +396,143 @@ theorem dinfClass_ne_zero_with_falsifiers :
         (dinfGlued : (divisorsAb p1).obj.obj (op (U0 ⊔ U1)))) ∧
     dinfClass = cdivClass p1 dinf :=
   ⟨dinfClass_ne_zero, cdivClass_divOf_zElt, dinf_receipt, dinfClass_receipt⟩
+
+/-! ## Flag AA — `HodgePilot.AffineVanishing.subsingleton_hPrimeOne_affine`. -/
+
+/-- **Challenge AA**, witnessed by
+`HodgePilot.AffineVanishing.subsingleton_hPrimeOne_affine`. -/
+theorem subsingleton_hPrimeOne_affine {V : Scheme.Opens p1}
+    (hV : IsAffineOpen V) :
+    Subsingleton (Abelian.Ext (freeYonedaSheaf JP1 V) structO 1) :=
+  AffineVanishing.subsingleton_hPrimeOne_affine hV
+
+/-! ## Flag AB — `HodgePilot.InterferenceProof.subsingleton_H_one_structO`
+with `HodgePilot.InterferenceProof.interferenceExclusion`. -/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge AB**, witnessed by
+`HodgePilot.InterferenceProof.subsingleton_H_one_structO` (the
+`H¹`-vanishing) and `HodgePilot.InterferenceProof.interferenceExclusion`
+(the retirement of the named `Prop`). -/
+theorem interferenceExclusion_with_H1_vanishing :
+    Subsingleton (Sheaf.H (deRhamSheafSpace φC 0) 1) ∧
+    InterferenceExclusion :=
+  ⟨InterferenceProof.subsingleton_H_one_structO,
+    InterferenceProof.interferenceExclusion⟩
+
+/-! ## Flag AC — `HodgePilot.ProjectiveLineDetection.gradedTruncationDetection`. -/
+
+/-- **Challenge AC**, witnessed by
+`HodgePilot.ProjectiveLineDetection.gradedTruncationDetection`. -/
+theorem graded_truncation_detection : GradedTruncationDetection :=
+  ProjectiveLineDetection.gradedTruncationDetection
+
+/-! ## Flag AD —
+`HodgePilot.ProjectiveLineDetection.truncationBridgeAff_chernOneTrunc`. -/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge AD**, witnessed by
+`HodgePilot.ProjectiveLineDetection.truncationBridgeAff_chernOneTrunc`. -/
+theorem truncationBridgeAff_chernOneTrunc (x : unitsAffineH p1 1) :
+    truncationBridgeAff (chernOneTrunc φC x) =
+      Sheaf.H.map (dlogSheaf φC) 1 x :=
+  ProjectiveLineDetection.truncationBridgeAff_chernOneTrunc x
+
+/-! ## Flag AE —
+`HodgePilot.GradedEdgeProof.truncationBridge_dinfCycleClassTrunc_eq_edgeClassH`
+with `HodgePilot.GradedEdgeProof.dinfCycleClassTrunc_ne_zero`. -/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge AE**, witnessed by
+`HodgePilot.GradedEdgeProof.truncationBridge_dinfCycleClassTrunc_eq_edgeClassH`
+(the identification, `ε = 1`) and
+`HodgePilot.GradedEdgeProof.dinfCycleClassTrunc_ne_zero` (the unconditional
+truncated-level nonvanishing). -/
+theorem dinfCycleClassTrunc_ne_zero_with_identification :
+    truncationBridge dinfCycleClassTrunc = edgeClassH ∧
+    dinfCycleClassTrunc ≠ 0 :=
+  ⟨GradedEdgeProof.truncationBridge_dinfCycleClassTrunc_eq_edgeClassH,
+    GradedEdgeProof.dinfCycleClassTrunc_ne_zero⟩
+
+/-! ## Flag AF — `HodgePilot.FullNonvanishing.dinfCycleClass_coe_ne_zero`
+with `HodgePilot.FullNonvanishing.principal_cycleClass_coe_eq_zero` and
+`HodgePilot.FullNonvanishing.dinfCycleClass_receipt`. -/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge AF**, witnessed by
+`HodgePilot.FullNonvanishing.dinfCycleClass_coe_ne_zero` (THE THEOREM) with
+the negative control
+`HodgePilot.FullNonvanishing.principal_cycleClass_coe_eq_zero` and the
+statement-drift guard `HodgePilot.FullNonvanishing.dinfCycleClass_receipt`. -/
+theorem dinfCycleClass_coe_ne_zero_with_falsifiers :
+    (dinfCycleClass : hyperHdR (cRingHom ProjectiveLine.structMor) 2) ≠ 0 ∧
+    (∀ y : Sheaf.H (KUnitsAffine p1) 0,
+      ((cdivCycleClassC ProjectiveLine.structMor
+          (Sheaf.H.map (divisorsπAffine p1) 0 y) :
+        hodgeFiltrationDRC ProjectiveLine.structMor 1 2) :
+          hyperHdR (cRingHom ProjectiveLine.structMor) 2) = 0) ∧
+    dinfCycleClass = cdivCycleClassC ProjectiveLine.structMor dinfAffine :=
+  ⟨FullNonvanishing.dinfCycleClass_coe_ne_zero,
+    fun y => FullNonvanishing.principal_cycleClass_coe_eq_zero y,
+    FullNonvanishing.dinfCycleClass_receipt⟩
+
+/-! ## Flag AG —
+`HodgePilot.ExclusionEngine.principalClassImage_lt_divisorClassImage_p1`
+with `HodgePilot.ExclusionEngine.principalTruncImage_lt_divisorTruncImage`. -/
+
+/-- **Challenge AG**, witnessed by
+`HodgePilot.ExclusionEngine.principalClassImage_lt_divisorClassImage_p1`
+(units carrier) and
+`HodgePilot.ExclusionEngine.principalTruncImage_lt_divisorTruncImage`
+(`σ≥1`-truncated de Rham carrier). -/
+theorem exclusion_strict_separations_p1 :
+    principalClassImage p1 < divisorClassImage p1 ∧
+    principalTruncImage < divisorTruncImage :=
+  ⟨ExclusionEngine.principalClassImage_lt_divisorClassImage_p1,
+    ExclusionEngine.principalTruncImage_lt_divisorTruncImage⟩
+
+/-! ## Flag AH —
+`HodgePilot.StatementScope.isHodgeClassOfInputsProjective_iff_proper` with
+`HodgePilot.StatementScope.projectiveScope_p1` and
+`HodgePilot.StatementScope.properBinders_p1`. -/
+
+/-- **Challenge AH**, witnessed by
+`HodgePilot.StatementScope.isHodgeClassOfInputsProjective_iff_proper` (the
+definitional drift-guard) with `HodgePilot.StatementScope.projectiveScope_p1`
+and `HodgePilot.StatementScope.properBinders_p1` (the `ℙ¹` receipts). -/
+theorem projective_scope_variant_with_p1_receipts :
+    (∀ {X : Scheme.{0}} (g : X ⟶ Spec (CommRingCat.of ℂ)) (d : ℕ)
+      [SmoothOfRelativeDimension d g] [AlgebraicGeometry.Smooth g]
+      [AlgebraicGeometry.IsProper g] (hproj : IsProjectiveWitnessedOver g)
+      {T : TopCat.{0}} (π : T ⟶ (X : TopCat))
+      (K : CochainComplex (Sheaf (Opens.grothendieckTopology T)
+        AddCommGrpCat.{0}) ℤ)
+      (u : reindexZ (deRhamSheafComplexSpaceN (cRingHom g)) ⟶
+        ((pushforwardAb π).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
+      (e : (CochainComplex.singleFunctor
+          (Sheaf (Opens.grothendieckTopology T) AddCommGrpCat.{0}) 0).obj
+            (bettiSheafC T) ⟶ K)
+      (p : ℕ) (c : bettiQ T (2 * p)),
+      IsHodgeClassOfInputsProjective g d hproj π K u e p c ↔
+        IsHodgeClassOfInputsProper g π K u e p c) ∧
+    (SmoothOfRelativeDimension 1 ProjectiveLine.structMor ∧
+      IsProjectiveWitnessedOver ProjectiveLine.structMor) ∧
+    (AlgebraicGeometry.Smooth ProjectiveLine.structMor ∧
+      AlgebraicGeometry.IsProper ProjectiveLine.structMor) :=
+  ⟨by
+      intro X g d i1 i2 i3 hproj T π K u e p c
+      exact @StatementScope.isHodgeClassOfInputsProjective_iff_proper
+        X g d i1 i2 i3 hproj T π K u e p c,
+    StatementScope.projectiveScope_p1, StatementScope.properBinders_p1⟩
+
+/-! ## Flag AI —
+`HodgePilot.JunctionEvaluation.dinfJunctionEvaluation_iff_trunc`. -/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge AI**, witnessed by
+`HodgePilot.JunctionEvaluation.dinfJunctionEvaluation_iff_trunc`. -/
+theorem dinfJunctionEvaluation_iff_trunc :
+    DinfJunctionEvaluation ↔ DinfJunctionEvaluationTrunc :=
+  JunctionEvaluation.dinfJunctionEvaluation_iff_trunc
 
 end ChallengeExt

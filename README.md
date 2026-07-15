@@ -389,7 +389,7 @@ certificate that the project proves exactly what these pure-Mathlib statements
 say. If it did not, `Solution` would fail to build.
 
 The extension pair `ChallengeExt.lean` / `SolutionExt.lean` (paired by
-[`comparator_ext.json`](comparator_ext.json)) does the same for thirty
+[`comparator_ext.json`](comparator_ext.json)) does the same for thirty-nine
 headline flags that have no pure-Mathlib spelling — the c₁ map into F¹, the
 manifold theorems (affine and all-smooth-scheme), the one-variable resolution,
 the junction shapes with their named-hypothesis inputs carried as explicit
@@ -433,7 +433,38 @@ nonzero class in `H¹(X, O^*)` in the sense of Mathlib's `Sheaf.H` (no Picard
 group constructed, no degree homomorphism, no comparison with any other
 presentation of `H¹`) — packaged with its negative control (the principal
 divisor class of the same coordinate function IS zero) and its
-`rfl` statement-drift guards. These statements
+`rfl` statement-drift guards, the degree-1 vanishing of the structure-sheaf
+carrier at every affine open of ℙ¹ (Mathlib's `Sheaf.H'` sense; nothing
+claimed for any other scheme, sheaf, cohomology theory, or non-affine open —
+no Serre vanishing in any generality), the vanishing of `H¹(ℙ¹, 𝒪-carrier)`
+together with the retirement of the named interference-exclusion `Prop` (the
+map `H¹(𝒪) → H¹(Ω¹)` kills every class; constructed carriers only, no
+comparison with any other cohomology theory), the retirement of the named
+truncation-detection `Prop` (the degree-2 hypercohomology of the
+`σ≥1`-truncated de Rham complex is `H¹` of the development's Ω¹-sheaf;
+site/carrier bookkeeping, not a comparison), the graded-`c₁`-is-dlog identity
+(under that bridge the truncated first-Chern representative of every divisor
+class is the `dlog`-induced map on `H¹`), the unconditional nonvanishing of
+the `σ≥1`-level representative of the point-divisor cycle class with its
+edge-class identification pinned at `ε = 1` (the `σ≥1`-truncated level only;
+no canonicity for the exhibited choices), the full-carrier nonvanishing —
+`dinfCycleClass` is nonzero in the FULL degree-2 de Rham hypercohomology
+carrier, unconditionally — with its negative control (principal classes stay
+zero in the full carrier) and `rfl` drift-guard (the constructed carrier
+only: no identification with `H²` of any other cohomology theory), the two
+strict separations of image subgroups of the exclusion engine
+(principal-data image strictly below divisor-data image, at the units
+carrier and at the truncated de Rham carrier; certified image-subgroup
+statements on constructed carriers — NOT a Chow-variety enumeration, NOT a
+classical bounded-degree exclusion), the projectivity-quantified
+statement-scope variant with its ℙ¹ receipts (the drift-guard is
+definitional agreement on schemes carrying both hypothesis sets, NOT a scope
+implication; projective-implies-proper remains unformalized; the witness
+predicate carries no claimed equivalence to any classical or pin notion),
+and the equivalence of the junction-evaluation receipt with its
+truncated-witness spelling (an `Iff` of two named unproved `Prop`s — no
+junction value computed, neither `Prop` proved, and the `2πi` normalization
+fork honestly unresolved). These statements
 reference project-constructed carriers, so, unlike `Challenge.lean`, the
 extension imports `HodgePilot`: the certified claim is "the shipped declaration
 inhabits this stated type" (existence flags in `Nonempty` form), which is the

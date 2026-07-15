@@ -128,6 +128,7 @@ import HodgePilot.ExclusionEngine
 import HodgePilot.InterferenceProof
 import HodgePilot.FullNonvanishing
 import HodgePilot.JunctionEvaluation
+import HodgePilot.PlaneCarrierProbe
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -5017,3 +5018,12 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.JunctionEvaluation.DinfJunctionEvaluationTwisted
 #print axioms HodgePilot.JunctionEvaluation.dinfJunctionEvaluation_iff_scale_fixed_of_twisted
 #print axioms HodgePilot.JunctionEvaluation.twisted_iff_of_image_eq_zero
+#print axioms HodgePilot.PlaneCarrierProbe.exteriorPower_eq_zero_of_span_pair
+#print axioms HodgePilot.PlaneCarrierProbe.span_D_pair_of_adjoin
+#print axioms HodgePilot.PlaneCarrierProbe.subsingleton_DR_of_adjoin_pair
+#print axioms HodgePilot.PlaneCarrierProbe.nontrivial_exteriorPower_chartModel
+#print axioms HodgePilot.PlaneCarrierProbe.nontrivial_chartModel_DR_two
+#print axioms HodgePilot.PlaneCarrierProbe.not_subsingleton_chartModel_DR_two
+#print axioms HodgePilot.PlaneCarrierProbe.adjoin_X_pair_chartModel
+#print axioms HodgePilot.PlaneCarrierProbe.subsingleton_chartModel_DR_of_three_le
+#print axioms HodgePilot.PlaneCarrierProbe.chartModel_degree_profile

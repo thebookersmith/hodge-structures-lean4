@@ -31,7 +31,16 @@
         "ChallengeExt.isHodgeClassProper_zero_accepted",
         "ChallengeExt.two_chart_edgeClass_ne_zero",
         "ChallengeExt.awayXZeroPolyEquiv_exists",
-        "ChallengeExt.dinfClass_ne_zero_with_falsifiers"
+        "ChallengeExt.dinfClass_ne_zero_with_falsifiers",
+        "ChallengeExt.subsingleton_hPrimeOne_affine",
+        "ChallengeExt.interferenceExclusion_with_H1_vanishing",
+        "ChallengeExt.graded_truncation_detection",
+        "ChallengeExt.truncationBridgeAff_chernOneTrunc",
+        "ChallengeExt.dinfCycleClassTrunc_ne_zero_with_identification",
+        "ChallengeExt.dinfCycleClass_coe_ne_zero_with_falsifiers",
+        "ChallengeExt.exclusion_strict_separations_p1",
+        "ChallengeExt.projective_scope_variant_with_p1_receipts",
+        "ChallengeExt.dinfJunctionEvaluation_iff_trunc"
     ],
     "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
     "enable_nanoda": false
