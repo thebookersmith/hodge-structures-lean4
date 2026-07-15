@@ -134,6 +134,8 @@ import HodgePilot.AnalyticWallA
 import HodgePilot.ExclusionStaircase
 import HodgePilot.PlaneLineHomology
 import HodgePilot.TateHodgeParallel
+import HodgePilot.ProjectivePlaneChart
+import HodgePilot.ProjectivePlaneBridge
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -5263,3 +5265,78 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.TateHodgeParallel.TateImpliesHodgeOnCMAbelian
 #print axioms HodgePilot.TateHodgeParallel.MumfordTateAgreement
 #print axioms HodgePilot.TateHodgeParallel.tateImpliesHodge_of_agreement
+#print axioms HodgePilot.ProjectivePlaneChart.X_mem_grade_one
+#print axioms HodgePilot.ProjectivePlaneChart.instAlgebraAwayC
+#print axioms HodgePilot.ProjectivePlaneChart.instIsScalarTowerAwayC
+#print axioms HodgePilot.ProjectivePlaneChart.algebraMap_away_apply
+#print axioms HodgePilot.ProjectivePlaneChart.coordFrac
+#print axioms HodgePilot.ProjectivePlaneChart.coordFrac_val
+#print axioms HodgePilot.ProjectivePlaneChart.chartPolyHom
+#print axioms HodgePilot.ProjectivePlaneChart.chartPolyHom_X0
+#print axioms HodgePilot.ProjectivePlaneChart.chartPolyHom_X1
+#print axioms HodgePilot.ProjectivePlaneChart.chartPolyHom_C
+#print axioms HodgePilot.ProjectivePlaneChart.chartEvalPt
+#print axioms HodgePilot.ProjectivePlaneChart.chartEvalPt_i
+#print axioms HodgePilot.ProjectivePlaneChart.chartEvalPt_j
+#print axioms HodgePilot.ProjectivePlaneChart.chartEvalPt_k
+#print axioms HodgePilot.ProjectivePlaneChart.chartEvalPt_isUnit
+#print axioms HodgePilot.ProjectivePlaneChart.chartEval
+#print axioms HodgePilot.ProjectivePlaneChart.chartEval_algebraMap
+#print axioms HodgePilot.ProjectivePlaneChart.chartEval_coordFrac_j
+#print axioms HodgePilot.ProjectivePlaneChart.chartEval_coordFrac_k
+#print axioms HodgePilot.ProjectivePlaneChart.chartPolyHom_injective
+#print axioms HodgePilot.ProjectivePlaneChart.adjoin_range_X_eq_top
+#print axioms HodgePilot.ProjectivePlaneChart.triple_univ
+#print axioms HodgePilot.ProjectivePlaneChart.sum_triple
+#print axioms HodgePilot.ProjectivePlaneChart.prod_triple
+#print axioms HodgePilot.ProjectivePlaneChart.chartPolyHom_surjective
+#print axioms HodgePilot.ProjectivePlaneChart.polyChartEquiv
+#print axioms HodgePilot.ProjectivePlaneChart.polyChartEquiv_apply
+#print axioms HodgePilot.ProjectivePlaneChart.chartPolyEquiv
+#print axioms HodgePilot.ProjectivePlaneChart.awayXZeroPolyEquiv
+#print axioms HodgePilot.ProjectivePlaneChart.awayXZeroPolyEquiv_spelling
+#print axioms HodgePilot.ProjectivePlaneChart.away_unit_eq_algebraMap
+#print axioms HodgePilot.ProjectivePlaneChart.chartOpen
+#print axioms HodgePilot.ProjectivePlaneChart.awaySection
+#print axioms HodgePilot.ProjectivePlaneChart.isIso_awayToSection
+#print axioms HodgePilot.ProjectivePlaneChart.awaySection_injective
+#print axioms HodgePilot.ProjectivePlaneChart.gradeZero_fromZero_eq_algebraMap
+#print axioms HodgePilot.ProjectivePlaneChart.constants_awayι
+#print axioms HodgePilot.ProjectivePlaneChart.chart_ι_appTop_topIso
+#print axioms HodgePilot.ProjectivePlaneChart.awayι_appTop
+#print axioms HodgePilot.ProjectivePlaneChart.basicOpenIsoSpec_hom_appTop
+#print axioms HodgePilot.ProjectivePlaneChart.constants_section_hom
+#print axioms HodgePilot.ProjectivePlaneChart.constants_receipt
+#print axioms HodgePilot.ProjectivePlaneChart.awaySectionAlgHom
+#print axioms HodgePilot.ProjectivePlaneChart.awaySectionAlgHom_surjective
+#print axioms HodgePilot.ProjectivePlaneChart.chartPoly
+#print axioms HodgePilot.ProjectivePlaneChart.chartPoly_surjective
+#print axioms HodgePilot.ProjectivePlaneChart.adjoin_chartGen
+#print axioms HodgePilot.ProjectivePlaneChart.subsingleton_DR_chart
+#print axioms HodgePilot.ProjectivePlaneBridge.isIso_singleShiftedHomTwo
+#print axioms HodgePilot.ProjectivePlaneBridge.singleTwoToHyper
+#print axioms HodgePilot.ProjectivePlaneBridge.singleTwoToHyper_apply
+#print axioms HodgePilot.ProjectivePlaneBridge.singleTwoToHyper_bijective
+#print axioms HodgePilot.ProjectivePlaneBridge.singleTwoHyperEquiv
+#print axioms HodgePilot.ProjectivePlaneBridge.singleTwoHyperEquiv_apply
+#print axioms HodgePilot.ProjectivePlaneBridge.truncTwoXTwoIso
+#print axioms HodgePilot.ProjectivePlaneBridge.truncSingleXIso
+#print axioms HodgePilot.ProjectivePlaneBridge.truncTwoIso
+#print axioms HodgePilot.ProjectivePlaneBridge.φP2
+#print axioms HodgePilot.ProjectivePlaneBridge.isZero_truncTwo_X
+#print axioms HodgePilot.ProjectivePlaneBridge.truncTwoIsoP2
+#print axioms HodgePilot.ProjectivePlaneBridge.truncationBridgeP2
+#print axioms HodgePilot.ProjectivePlaneBridge.truncationBridgeP2_target
+#print axioms HodgePilot.ProjectivePlaneBridge.subsingleton_DR_congr
+#print axioms HodgePilot.ProjectivePlaneBridge.subsingleton_DR_basicOpen
+#print axioms HodgePilot.ProjectivePlaneBridge.subsingleton_DR_chart_i
+#print axioms HodgePilot.ProjectivePlaneBridge.chartAffine
+#print axioms HodgePilot.ProjectivePlaneBridge.exists_basicOpen_subsingleton
+#print axioms HodgePilot.ProjectivePlaneBridge.subsingleton_DR_all
+#print axioms HodgePilot.ProjectivePlaneBridge.isZero_deRhamSheafZ_P2
+#print axioms HodgePilot.ProjectivePlaneBridge.hZP2
+#print axioms HodgePilot.ProjectivePlaneBridge.planeBridgeP2
+#print axioms HodgePilot.ProjectivePlaneBridge.pairedIntoReduced
+#print axioms HodgePilot.ProjectivePlaneBridge.pairedIntoReduced_eq
+#print axioms HodgePilot.ProjectivePlaneBridge.linesPairedInto_truncPrecursor
+#print axioms HodgePilot.ProjectivePlaneBridge.φP2_receipt

@@ -143,3 +143,5 @@ import HodgePilot.AnalyticWallA
 import HodgePilot.ExclusionStaircase
 import HodgePilot.PlaneLineHomology
 import HodgePilot.TateHodgeParallel
+import HodgePilot.ProjectivePlaneChart
+import HodgePilot.ProjectivePlaneBridge
