@@ -136,6 +136,7 @@ import HodgePilot.PlaneLineHomology
 import HodgePilot.TateHodgeParallel
 import HodgePilot.ProjectivePlaneChart
 import HodgePilot.ProjectivePlaneBridge
+import HodgePilot.ExclusionDegree
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -5340,3 +5341,27 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.ProjectivePlaneBridge.pairedIntoReduced_eq
 #print axioms HodgePilot.ProjectivePlaneBridge.linesPairedInto_truncPrecursor
 #print axioms HodgePilot.ProjectivePlaneBridge.φP2_receipt
+#print axioms HodgePilot.ExclusionDegree.ExcludedUpTo
+#print axioms HodgePilot.ExclusionDegree.ExcludedUpTo.of_le
+#print axioms HodgePilot.ExclusionDegree.excludedUpTo_iff_excludedFrom
+#print axioms HodgePilot.ExclusionDegree.exclusionDegree
+#print axioms HodgePilot.ExclusionDegree.le_exclusionDegree
+#print axioms HodgePilot.ExclusionDegree.exclusionDegree_zero
+#print axioms HodgePilot.ExclusionDegree.exclusionDegree_mono_family
+#print axioms HodgePilot.ExclusionDegree.exclusionDegree_eq_top_of_forall_notMem
+#print axioms HodgePilot.ExclusionDegree.constructionDegree
+#print axioms HodgePilot.ExclusionDegree.constructionDegree_le
+#print axioms HodgePilot.ExclusionDegree.constructionDegree_zero
+#print axioms HodgePilot.ExclusionDegree.succ_le_constructionDegree_of_notMem
+#print axioms HodgePilot.ExclusionDegree.exclusionDegree_le_constructionDegree
+#print axioms HodgePilot.ExclusionDegree.constructionDegree_eq_one
+#print axioms HodgePilot.ExclusionDegree.unitsExclFamily
+#print axioms HodgePilot.ExclusionDegree.unitsExclFamily_mono
+#print axioms HodgePilot.ExclusionDegree.dinfClass_constructionDegree_eq_one
+#print axioms HodgePilot.ExclusionDegree.unitsPrincipalFamily
+#print axioms HodgePilot.ExclusionDegree.dinfClass_exclusionDegree_principal_eq_top
+#print axioms HodgePilot.ExclusionDegree.fullExclFamily
+#print axioms HodgePilot.ExclusionDegree.fullExclFamily_mono
+#print axioms HodgePilot.ExclusionDegree.dinfCycleClass_constructionDegree_eq_one
+#print axioms HodgePilot.ExclusionDegree.spliceP1LevelOneFamily
+#print axioms HodgePilot.ExclusionDegree.spliceP1_exclusionDegree_collapses
