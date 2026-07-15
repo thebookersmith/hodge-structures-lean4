@@ -129,6 +129,7 @@ import HodgePilot.InterferenceProof
 import HodgePilot.FullNonvanishing
 import HodgePilot.JunctionEvaluation
 import HodgePilot.PlaneCarrierProbe
+import HodgePilot.TateTwistLayer
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -5027,3 +5028,58 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.PlaneCarrierProbe.adjoin_X_pair_chartModel
 #print axioms HodgePilot.PlaneCarrierProbe.subsingleton_chartModel_DR_of_three_le
 #print axioms HodgePilot.PlaneCarrierProbe.chartModel_degree_profile
+#print axioms HodgePilot.TateTwistLayer.twoPiI_ne_zero
+#print axioms HodgePilot.TateTwistLayer.officialScaleFactor
+#print axioms HodgePilot.TateTwistLayer.officialScaleFactor_def
+#print axioms HodgePilot.TateTwistLayer.officialScaleFactor_zero
+#print axioms HodgePilot.TateTwistLayer.officialScaleFactor_one
+#print axioms HodgePilot.TateTwistLayer.officialScaleFactor_add
+#print axioms HodgePilot.TateTwistLayer.officialScaleFactor_ne_zero
+#print axioms HodgePilot.TateTwistLayer.zpow_twoPiI_ne_zero
+#print axioms HodgePilot.TateTwistLayer.tateCarrierQ
+#print axioms HodgePilot.TateTwistLayer.tateCarrierQ_def
+#print axioms HodgePilot.TateTwistLayer.mem_tateCarrierQ_self
+#print axioms HodgePilot.TateTwistLayer.tateCarrierQ_ne_bot
+#print axioms HodgePilot.TateTwistLayer.tateCarrierQ_zero
+#print axioms HodgePilot.TateTwistLayer.tateCarrierQ_one
+#print axioms HodgePilot.TateTwistLayer.tateCarrierQ_natCast
+#print axioms HodgePilot.TateTwistLayer.tateCarrierQ_mul
+#print axioms HodgePilot.TateTwistLayer.map_mulLeft_tateCarrierQ
+#print axioms HodgePilot.TateTwistLayer.tateRealization
+#print axioms HodgePilot.TateTwistLayer.tateRealization_apply
+#print axioms HodgePilot.TateTwistLayer.tateRealization_apply_eq_mul
+#print axioms HodgePilot.TateTwistLayer.tateRealization_one
+#print axioms HodgePilot.TateTwistLayer.tateRealization_injective
+#print axioms HodgePilot.TateTwistLayer.tateRealization_range
+#print axioms HodgePilot.TateTwistLayer.tateCarrierEquiv
+#print axioms HodgePilot.TateTwistLayer.twoPiI_mul_tateRealization
+#print axioms HodgePilot.TateTwistLayer.twoPiCoeffHom_tateRealization
+#print axioms HodgePilot.TateTwistLayer.tate_one_H_pair
+#print axioms HodgePilot.TateTwistLayer.tate_one_H_of_ne
+#print axioms HodgePilot.TateTwistLayer.tate_one_H_zero
+#print axioms HodgePilot.TateTwistLayer.tateOne
+#print axioms HodgePilot.TateTwistLayer.tateOne_H
+#print axioms HodgePilot.TateTwistLayer.zTate_one_H_pair
+#print axioms HodgePilot.TateTwistLayer.zTate_one_H_of_ne
+#print axioms HodgePilot.TateTwistLayer.twist_one_H
+#print axioms HodgePilot.TateTwistLayer.hodgeUnit_H_eq
+#print axioms HodgePilot.TateTwistLayer.twoPiPowCoeffHom
+#print axioms HodgePilot.TateTwistLayer.twoPiPowCoeffHom_apply
+#print axioms HodgePilot.TateTwistLayer.twoPiPowCoeffHom_zero
+#print axioms HodgePilot.TateTwistLayer.twoPiPowCoeffHom_one
+#print axioms HodgePilot.TateTwistLayer.twoPiPowCoeffHom_add
+#print axioms HodgePilot.TateTwistLayer.scalePowTwoPiI
+#print axioms HodgePilot.TateTwistLayer.scalePowTwoPiI_def
+#print axioms HodgePilot.TateTwistLayer.scalePowTwoPiI_one
+#print axioms HodgePilot.TateTwistLayer.scalePowTwoPiI_zero_apply
+#print axioms HodgePilot.TateTwistLayer.scalePowTwoPiI_add_apply
+#print axioms HodgePilot.TateTwistLayer.scalePowTwoPiI_succ_apply
+#print axioms HodgePilot.TateTwistLayer.OfficialJunctionEvaluation
+#print axioms HodgePilot.TateTwistLayer.officialJunctionEvaluation_def
+#print axioms HodgePilot.TateTwistLayer.HistoricalUntwistedJunctionEvaluation
+#print axioms HodgePilot.TateTwistLayer.historicalUntwistedJunctionEvaluation_def
+#print axioms HodgePilot.TateTwistLayer.twoPiCoeffHom_officialScaleFactor
+#print axioms HodgePilot.TateTwistLayer.twoPiI_pin
+#print axioms HodgePilot.TateTwistLayer.scaleTwoPiI_pin
+#print axioms HodgePilot.TateTwistLayer.officialJunctionEvaluation_receipt
+#print axioms HodgePilot.TateTwistLayer.officialJunctionEvaluation_zsmul
