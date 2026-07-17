@@ -515,10 +515,11 @@ attribution.
   of every definition, the kernel audit, the on-disk witnesses, and the
   falsifiability device — and we take that standard as the bar this project must
   answer to.
-- **Full methodology.** The per-module division of labor is documented in the
-  design memos (`design_memos/` in this repository) and in the `automation`
-  section of [`formalization.yaml`](formalization.yaml); the full methodology and
-  its evaluation will appear in the forthcoming paper.
+- **Full methodology.** The per-module division of labor is documented in
+  per-module design memos (maintained internally; available to reviewers on
+  request) and in the `automation` section of
+  [`formalization.yaml`](formalization.yaml); the full methodology, with a
+  curated selection of the memos, will appear with the forthcoming paper.
 - **Upstreaming.** Any contribution derived from this repository that is proposed
   for Mathlib will be labeled and handled under Mathlib's policy on LLM-assisted
   contributions (including the `LLM-generated` label and any associated review

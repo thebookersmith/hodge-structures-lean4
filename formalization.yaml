@@ -1056,9 +1056,10 @@ automation:
     scope, and design decisions set by Booker Smith, who directed the
     mathematical program, reviewed and revised each module's design, and
     approved every release. The per-module division of labor is documented
-    in the design memos (design_memos/ in this repository). This file was
-    drafted with AI assistance and released with the human author's
-    sign-off.
+    in per-module design memos, maintained internally and available to
+    reviewers on request; a curated selection will accompany the
+    forthcoming paper. This file was drafted with AI assistance and
+    released with the human author's sign-off.
 
 fidelity:
   divergences: >
