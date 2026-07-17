@@ -535,4 +535,33 @@ theorem dinfJunctionEvaluation_iff_trunc :
     DinfJunctionEvaluation ↔ DinfJunctionEvaluationTrunc :=
   JunctionEvaluation.dinfJunctionEvaluation_iff_trunc
 
+/-! ## Flag AJ — `HodgePilot.AnalyticWallB.subsingleton_hPrimeOne_chartOpen`. -/
+
+/-- **Challenge AJ**, witnessed by
+`HodgePilot.AnalyticWallB.subsingleton_hPrimeOne_chartOpen`. -/
+theorem subsingleton_hPrimeOne_chartOpen {V : Opens ↑anP1}
+    (e : ℂ → ↑anP1) (he : Topology.IsOpenEmbedding e)
+    (hrange : Set.range e = (V : Set ↑anP1)) :
+    Subsingleton (Abelian.Ext (freeYonedaSheaf JAn V) FqAn 1) :=
+  AnalyticWallB.subsingleton_hPrimeOne_chartOpen e he hrange
+
+/-! ## Flag AK — `HodgePilot.AnalyticWallB.bettiEdgeClass_ne_zero`. -/
+
+/-- **Challenge AK**, witnessed by
+`HodgePilot.AnalyticWallB.bettiEdgeClass_ne_zero`. -/
+theorem bettiEdgeClass_ne_zero :
+    PredicateAcceptance.bettiEdgeClass ≠ 0 :=
+  AnalyticWallB.bettiEdgeClass_ne_zero
+
+/-! ## Flag AL —
+`HodgePilot.OfficialEvaluation.officialJunctionEvaluation_iff_edge`. -/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge AL**, witnessed by
+`HodgePilot.OfficialEvaluation.officialJunctionEvaluation_iff_edge`. -/
+theorem officialJunctionEvaluation_iff_edge :
+    TateTwistLayer.OfficialJunctionEvaluation ↔
+      OfficialEvaluation.OfficialEdgeEvaluation :=
+  OfficialEvaluation.officialJunctionEvaluation_iff_edge
+
 end ChallengeExt

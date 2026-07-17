@@ -77,9 +77,12 @@ status:
     finite-dimensional subcategory); a monoidal braided fiber functor and
     bundled RigidCategory instance for HodgeFamily, with the fiber functor
     faithful, additive, and exact (bundled preservation of finite limits,
-    finite colimits, and homology) — the full ingredient list of a neutral
-    Tannakian category realized as bundled Mathlib instances on one single
-    category, with nothing deferred; and semisimple objects (an
+    finite colimits, and homology) — so HodgeFamily is itself a rigid
+    symmetric monoidal category with an exact fiber functor; the house-style
+    neutral-Tannakian-category CLASS instance (End of the unit = Q plus a
+    fiber functor) is, however, realized on the weight-0 category
+    HodgeStructCat 0 (HodgePilot.Tannakian.neutralTannakian), NOT on
+    HodgeFamily, with nothing deferred; and semisimple objects (an
     upstream-proposal IsSemisimpleObject class: every polarized object
     splits every monomorphism into it and decomposes as a finite
     biproduct of simples; no category-level semisimplicity is asserted).
@@ -1015,6 +1018,71 @@ status:
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
+  - declaration: "HodgePilot.TateTwistLayer.OfficialJunctionEvaluation"
+    file: "HodgePilot/TateTwistLayer.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.TwistedPredicate.IsHodgeClassProperTwisted"
+    file: "HodgePilot/TwistedPredicate.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.OfficialEvaluation.officialJunctionEvaluation_iff_edge"
+    file: "HodgePilot/OfficialEvaluation.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.TateHodgeParallel.tate_H_pair"
+    file: "HodgePilot/TateHodgeParallel.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.AnalyticWallA.bettiEdgeNonvanishing_of_receipts"
+    file: "HodgePilot/AnalyticWallA.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.AnalyticWallB.bettiEdgeNonvanishing"
+    file: "HodgePilot/AnalyticWallB.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.CechGoursat.exists_coboundary"
+    file: "HodgePilot/CechGoursat.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.PlaneCarrierProbe.nontrivial_exteriorPower_chartModel"
+    file: "HodgePilot/PlaneCarrierProbe.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.PlaneLineHomology.lineCycleClass_eq"
+    file: "HodgePilot/PlaneLineHomology.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProjectivePlaneChart.awaySectionAlgHom_surjective"
+    file: "HodgePilot/ProjectivePlaneChart.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ProjectivePlaneBridge.linesPairedInto_truncPrecursor"
+    file: "HodgePilot/ProjectivePlaneBridge.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ExclusionDegree.exclusionDegree"
+    file: "HodgePilot/ExclusionDegree.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+  - declaration: "HodgePilot.ExclusionStaircase.dinfCycleClass_excludedFrom_principal"
+    file: "HodgePilot/ExclusionStaircase.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
 
 automation:
   methods:
@@ -1620,7 +1688,7 @@ alignment:
       lean: "HodgePilot.PredicateAcceptance.bettiEdgeClass, HodgePilot.PredicateAcceptance.dinfCycleClassSpace, HodgePilot.PredicateAcceptance.dinfCycleClassSpace_receipt, HodgePilot.PredicateAcceptance.DinfSpaceFiltration, HodgePilot.PredicateAcceptance.DinfJunctionEvaluation, HodgePilot.PredicateAcceptance.isHodgeClassProper_bettiEdge_of_receipts, HodgePilot.PredicateAcceptance.isHodgeClassProper_bettiEdge_iff, HodgePilot.PredicateAcceptance.BettiEdgeNonvanishing, HodgePilot.PredicateAcceptance.edgeRoute_restriction_eq_zero, HodgePilot.PredicateAcceptance.edgeRoute_constOne_eq_zero"
       module: "HodgePilot/PredicateAcceptance.lean"
       status: "proved"
-      note: "the G4 acceptance rung, honestly gated: a Betti-side degree-2 class constructed IN THE PREDICATE'S EXACT CARRIER (the rational Betti module of the analytic point-space) by the Mayer-Vietoris edge of a mixed constant-sheaf section over an explicit chart/slit/half-plane open tower cut by one continuous coordinate, with restriction and terminal-object receipts and chart-extendable negative controls; the smooth-proper binder pair synthesizes on the projective line with no hypothesized binders; the acceptance theorem IsHodgeClassProper at p=1 is PROVED conditionally on exactly two NAMED UNPROVED receipts consumed only as explicit hypotheses - DinfSpaceFiltration (the site-to-space filtration transport of the by-construction membership) and DinfJunctionEvaluation (the junction evaluation at wave 1's literal cycle class; blocking spelling verbatim in the Prop) - with four supporting naturality lemmas proved and banked in scratch for the receipt-closing wave; the class's nonvanishing is the separate named gap BettiEdgeNonvanishing (never assumed, never used); the constant-sheaf carrier is never called singular cohomology; nothing here makes the Hodge conjecture statable"
+      note: "the G4 acceptance rung, honestly gated: a Betti-side degree-2 class constructed IN THE PREDICATE'S EXACT CARRIER (the rational Betti module of the analytic point-space) by the Mayer-Vietoris edge of a mixed constant-sheaf section over an explicit chart/slit/half-plane open tower cut by one continuous coordinate, with restriction and terminal-object receipts and chart-extendable negative controls; the smooth-proper binder pair synthesizes on the projective line with no hypothesized binders; the acceptance theorem IsHodgeClassProper at p=1 is PROVED conditionally on exactly two NAMED UNPROVED receipts consumed only as explicit hypotheses - DinfSpaceFiltration (the site-to-space filtration transport of the by-construction membership) and DinfJunctionEvaluation (the junction evaluation at wave 1's literal cycle class; blocking spelling verbatim in the Prop - NOTE, per the 2026-07-15 normalization ruling: this UNTWISTED receipt is now HISTORICAL/legacy-v1, and the OFFICIAL computational goal of the acceptance campaign is the (2pi i)-twisted OfficialJunctionEvaluation of TateTwistLayer, which remains a NAMED UNPROVED Prop) - with four supporting naturality lemmas proved and banked in scratch for the receipt-closing wave; the class's nonvanishing BettiEdgeNonvanishing is - since 2026-07-15 - PROVED unconditionally at AnalyticWallB.bettiEdgeNonvanishing (in this module still never assumed, never used); the constant-sheaf carrier is never called singular cohomology; nothing here makes the Hodge conjecture statable"
 
     - source: "the graded edge identification and the unconditional graded nonvanishing of the point divisor's cycle class on the projective line (classical referent: the class of a point generates the (1,1) part of H^2(P^1); the claim shipped is the sigma>=1-truncated-level instance about the constructed carriers)"
       lean: "HodgePilot.GradedEdgeProof.mvToCartier, HodgePilot.GradedEdgeProof.cartierδ_roundTrip, HodgePilot.GradedEdgeProof.bridge_collapse, HodgePilot.GradedEdgeProof.truncationBridge_dinfCycleClassTrunc_eq_edgeClassH, HodgePilot.GradedEdgeProof.gradedEdgeIdentification, HodgePilot.GradedEdgeProof.dinfCycleClassTrunc_ne_zero, HodgePilot.GradedEdgeProof.truncationBridge_dinfCycleClassTrunc_ne_zero"
@@ -1651,6 +1719,90 @@ alignment:
       module: "HodgePilot/FullNonvanishing.lean"
       status: "proved"
       note: "the last two links of the truncated-to-full lift, both landed: (1) InterferenceProof retires the named Prop InterferenceExclusion - the Mayer-Vietoris connecting map for the structure-sheaf carrier vanishes by Laurent surjectivity, the stage-1 affine vanishing squeezes H^1 of the projective line's structure-sheaf carrier to a trivial group, and the interference map from H^1(O) to H^1(Omega^1) is zero at its literal named spelling; (2) FullNonvanishing lifts the unconditional truncated nonvanishing to THE FULL CARRIER - dinfCycleClass is nonzero in the full degree-2 de Rham hypercohomology of the projective line, unconditionally, via a minimal two-term truncation short exact sequence, a new generic first-node exactness device for the hypercohomology functor (the degree-agnostic companion of the shipped second-node device), and the interference exclusion moved across the dense subsite; shipped with the carrier-nontriviality corollary, the principal-classes-stay-zero negative control, and the rfl-pin to wave 1's literal object; ceilings: the development's constructed carrier named as such, NO classical-H^2 identification, NO comparison claims, no Serre vanishing in any generality; nothing here makes the Hodge conjecture statable"
+
+    - source: "the adopted (2pi i)^p Tate-twist normalization convention, recorded as bookkeeping (the 2026-07-15 project-lead-delegated normalization ruling; classical referent: the Tate twist Q(m) and the dlog / 2pi i cycle-class normalization, Deligne Hodge II)"
+      lean: "HodgePilot.TateTwistLayer.OfficialJunctionEvaluation, HodgePilot.TateTwistLayer.HistoricalUntwistedJunctionEvaluation, HodgePilot.TateTwistLayer.officialScaleFactor, HodgePilot.TateTwistLayer.tateCarrierQ, HodgePilot.TateTwistLayer.tateRealization, HodgePilot.TateTwistLayer.scalePowTwoPiI"
+      module: "HodgePilot/TateTwistLayer.lean"
+      status: "proved"
+      note: "the ENTIRE formal footprint of the 2026-07-15 normalization ruling (TateTwistLayer.lean:8-22): the (2pi i)^p twist convention is adopted globally - the dlog-normalized de Rham cycle class corresponds to (2pi i)^p times the RATIONAL (Q) Betti class (no integral lattice is constructed), the factor carried by the twist; consequently the (2pi i)-twisted receipt is re-exported as the OFFICIAL computational goal OfficialJunctionEvaluation (= JunctionEvaluation.DinfJunctionEvaluationTwisted, verbatim), a NAMED UNPROVED Prop stated as a goal - NOT proved, NOT assumed - while the untwisted DinfJunctionEvaluation is re-exported as HistoricalUntwistedJunctionEvaluation, HISTORICAL / legacy-v1, kept-never-edited; the module records only the scale-factor family (2pi i)^p and the classical Tate carriers (the Q-span of (2pi i)^m in C) as bookkeeping; it proves NO new junction value and revises NO predicate (the predicate tower still consumes the untwisted spelling, its revision an explicitly reserved wave); nothing here makes the Hodge conjecture statable"
+
+    - source: "the (2pi i)^p-twisted Hodge-class predicate family (official convention), ALONGSIDE the untwisted legacy-v1 family (classical referent: the (p,p) / Tate-twist normalization of the Hodge-class condition)"
+      lean: "HodgePilot.TwistedPredicate.IsHodgeClassProperTwisted, HodgePilot.TwistedPredicate.IsHodgeClassAffineCertifiedTwisted, HodgePilot.TwistedPredicate.isHodgeClassProperTwisted_bettiEdge_of_official, HodgePilot.TwistedPredicate.FiltrationImageScaleInvariant"
+      module: "HodgePilot/TwistedPredicate.lean"
+      status: "proved"
+      note: "the (2pi i)^p-twisted Hodge-class predicate family adopted from outside review #8 (2026-07-15), ADDITIVE - it edits or deletes NO audited declaration: the untwisted family is stamped LEGACY V1 and re-exported unchanged; the twist is the EXPLICIT additive coefficient-functorial map z -> (2pi i)^p . z on the constant-sheaf carrier, the predicate staying scalar-free; the old<->new equivalence is a NAMED CONDITIONAL Prop gated on the C-linear closure of the filtration target (FiltrationImageScaleInvariant), NEVER definitional (review #8's explicit warning); the rebased projective-line acceptance is PROVED conditional on the official receipt; Betti is a gloss for constant-sheaf cohomology, never singular cohomology; no map is claimed to be an isomorphism; the (2pi i)^p twist is convention recorded in docstrings, not a theorem / premise / axiom; nothing here makes the Hodge conjecture statable"
+
+    - source: "the official (twisted) junction-evaluation receipt: re-spellings, the 2pi i-edge reduction of the target, and the acceptance conditional narrowed onto the reduced receipt (classical referent: the 2pi i-normalized evaluation of a dlog cycle class against a degree-2 Mayer-Vietoris generator)"
+      lean: "HodgePilot.OfficialEvaluation.officialJunctionEvaluation_iff_edge, HodgePilot.OfficialEvaluation.officialJunctionEvaluation_iff_trunc, HodgePilot.OfficialEvaluation.officialJunctionEvaluation_iff_bettiCarrier, HodgePilot.OfficialEvaluation.OfficialEdgeEvaluation, HodgePilot.OfficialEvaluation.officialTarget_eq_edgeC"
+      module: "HodgePilot/OfficialEvaluation.lean"
+      status: "proved"
+      note: "the twisted mirror of the untwisted re-spelling layer, for the OFFICIAL goal OfficialJunctionEvaluation (the 2026-07-15 ruling's named UNPROVED target) - this module does NOT prove the official receipt; PROVED: the official receipt is EQUIVALENT (not merely implied) to its truncated-witness and Betti-carrier spellings, and to an edge-level receipt OfficialEdgeEvaluation with its target in the reduced (augmentation-pushed, Ext-splice-explicit) spelling; the 2pi i-edge reduction officialTarget_eq_edgeC identifies that target with the C-coefficient Betti edge class built by the SAME double Mayer-Vietoris route from the 2pi i-scaled mixed section; the acceptance conditionals are narrowed onto the parked residual OfficialEdgeEvaluation, itself STATED-NEVER-PROVED, so only its proved EQUIVALENCE to the official goal is certified - neither Prop proved, no junction value computed; nothing here makes the Hodge conjecture statable"
+
+    - source: "the Hodge <-> Tate abstract structural parallel on the twist layer (Pitch 2 of the 2026-07-15 literature-graph recon, FORM x ARITH; classical referents: Deligne 'Tate => Hodge' for CM abelian varieties; the Mumford-Tate conjecture)"
+      lean: "HodgePilot.TateHodgeParallel.TwistedAlgebraicityFrame, HodgePilot.TateHodgeParallel.hodgeTateFrame, HodgePilot.TateHodgeParallel.classicalTateFrame, HodgePilot.TateHodgeParallel.hodgeTateFrame_eq_classicalTateFrame, HodgePilot.TateHodgeParallel.tate_H_pair"
+      module: "HodgePilot/TateHodgeParallel.lean"
+      status: "proved"
+      note: "records the Hodge-structure <-> Tate-structure parallel as ONE abstract interface TwistedAlgebraicityFrame with TWO instances drawn from shipped code (the abstract Tate Hodge line tate / zTate, and the classical coefficient Tate carrier tateCarrierQ of TateTwistLayer); PROVED unconditionally: the structural parallels holding by construction on both sides (twist-additivity, weight shifts, the (p,p) diagonal algebraicity target, functoriality / naturality in the twist index), the interface pinning hodgeTarget m = (-m,-m) and weight m = -2m as THEOREMS from additivity-plus-normalization, and the two instances inducing the SAME frame (the formalized parallel at the interface level); the classical bridges (Deligne 'Tate => Hodge', the Mumford-Tate conjecture - name used with a definitional caveat) are STATED as named Props, documented, and consumed by NOTHING; ceiling: an abstract interface parallel, NOT any arithmetic or algebraicity theorem; nothing here makes the Hodge conjecture statable"
+
+    - source: "the conditional (Leg-C) analytic-wall theorems and the Q -> C coefficient-injectivity retraction (classical referent: the H^0-on-connected-opens / Mayer-Vietoris nonvanishing of the analytic chart-interference edge)"
+      lean: "HodgePilot.AnalyticWallA.bettiEdgeNonvanishing_of_receipts, HodgePilot.AnalyticWallA.edgeTwoRaw_ne_zero_of_receipts, HodgePilot.AnalyticWallA.bettiEdgeClass_ne_zero_of_receipts, HodgePilot.AnalyticWallA.toComplexCoeffs_bettiEdge_ne_zero_of_receipts, HodgePilot.AnalyticWallA.ratProj, HodgePilot.AnalyticWallA.toComplexCoeffs_injective"
+      module: "HodgePilot/AnalyticWallA.lean"
+      status: "proved"
+      note: "the conditional (Leg-C) forms of the analytic Betti wall: the Betti-side degree-2 edge class is nonzero GIVEN the two parked Leg-B chart-vanishing receipts (discharged in AnalyticWallB); FIDELITY / DEPENDENCY NOTE: the C<->Q nonvanishing equivalence (toComplexCoeffs injective) rests on a Q-linear retraction ratProj : C ->_Q Q obtained through Classical.choice (existence of left inverses over a field; AnalyticWallA.lean:1101-1113) - NO canonical choice, no continuity, and no ring structure is claimed for it; this retires, for the CONSTRUCTED carriers only, the recon caveat that C-image nonvanishing might be strictly stronger than rational nonvanishing; ceiling: statements about the named carrier on the named scheme's chart opens, NOT a general vanishing theorem; nothing here makes the Hodge conjecture statable"
+
+    - source: "the analytic Betti wall CLOSED: the parked chart-vanishing receipts discharged and the named gap BettiEdgeNonvanishing retired unconditionally (classical referent: Serre-type H^1 vanishing on the analytic chart opens and the nondegeneracy of the analytic edge class)"
+      lean: "HodgePilot.AnalyticWallB.analyticChartOneVanishingV0, HodgePilot.AnalyticWallB.analyticChartOneVanishingV1, HodgePilot.AnalyticWallB.bettiEdgeNonvanishing, HodgePilot.AnalyticWallB.bettiEdgeClass_ne_zero, HodgePilot.AnalyticWallB.toComplexCoeffs_bettiEdge_ne_zero"
+      module: "HodgePilot/AnalyticWallB.lean"
+      status: "proved"
+      note: "the wall closed: both parked Leg-B receipts (AnalyticChartOneVanishingV0 / V1) are discharged at their literal spelling, firing the AnalyticWallA Leg-C conditionals unconditionally; consequently the named gap PredicateAcceptance.BettiEdgeNonvanishing is RETIRED - bettiEdgeNonvanishing (AnalyticWallB.lean:734) proves bettiEdgeClass != 0 unconditionally, at its literal spelling, with a drift-guard rfl-pin; the fork-closing form (the C-image of the Betti edge class is nonzero) is also unconditional; ceiling: Betti a gloss for degree-2 sheaf cohomology of the constant Q-sheaf carrier, no identification with any other cohomology theory, no junction value computed, the 2pi i fork itself untouched (this module does not consume or restate any junction spelling); nothing here makes the Hodge conjecture statable"
+
+    - source: "a Q-valued Cech-Goursat coboundary theorem on open convex covers of C (classical referent: the Goursat / Cauchy vanishing of a closed 1-form's periods; the abstract Cech input to the analytic wall)"
+      lean: "HodgePilot.CechGoursat.exists_coboundary, HodgePilot.CechGoursat.beta_triangle, HodgePilot.CechGoursat.beta, HodgePilot.CechGoursat.wSum_welldef"
+      module: "HodgePilot/CechGoursat.lean"
+      status: "proved"
+      note: "the pure chain-calculus core of the wall's Leg-B closing wave: a Q-valued Cech 1-cocycle on an open convex cover of C is a COBOUNDARY (exists_coboundary), proved from first principles - NO sheaf, NO cohomology group, NO integration anywhere; the route is a well-defined chain integral on uniform segment subdivisions (walk-sum independence plus blow-up invariance via a Lebesgue-number chain choice), a Goursat bisection triangle lemma (the closed chain integral around any triangle vanishes), and the simply-connected coboundary assembly; this is the abstract core input consumed by AnalyticWallB; ceiling: an elementary chain-calculus theorem on covers of C, no cohomological machinery invoked; nothing here makes the Hodge conjecture statable"
+
+    - source: "the plane-carrier probe: two-generated algebras keep degree 2 and lose degrees >=3 in the presented de Rham terms (diagnostic for the p=2 / projective-plane degree-4 calibration; classical referent: the exterior-power dimension count for Kaehler differentials of a two-variable ring)"
+      lean: "HodgePilot.PlaneCarrierProbe.exteriorPower_eq_zero_of_span_pair, HodgePilot.PlaneCarrierProbe.subsingleton_DR_of_adjoin_pair, HodgePilot.PlaneCarrierProbe.nontrivial_chartModel_DR_two, HodgePilot.PlaneCarrierProbe.nontrivial_exteriorPower_chartModel"
+      module: "HodgePilot/PlaneCarrierProbe.lean"
+      status: "proved"
+      note: "records at the level of commutative algebra WHY the projective-line degree-collapse (singly generated => de Rham dies in degrees >=2) does NOT transfer to the projective plane: every exterior power >=3 of a two-spanned module vanishes (pair-span collapse), so a two-generated algebra has presented de Rham terms vanishing in degrees >=3 but NOT below; the MECHANISM-FAILURE RECEIPT: for the chart model ring C[X0,X1] the presented degree-2 de Rham term is NONTRIVIAL (Mathlib's Kaehler polynomial basis through the exterior-power basis), so the CalibrationDegreeFour collapse hypothesis genuinely fails one variable up; ceiling: a diagnostic on constructed carriers, NO cohomology nonvanishing produced or approached; nothing here makes the Hodge conjecture statable"
+
+    - source: "plane line homology: the two coordinate-line classes of P^2 agree, witnessed by an explicit principal divisor (classical referent: linear equivalence of the two coordinate lines on P^2)"
+      lean: "HodgePilot.PlaneLineHomology.lineClass_eq, HodgePilot.PlaneLineHomology.lineCycleClass_eq, HodgePilot.PlaneLineHomology.lineRatio, HodgePilot.PlaneLineHomology.lineOne_eq"
+      module: "HodgePilot/PlaneLineHomology.lean"
+      status: "proved"
+      note: "the two line-divisor data of P^2 (lineOne, lineTwo) have EQUAL classes at two carriers - in H^1(P^2, O^*) (unitsH1, classically the Picard group, NO such identification claimed) and in F^1 H^2_dR(P^2) (the module's headline lineCycleClass_eq); the agreement is NOT definitional and NOT a triviality - it is witnessed by an EXPLICIT principal divisor, the single global rational function lineRatio = X1 / X2, with lineOne - lineTwo = div(X1 / X2) principal, dying under the connecting map; ceiling: constructed carriers, no Picard-group or linear-equivalence identification asserted, the filtration everywhere the naive brutal one; nothing here makes the Hodge conjecture statable"
+
+    - source: "the projective-plane standard-chart algebra: the two-variable chart isomorphism and the two-generated de Rham chart seed (classical referent: the standard affine charts Away(Xi) ~ C[s,t] of P^2 = Proj C[X0,X1,X2])"
+      lean: "HodgePilot.ProjectivePlaneChart.chartPolyEquiv, HodgePilot.ProjectivePlaneChart.awayXZeroPolyEquiv, HodgePilot.ProjectivePlaneChart.awaySectionAlgHom_surjective, HodgePilot.ProjectivePlaneChart.subsingleton_DR_chart, HodgePilot.ProjectivePlaneChart.constants_receipt"
+      module: "HodgePilot/ProjectivePlaneChart.lean"
+      status: "proved"
+      note: "the Fin 2 -> Fin 3 pair-generator re-key of the projective-line chart layer: the two-variable chart isomorphism Away(Xi) ~_C C[s,t], the constants receipt against the structure C-algebra, the units-are-constants analysis, and the two-generated chart de Rham seed (chart de Rham terms die in degrees >=3 via PlaneCarrierProbe's pair collapse); FIDELITY: pure carrier bookkeeping on constructed objects - NO nonvanishing of any cohomology produced or approached, NO comparison map, NO canonicity; no Picard group or linear-equivalence statement; the filtration everywhere the naive brutal one; the FULL-carrier F^2 H^4 statement stays OUT of scope (parked on upstream affine vanishing); nothing here makes the Hodge conjecture statable"
+
+    - source: "the projective-plane truncation bridge: sigma>=2 concentration in degree 2 and the degree-4-to-degree-2 Ext reduction against the pairing anchor (classical referent: the Hodge-de Rham degree-2 graded piece of H^4(P^2), the (2,2) reading)"
+      lean: "HodgePilot.ProjectivePlaneBridge.planeBridgeP2, HodgePilot.ProjectivePlaneBridge.isZero_deRhamSheafZ_P2, HodgePilot.ProjectivePlaneBridge.pairedIntoReduced, HodgePilot.ProjectivePlaneBridge.linesPairedInto_truncPrecursor"
+      module: "HodgePilot/ProjectivePlaneBridge.lean"
+      status: "proved"
+      note: "the relaxed re-key of the degree-4 calibration to P^2 plus the degree-2 concentration: the brutal truncation sigma>=2 of the reindexed de Rham complex of P^2 is CONCENTRATED in degree 2 (NOT zero - the honest P2 relaxation), and its degree-4 hypercohomology against the pairing anchor reduces to a degree-2 Ext against the anchor (the constructed H^2(Omega^2) carrier in the pairing's own category); the degree->=3 sheaf vanishing discharging the bridge is proved by the three-chart propagation of the chart seed; FIDELITY: constructed carriers throughout, filtration the naive brutal one - NO nonvanishing of H^2(Omega^2) produced or approached, NO paired-class identification, NO comparison, NO canonicity; nothing here makes the Hodge conjecture statable"
+
+    - source: "exclusionDegree: the certified lower staircase as an abstract graded invariant in N-infinity (classical referent: the non-computable classical minimal-degree invariant mindeg(c), of which only bounded-degree lower approximations are workable - cyclesearch recon 2026-07-14 B.3)"
+      lean: "HodgePilot.ExclusionDegree.exclusionDegree, HodgePilot.ExclusionDegree.constructionDegree, HodgePilot.ExclusionDegree.exclusionDegree_le_constructionDegree, HodgePilot.ExclusionDegree.ExcludedUpTo, HodgePilot.ExclusionDegree.excludedUpTo_iff_excludedFrom"
+      module: "HodgePilot/ExclusionDegree.lean"
+      status: "proved"
+      note: "lifts ExclusionEngine's per-carrier exclusion certificates into a single graded INVARIANT: for a class y and a monotone family of construction-image subgroups F, exclusionDegree F y in N-infinity measures how far up the family y is certifiably excluded - a one-sided, kernel-checked lower approximation to constructive hardness, relative to the NAMED family F; monotonicity of exclusion is a THEOREM here (not a definitional choice); the dual constructionDegree lower-bounds it; the P^1 census records exactly four certified instances with NO fudge - the rank-one carriers permit no taller staircase and the module SAYS so; ceiling: a certified object over the development's constructed carriers relative to a named family, NOT the classical (non-computable) minimal degree, NOT a Chow-variety enumeration; nothing here makes the Hodge conjecture statable"
+
+    - source: "the exclusion staircase: one class (the P^1 point-divisor class) certified excluded from the principal family at three carriers of strictly increasing constructive power, bundled with the top rung added (classical referent: the (1,1) class of a point on P^1 as a non-principal class stratified by carrier depth)"
+      lean: "HodgePilot.ExclusionStaircase.dinfCycleClass_excludedFrom_principal, HodgePilot.ExclusionStaircase.dinfCycleClass_notMem_principalCycleImage, HodgePilot.ExclusionStaircase.VellichRung, HodgePilot.ExclusionStaircase.rung2_ne_zero_of_rung3"
+      module: "HodgePilot/ExclusionStaircase.lean"
+      status: "proved"
+      note: "welds the development's three constructed exclusion rungs for ONE class - the P^1 point-divisor class certified excluded from the principal (rationally-trivial-data) family at the units carrier (R1), the sigma>=1-truncated degree-2 de Rham carrier (R2), and (this module's headline) the FULL degree-2 de Rham carrier F^1 H^2_dR(P^1) (R3), each with a proven nonvanishing; the transports make this ONE ascending class not three coincidences - the truncation inclusion is injective BY THE INTERFERENCE WALL (H^1(O) = 0), so R3's nonvanishing descends to re-certify R2 (a second independent proof); bundled into the VellichRung staircase object; ceiling: certified exclusion from a NAMED constructed family on constructed carriers, NOT a Chow-variety enumeration or classical bounded-degree non-representability; nothing here makes the Hodge conjecture statable"
+
+    - source: "the junction-evaluation receipt re-spelling layer: the untwisted receipt with its truncated-witness / Betti-carrier equivalences, the twisted variant, and the honest fork bridges (classical referent: the 2pi i-normalized evaluation of a dlog cycle class against a degree-2 Mayer-Vietoris generator)"
+      lean: "HodgePilot.JunctionEvaluation.DinfJunctionEvaluationTwisted, HodgePilot.JunctionEvaluation.dinfJunctionEvaluation_iff_trunc, HodgePilot.JunctionEvaluation.dinfJunctionEvaluation_iff_scale_fixed_of_twisted, HodgePilot.JunctionEvaluation.twisted_iff_of_image_eq_zero"
+      module: "HodgePilot/JunctionEvaluation.lean"
+      status: "proved"
+      note: "the re-spelling layer for the junction evaluation (this entry supplies the alignment note the main_results rows lacked): PROVED are the equivalence of the untwisted DinfJunctionEvaluation with its truncated-witness and Betti-carrier spellings, acceptance of bettiEdgeClass (and each integer multiple) from the receipt in any equivalent spelling, and the two bridge lemmas making the untwisted<->twisted fork HONEST; the twisted variant DinfJunctionEvaluationTwisted is a second NAMED UNPROVED Prop (the same evaluation with the analytic-side target scaled by 2pi i) - per the 2026-07-15 ruling its TateTwistLayer re-export OfficialJunctionEvaluation is the OFFICIAL goal; NOT PROVED, NOT CLAIMED: DinfJunctionEvaluation in any spelling, DinfJunctionEvaluationTwisted, any junction value in the analytic carrier; the classical (2pi i)^p prediction targets a RATIONAL (Q) Mayer-Vietoris generator, no integral lattice built; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:

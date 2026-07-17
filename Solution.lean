@@ -210,4 +210,16 @@ theorem cpoints_isManifold
   ⟨HodgePilot.ChartsStandardSmooth.chartedSpaceCPointsDimension Q,
     HodgePilot.ChartsStandardSmooth.isManifold_cpoints_dimension Q⟩
 
+/-! ## The Čech–Goursat coboundary theorem -/
+
+/-- **Challenge 9**, proved from `HodgePilot.CechGoursat.exists_coboundary`
+(whose cocycle hypothesis `Coc U q` unfolds definitionally to the inlined
+triple-overlap condition). -/
+theorem exists_coboundary {ι : Type} (U : ι → Set ℂ) (q : ι → ι → ℚ)
+    (hop : ∀ i, IsOpen (U i)) (hconv : ∀ i, Convex ℝ (U i))
+    (hcov : ⋃ i, U i = Set.univ)
+    (hcoc : ∀ i j k : ι, (U i ∩ U j ∩ U k).Nonempty → q i j + q j k = q i k) :
+    ∃ b : ι → ℚ, ∀ i j, (U i ∩ U j).Nonempty → q i j = b j - b i :=
+  HodgePilot.CechGoursat.exists_coboundary U q hop hconv hcov hcoc
+
 end Challenge

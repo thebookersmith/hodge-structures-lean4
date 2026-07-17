@@ -11,10 +11,12 @@ that building `Solution` — or running `leanprover/comparator` against
 `comparator.json` — certifies that the project proves what it claims.
 
 Challenge set: the initial tranche (Challenges 1–4: Deligne 1.2.5 forward
-direction, opposedness, the supporting lattice lemma, tensor products) and
-the second tranche (Challenges 5–8: the splitting theorem from a
+direction, opposedness, the supporting lattice lemma, tensor products), the
+second tranche (Challenges 5–8: the splitting theorem from a
 polarization, Osgood's lemma, the one-variable holomorphic Poincaré lemma,
-and the standard-smooth manifold flag on ℂ-points).
+and the standard-smooth manifold flag on ℂ-points), and the Čech–Goursat
+coboundary theorem (Challenge 9: a ℚ-valued Čech 1-cocycle on an open convex
+cover of ℂ is a coboundary — the wall-closing chain-calculus core).
 
 Headline flags that admit **no** pure-Mathlib restatement are covered by the
 extension pair `ChallengeExt.lean`/`SolutionExt.lean` instead; the comment
@@ -222,6 +224,23 @@ theorem cpoints_isManifold
     ∃ cs : @ChartedSpace (Fin Q.dimension → ℂ) _ (CPts S) (instTopCPts S),
       @IsManifold ℂ _ (Fin Q.dimension → ℂ) _ _ (Fin Q.dimension → ℂ) _
         𝓘(ℂ, Fin Q.dimension → ℂ) ω (CPts S) (instTopCPts S) cs := sorry
+
+/-! ## The Čech–Goursat coboundary theorem -/
+
+/-- **Challenge 9** (the ℚ-valued Čech–Goursat coboundary theorem on open
+convex covers of `ℂ`; new to Mathlib). For an open cover `U` of `ℂ` by
+convex sets and a ℚ-valued Čech 1-cocycle `q` on it — `q i j + q j k = q i k`
+on every nonempty triple overlap — there is a 0-cochain `b : ι → ℚ` with
+`q i j = b j - b i` on every nonempty pairwise overlap: the cocycle is a
+coboundary. This is the abstract chain-calculus core that closes the analytic
+wall; it is proved from first principles (segment-chain integral,
+uniform-subdivision refinement, Goursat bisection to a limit point), with no
+sheaf, no cohomology group, and no integration theory. -/
+theorem exists_coboundary {ι : Type} (U : ι → Set ℂ) (q : ι → ι → ℚ)
+    (hop : ∀ i, IsOpen (U i)) (hconv : ∀ i, Convex ℝ (U i))
+    (hcov : ⋃ i, U i = Set.univ)
+    (hcoc : ∀ i j k : ι, (U i ∩ U j ∩ U k).Nonempty → q i j + q j k = q i k) :
+    ∃ b : ι → ℚ, ∀ i j, (U i ∩ U j).Nonempty → q i j = b j - b i := sorry
 
 /-! ## Headline flags with no pure-Mathlib spelling
 

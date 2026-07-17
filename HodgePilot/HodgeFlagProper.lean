@@ -85,8 +85,9 @@ here makes the Hodge conjecture statable.
 Every map below is a constructed morphism of presheaves, sheaves, or
 complexes, or a constructed predicate on constructed carriers; **no map
 out of the algebraic de Rham side is claimed to be an isomorphism or a
-quasi-isomorphism**, and no comparison theorem is stated, implied, or
-approached.  "Resolution" is cited at exactly the proven scope of
+quasi-isomorphism**, and no comparison theorem is proved or claimed; the
+comparison map is constructed, not claimed to be an isomorphism.
+"Resolution" is cited at exactly the proven scope of
 `HodgePilot.ChartsResolution`, by theorem name.  *Betti* is, as
 everywhere in this project, a gloss for sheaf cohomology of a constant
 sheaf, never singular cohomology (the singular reading additionally

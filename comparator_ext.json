@@ -40,7 +40,10 @@
         "ChallengeExt.dinfCycleClass_coe_ne_zero_with_falsifiers",
         "ChallengeExt.exclusion_strict_separations_p1",
         "ChallengeExt.projective_scope_variant_with_p1_receipts",
-        "ChallengeExt.dinfJunctionEvaluation_iff_trunc"
+        "ChallengeExt.dinfJunctionEvaluation_iff_trunc",
+        "ChallengeExt.subsingleton_hPrimeOne_chartOpen",
+        "ChallengeExt.bettiEdgeClass_ne_zero",
+        "ChallengeExt.officialJunctionEvaluation_iff_edge"
     ],
     "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
     "enable_nanoda": false

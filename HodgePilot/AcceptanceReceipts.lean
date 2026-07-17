@@ -77,7 +77,8 @@ CLAIMED: `DinfJunctionEvaluation` (the named residual — nothing here
 computes any junction value in the analytic carrier); nonvanishing of
 `bettiEdgeClass` (the separate named gap
 `PredicateAcceptance.BettiEdgeNonvanishing` — stated, never proved, never
-assumed, never used); any unconditional acceptance beyond
+assumed, never used HERE; since 2026-07-15 PROVED unconditionally at
+`AnalyticWallB.bettiEdgeNonvanishing`); any unconditional acceptance beyond
 `HodgePilot.CalibrationZero`'s zero class; any comparison between the
 constant-sheaf carrier and singular cohomology (*Betti* is, as everywhere
 in this project, a gloss for sheaf cohomology of a constant sheaf); any

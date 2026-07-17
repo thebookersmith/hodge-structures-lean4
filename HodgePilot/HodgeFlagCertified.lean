@@ -106,8 +106,9 @@ makes the Hodge conjecture statable.
 
 Every map below is a constructed morphism or a constructed additive map;
 **no map out of the algebraic de Rham side is claimed to be an
-isomorphism**, and no comparison theorem is stated, implied, or
-approached.  "Resolution" is claimed at exactly the proven scope of
+isomorphism**, and no comparison theorem is proved or claimed; the
+comparison map is constructed, not claimed to be an isomorphism.
+"Resolution" is claimed at exactly the proven scope of
 `HodgePilot.ChartsResolution` (the augmentation over `SPoints sX` of a
 smooth ℂ-scheme) and cited by theorem name wherever used.  *Betti* is, as
 everywhere in this project, a gloss for sheaf cohomology of a constant

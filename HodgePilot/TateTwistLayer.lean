@@ -7,7 +7,9 @@ import HodgePilot.ZHodge
 
 **The normalization ruling (2026-07-15, project-lead delegated):** the
 Tate-twist convention is adopted globally — the `dlog`-normalized de Rham
-cycle class corresponds to `(2πi)^p` times the integral Betti class, with
+cycle class corresponds to `(2πi)^p` times the rational (ℚ) Betti class
+(the classical integral statement is modelled rationally here — the
+carriers are `bettiQ`→`bettiC`; no integral lattice is constructed), with
 the factor carried by the twist.  Consequently the `2πi`-twisted
 junction-evaluation receipt `JunctionEvaluation.DinfJunctionEvaluationTwisted`
 is the OFFICIAL computational goal of the acceptance campaign
@@ -80,8 +82,9 @@ PROVED, NOT CLAIMED: `DinfJunctionEvaluationTwisted` (the official goal
 is STATED as a goal, not established); `DinfJunctionEvaluation` (the
 historical receipt) in any spelling; any junction value in the analytic
 carrier; nonvanishing of `bettiEdgeClass` or of its `ℂ`-image (the named
-gap `PredicateAcceptance.BettiEdgeNonvanishing` — untouched, never
-assumed, never used); any acceptance statement beyond those already
+gap `PredicateAcceptance.BettiEdgeNonvanishing` — untouched here, never
+assumed, never used; since 2026-07-15 PROVED unconditionally at
+`AnalyticWallB.bettiEdgeNonvanishing`); any acceptance statement beyond those already
 shipped (the predicate still consumes the untwisted spelling — this
 module does NOT rebase it, and `OfficialJunctionEvaluation` yields no
 acceptance); any identification of `tateCarrierQ`/`tateRealization`/
@@ -144,9 +147,10 @@ theorem twoPiI_ne_zero : twoPiI ≠ 0 :=
 /-- **The official scale-factor family of the adopted convention**:
 `(2πi)^p`, the factor by which — per the recorded convention, NOT a
 theorem of this development — the `dlog`-normalized de Rham class of a
-codimension-`p` cycle corresponds to the integral Betti class.  Only its
+codimension-`p` cycle corresponds to the rational (ℚ) Betti class.  Only its
 `p = 1` member touches any shipped receipt (`officialScaleFactor_one`
-and the `scaleTwoPiI` pins below). -/
+and the `scaleTwoPiI` pins below).  (`Betti class` here is the rational
+(ℚ) Betti carrier; no integral structure is constructed.) -/
 def officialScaleFactor (p : ℕ) : ℂ := twoPiI ^ p
 
 /-- Drift guard (definitional receipt). -/
@@ -462,7 +466,7 @@ set_option backward.isDefEq.respectTransparency false in
 2026-07-15 normalization ruling): the `2πi`-twisted junction-evaluation
 receipt, verbatim `JunctionEvaluation.DinfJunctionEvaluationTwisted`.
 The adopted convention: the `dlog`-normalized de Rham cycle class
-corresponds to `(2πi)^p` times the integral Betti class, the factor
+corresponds to `(2πi)^p` times the rational (ℚ) Betti class, the factor
 carried by the twist — so the honest evaluation target is the twisted
 spelling.  The untwisted `PredicateAcceptance.DinfJunctionEvaluation` is
 HISTORICAL (see `HistoricalUntwistedJunctionEvaluation`).  Stated as a

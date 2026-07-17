@@ -513,7 +513,8 @@ Betti edge class at `p = 1` on the projective line.
 It does NOT assert the receipt; it does NOT assert that the accepted class
 is nonzero — nonvanishing of `bettiEdgeClass` is the separate named gap
 `PredicateAcceptance.BettiEdgeNonvanishing` (stated, never proved, never
-assumed, never used); the constant-sheaf carrier is never called singular
+assumed, never used here; since 2026-07-15 PROVED unconditionally at
+`AnalyticWallB.bettiEdgeNonvanishing`); the constant-sheaf carrier is never called singular
 cohomology; no comparison theorem is stated, implied, or approached; and
 nothing here makes the Hodge conjecture statable. -/
 theorem isHodgeClassProperTwisted_bettiEdge_of_officialTrunc

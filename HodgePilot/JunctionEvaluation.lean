@@ -46,8 +46,9 @@ certified-equivalence image of the `ℚ → ℂ` image of `bettiEdgeClass`).
   `z ↦ 2πi·z`).  Classical Čech–de Rham bookkeeping on the classical
   model — a logarithm branch per slit open, `d log = dz/z`, monodromy
   `2πi` — predicts that a `dlog`-normalized cycle-class datum evaluates
-  to `2πi` times the image of an integral Mayer–Vietoris generator in
-  degree 2 (the `(2πi)^p` factor at `p = 1`; the degree-0 evaluation
+  to `2πi` times the image of a rational (ℚ) Mayer–Vietoris generator in
+  degree 2 (the constructed carriers are `bettiQ`→`bettiC`; no integral
+  lattice is built) (the `(2πi)^p` factor at `p = 1`; the degree-0 evaluation
   banked by the golden-path auxiliary wave is consistent: `(2πi)^0 = 1`).
   Whether the untwisted or the twisted spelling (or, if the constructed
   carriers degenerate, both) holds for THIS development's constructed
@@ -72,7 +73,8 @@ between the untwisted and twisted spellings.  NOT PROVED, NOT CLAIMED:
 any junction value in the analytic carrier; nonvanishing of
 `bettiEdgeClass` or of its `ℂ`-image (named gap
 `PredicateAcceptance.BettiEdgeNonvanishing` — stated there, never proved,
-never assumed, never used); any unconditional acceptance beyond
+never assumed, never used HERE; since 2026-07-15 PROVED unconditionally
+at `AnalyticWallB.bettiEdgeNonvanishing`); any unconditional acceptance beyond
 `HodgePilot.CalibrationZero`'s zero class; that any junction map is an
 isomorphism or quasi-isomorphism (exactly P2 of
 `HodgePilot.HodgePredicate`); any comparison between the constant-sheaf
@@ -279,7 +281,8 @@ input certified, the binder pair synthesized with no hypothesized binder
 It does NOT assert the receipt; it does NOT assert that the accepted
 class is nonzero — nonvanishing of `bettiEdgeClass` is the separate named
 gap `PredicateAcceptance.BettiEdgeNonvanishing` (stated, never proved,
-never assumed, never used); the constant-sheaf carrier is never called
+never assumed, never used here; since 2026-07-15 PROVED unconditionally at
+`AnalyticWallB.bettiEdgeNonvanishing`); the constant-sheaf carrier is never called
 singular cohomology; no comparison theorem is stated, implied, or
 approached; and nothing here makes the Hodge conjecture statable. -/
 theorem isHodgeClassProper_bettiEdge_of_junctionEvaluationTrunc
@@ -345,7 +348,7 @@ analytic-side target is scaled by `2πi` (`scaleTwoPiI`).  Motivation
 claim of this development): on the classical model a `dlog`-normalized
 divisor cycle class evaluates, through any additively-natural composite
 into a de Rham resolution of the constant sheaf, to `(2πi)^p` times the
-image of an integral Mayer–Vietoris generator — at `p = 1`, to `2πi`
+image of a rational (ℚ) Mayer–Vietoris generator — at `p = 1`, to `2πi`
 times it (a logarithm branch per slit open, `d log = dz/z`, monodromy
 `2πi`); the degree-0 evaluation banked by the golden-path auxiliary wave
 is consistent with this (`(2πi)^0 = 1`).  Which spelling — this one, the

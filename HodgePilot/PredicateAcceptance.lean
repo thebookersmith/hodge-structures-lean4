@@ -533,8 +533,9 @@ the projective line**, in the predicate's exact carrier
 `bettiQ (TopCat.of (SPoints structMor)) 2`: the double Mayer–Vietoris
 edge of the mixed `1`/`0` section, carried into Mathlib's `Sheaf.H` along
 the terminal-anchor identification of `HodgePilot.ProjectiveLineGraded`
-Part 1.  **Not claimed to be nonzero** (the named gap
-`BettiEdgeNonvanishing` below).  *Betti* is, as everywhere in this
+Part 1.  **Not claimed to be nonzero HERE** (the named gap
+`BettiEdgeNonvanishing` below; since 2026-07-15 PROVED unconditionally at
+`AnalyticWallB.bettiEdgeNonvanishing`).  *Betti* is, as everywhere in this
 project, a gloss for sheaf cohomology of the constant sheaf, never
 singular cohomology.  Nothing here makes the Hodge conjecture statable. -/
 def bettiEdgeClass : bettiQ anP1 2 :=
@@ -546,7 +547,10 @@ proof needs exactly the recon's H⁰-on-connected-opens analysis
 (connectedness of the analytic chart opens and the two-component
 structure of the double overlap, through the Mayer–Vietoris exactness),
 which is deliberately not attempted here.  Stated, never proved, never
-assumed, never used. -/
+assumed, never used.  **Since proved (2026-07-15):** discharged
+unconditionally by `AnalyticWallB.bettiEdgeNonvanishing`; the sentences
+above are kept as the pre-closure record (never assumed or used by this
+module). -/
 def BettiEdgeNonvanishing : Prop := bettiEdgeClass ≠ 0
 
 set_option backward.isDefEq.respectTransparency false in

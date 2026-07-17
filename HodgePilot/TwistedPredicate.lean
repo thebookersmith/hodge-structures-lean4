@@ -438,7 +438,8 @@ Hodge-class predicate at smooth-proper scope accepts the Betti edge class at
 `AcceptanceReceipts.isHodgeClassProper_bettiEdge_of_junctionEvaluation`, on the
 twisted target; the filtration-transport receipt is discharged by the landed
 `dinfSpaceFiltration`.  It does NOT assert the receipt, does NOT assert
-`bettiEdgeClass` nonzero (the named gap `BettiEdgeNonvanishing`, untouched), and
+`bettiEdgeClass` nonzero (the named gap `BettiEdgeNonvanishing`, untouched here;
+since 2026-07-15 PROVED unconditionally at `AnalyticWallB.bettiEdgeNonvanishing`), and
 nothing here makes the Hodge conjecture statable.  RISK 3: the
 `scalePowTwoPiI_one` bridge may need to be applied term-mode if `rw` is opaque
 under the transparency setting (plan §3f-3). -/

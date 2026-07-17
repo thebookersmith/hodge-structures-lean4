@@ -11,5 +11,14 @@ an on-disk witness independent of CI and of any session's self-report.
   reporting exactly `[propext, Classical.choice, Quot.sound]` (some on a
   proper subset) and 4 reporting no axioms; zero `sorryAx` anywhere.
 
+The bullet above documents the *first* log only. This directory now holds ~58
+logs; the latest log at HEAD is the current witness:
+
+- `axiom_audit_full_build_2026-07-15_5166.log` — the current witness, run
+  2026-07-15: 5,166 audited declarations, each depending on at most
+  `[propext, Classical.choice, Quot.sound]` (many on a proper subset); zero
+  `sorryAx` anywhere. Supersedes the 731-declaration first log as the
+  cleanliness witness at HEAD.
+
 Practice going forward: each integration session re-runs the full build at
 the new HEAD and commits the log here before pushing.

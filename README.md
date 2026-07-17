@@ -63,7 +63,10 @@ expect.
   morphism, the first Chern class map). We do **not** claim any of these maps is
   an isomorphism, and iso-ness is explicitly disclaimed. No de Rham comparison
   theorem, no GAGA-style comparison, no "de Rham's theorem" is proved or
-  possessed.
+  possessed. The `(2πi)^p` normalization convention is adopted (2026-07-15,
+  `TateTwistLayer`); whether the constructed junction realizes it is the live
+  unproved computational goal `OfficialJunctionEvaluation`, a named `Prop` that
+  is stated, never proved.
 
 - **No GAGA as a theorem.** No analytification-of-schemes-as-a-functor, no
   coherent-sheaf comparison, no Serre GAGA statement is proved. GAGA appears only
@@ -119,7 +122,9 @@ expect.
   contains two deliberately distinct cohomology carriers on the analytic
   point-spaces: a singular-cohomology functor (ℚ-dual of Mathlib's singular chain
   complex) and Ext-based sheaf cohomology of constant coefficients. **No
-  agreement between the two is asserted anywhere**, and we never use "singular
+  agreement between the two carriers is asserted in any positive degree**; the
+  degree-0 comparison is proved (`SingularDegreeZero`), and agreement in all
+  degrees is the named unproved P4. We never use "singular
   cohomology" to name the sheaf-theoretic objects.
 
 - **The de Rham filtration is the naive/brutal filtration.** The filtration by
@@ -138,6 +143,15 @@ expect.
   certify a comparison (the analytic–algebraic comparison isomorphism) is, where
   it appears, a named Prop-valued statement that is never proved and never used
   inside any definition.
+
+- **What the library *does* claim, affirmatively.** The value here is not an
+  assumption of anything hard: the library *prices* each classical reading of
+  its constructed objects as an explicit, named, unproved `Prop` (a comparison
+  isomorphism, a junction evaluation, a nonvanishing) rather than assuming it.
+  The measurements — which readings need which classical inputs, and where the
+  normalization conventions must live — are themselves kernel-checked theorems.
+  In short: before attacking the conjecture, the constructed objects can be
+  *measured*, and the measurements are proved.
 
 If you find any claim in this repository that overreaches relative to this
 section, that is a bug in the prose; please open an issue.
@@ -190,8 +204,10 @@ an `Abelian` instance for every weight and universe, and `BraidedCategory` /
 `SymmetricCategory` instances at weight 0, with a faithful, exact, braided
 monoidal forgetful **fiber functor** to `ModuleCat ℚ`. At weight 0 this is the
 full ingredient list of a neutral Tannakian category, realized as bundled
-instances on one category (see the non-claim above — "ingredients of," never a
-Tannakian category, never reconstruction). A graded total category `HodgeStruct`
+instances on the single weight-0 category `HodgeStructCat 0` — where the
+house-style `NeutralTannakianCategory` instance itself lives — (see the
+non-claim above — "ingredients of," never a Tannakian category, never
+reconstruction). A graded total category `HodgeStruct`
 (all weights, weight as data, bundled `RigidCategory` instance) and a
 finitely-supported-families variant `HodgeFamily` (simultaneously abelian and
 symmetric monoidal, with its own bundled `RigidCategory` and an exact fiber
@@ -250,8 +266,10 @@ Jacobian of a submersive presentation.
 Two carriers are then built on the analytic point-spaces — a **singular
 cohomology** functor (ℚ-dual of Mathlib's singular chain complex, homotopy-
 invariant and natural) and **Ext-based sheaf cohomology** of constant ℚ- and
-ℂ-coefficients — as *deliberately distinct* objects, with no agreement between
-them asserted. Hypercohomology of complexes over any abelian category is
+ℂ-coefficients — as *deliberately distinct* objects, with no agreement in
+positive degree asserted (the degree-0 comparison is proved in
+`SingularDegreeZero`; all-degree agreement is the named unproved P4).
+Hypercohomology of complexes over any abelian category is
 constructed (provably extending Mathlib's sheaf cohomology), with the brutal
 filtration.
 
@@ -376,11 +394,13 @@ with Mathlib cache support; the CI badge at the top of this README reflects the
 `main` branch. Building `Tier4.lean` — hence the axiom audit — is part of CI.
 
 **The Challenge / Solution falsifiability device.** `Challenge.lean` imports
-**only Mathlib** and restates eight headline results — the Deligne 1.2.5 forward
+**only Mathlib** and restates nine headline results — the Deligne 1.2.5 forward
 direction, opposedness, the supporting lattice lemma, tensor products, the
 splitting theorem from a polarization (the semisimplicity engine), Osgood's
-lemma, the one-variable holomorphic Poincaré lemma, and the manifold flag on the
-ℂ-points of a standard smooth presentation — using nothing but Mathlib
+lemma, the one-variable holomorphic Poincaré lemma, the manifold flag on the
+ℂ-points of a standard smooth presentation, and the ℚ-valued Čech–Goursat
+coboundary theorem on open convex covers of ℂ (a ℚ-valued Čech 1-cocycle is a
+coboundary — the wall-closing chain-calculus core) — using nothing but Mathlib
 declarations, with `sorry` placeholders. `Solution.lean`
 states the byte-identical theorems and proves each one from the library. Building
 `Solution` — or running [`leanprover/comparator`](https://github.com/leanprover/comparator)
@@ -389,7 +409,7 @@ certificate that the project proves exactly what these pure-Mathlib statements
 say. If it did not, `Solution` would fail to build.
 
 The extension pair `ChallengeExt.lean` / `SolutionExt.lean` (paired by
-[`comparator_ext.json`](comparator_ext.json)) does the same for thirty-nine
+[`comparator_ext.json`](comparator_ext.json)) does the same for forty-two
 headline flags that have no pure-Mathlib spelling — the c₁ map into F¹, the
 manifold theorems (affine and all-smooth-scheme), the one-variable resolution,
 the junction shapes with their named-hypothesis inputs carried as explicit
@@ -461,10 +481,25 @@ statement-scope variant with its ℙ¹ receipts (the drift-guard is
 definitional agreement on schemes carrying both hypothesis sets, NOT a scope
 implication; projective-implies-proper remains unformalized; the witness
 predicate carries no claimed equivalence to any classical or pin notion),
-and the equivalence of the junction-evaluation receipt with its
+the equivalence of the junction-evaluation receipt with its
 truncated-witness spelling (an `Iff` of two named unproved `Prop`s — no
-junction value computed, neither `Prop` proved, and the `2πi` normalization
-fork honestly unresolved). These statements
+junction value computed, neither `Prop` proved, with the `(2πi)^p`
+convention adopted (2026-07-15, `TateTwistLayer`) and the receipt that the
+constructed junction realizes it (`OfficialJunctionEvaluation`) a named
+unproved `Prop`), the chart-generic degree-1 vanishing of the
+analytic constant-sheaf carrier at every chart-image open of the projective
+line's analytic point-space (Mathlib's `Sheaf.H'` sense; nothing claimed for
+any other space, sheaf, cohomology theory, or non-chart open — no Serre
+vanishing in any generality), the unconditional wall theorem that the Betti
+edge class is nonzero (a nonzero class in the degree-2 sheaf cohomology of the
+constant ℚ-sheaf carrier — "Betti" a gloss for constant-sheaf cohomology, no
+identification with any other cohomology theory, no junction value computed,
+the `2πi` fork untouched), and the twisted mirror of that junction-evaluation
+equivalence for the official edge-level receipt (the parked residual
+`OfficialEdgeEvaluation` is stated-never-proved, so only its proved
+equivalence to the official goal is certified — neither `Prop` proved, the
+`(2πi)^p` convention adopted and `OfficialJunctionEvaluation` still a named
+unproved `Prop`). These statements
 reference project-constructed carriers, so, unlike `Challenge.lean`, the
 extension imports `HodgePilot`: the certified claim is "the shipped declaration
 inhabits this stated type" (existence flags in `Nonempty` form), which is the

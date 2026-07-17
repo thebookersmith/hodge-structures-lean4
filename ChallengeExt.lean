@@ -1566,4 +1566,134 @@ theorem dinfJunctionEvaluation_iff_trunc :
     DinfJunctionEvaluation ↔ DinfJunctionEvaluationTrunc :=
   sorry
 
+/-! ## Flag AJ — the chart-generic degree-1 vanishing of the analytic
+constant-sheaf carrier (`AnalyticWallB.lean`)
+
+Source: `HodgePilot.AnalyticWallB.subsingleton_hPrimeOne_chartOpen` (Wall
+Leg B, the chart-generic engine fact that discharges both parked analytic
+chart-vanishing receipts of `HodgePilot.AnalyticWallA`).
+-/
+
+/-- **Challenge AJ** (degree-1 vanishing of the analytic constant-sheaf
+carrier at every chart-image open of `anP1`). For every open `V` of the
+analytic point-space `anP1` that is the range of an open embedding `e` of
+`ℂ` (a chart image), the degree-1 per-object sheaf cohomology
+`H'¹(V, FqAn) = Ext (freeYonedaSheaf JAn V) FqAn 1` of the ℚ-constant carrier
+sheaf `FqAn` is a subsingleton, in the sense of Mathlib's `Sheaf.H'` (`Ext`
+at the free-Yoneda anchor of `V`) — proved by the degree-one brick through
+the injective presentation of `FqAn`, with the arbitrary-index gluing of
+Mathlib's sheaf API and the Goursat coboundary in place of the affine
+template's finite subcover and Serre-style Čech correction.
+
+WHAT IS CLAIMED: exactly this vanishing, at exactly these hypotheses.  WHAT
+IS NOT CLAIMED, copied verbatim in substance from `AnalyticWallB.lean`'s own
+claim-discipline section:
+* everything is about the named carrier `FqAn` on the analytic point-space
+  `anP1`, at chart-image opens, in the sense of Mathlib's `Sheaf.H'` —
+  **nothing is claimed for any other space, any other sheaf, any other
+  cohomology theory, or any non-chart open**;
+* **no Serre-vanishing statement in any generality is stated or implied**; no
+  comparison with Čech, derived-functor-on-modules, singular, or algebraic
+  cohomology appears — "analytic" names the constant-sheaf carrier and
+  nothing else;
+* nothing here makes the Hodge conjecture statable. -/
+theorem subsingleton_hPrimeOne_chartOpen {V : Opens ↑anP1}
+    (e : ℂ → ↑anP1) (he : Topology.IsOpenEmbedding e)
+    (hrange : Set.range e = (V : Set ↑anP1)) :
+    Subsingleton (Abelian.Ext (freeYonedaSheaf JAn V) FqAn 1) :=
+  sorry
+
+/-! ## Flag AK — the unconditional wall theorem: the Betti edge class is
+nonzero (`AnalyticWallB.lean`)
+
+Source: `HodgePilot.AnalyticWallB.bettiEdgeClass_ne_zero` (Wall Leg C, fired
+from both discharged Leg-B receipts — the unconditional nonvanishing that
+retires the named gap `PredicateAcceptance.BettiEdgeNonvanishing` at its
+literal spelling and makes the fork-closing ℂ-image nonvanishing
+unconditional).  Its exact twin is the `≠ 0` proposition itself, in the
+direct-statement style of the project's other nonvanishing flags (Y, Z2, AE,
+AF); the shipped theorem is a data-free `Prop`, so a `Nonempty` wrapper would
+break the exact-twin match the comparator enforces.
+-/
+
+/-- **Challenge AK** (the Betti edge class is nonzero, unconditionally — the
+wall theorem). The Betti-side edge class `PredicateAcceptance.bettiEdgeClass`
+of the projective line — the double Mayer–Vietoris edge of the mixed `1`/`0`
+section, carried into the degree-2 sheaf cohomology of the ℚ-constant carrier
+sheaf — is nonzero, with no hypothesis: the chart-generic analytic vanishing
+receipts (Flag AJ) discharge Leg B, so the Leg-C conditional of
+`HodgePilot.AnalyticWallA` fires.
+
+WHAT IS CLAIMED: exactly this unconditional nonvanishing,
+`bettiEdgeClass ≠ 0`.  WHAT IS NOT CLAIMED, copied verbatim in substance from
+the wall modules' own claim-discipline sections:
+* "Betti" is, as everywhere in this project, a gloss for **sheaf cohomology
+  of a constant sheaf**, never singular cohomology; the carrier is the
+  constructed constant-`ℚ`-sheaf carrier and **no identification with `H²`
+  of any other cohomology theory — classical, analytic, singular, Čech, or
+  derived-functor-on-modules — is constructed, stated, implied, or
+  approached**;
+* the nonvanishing is of the edge class in the constructed carrier; **no
+  junction value is computed** and the `2πi` normalization fork is untouched
+  (that is the separate parked receipt, Flag AL); no comparison theorem of
+  any kind is stated, implied, or approached;
+* nothing here makes the Hodge conjecture statable. -/
+theorem bettiEdgeClass_ne_zero :
+    PredicateAcceptance.bettiEdgeClass ≠ 0 :=
+  sorry
+
+/-! ## Flag AL — the official (twisted) edge-level junction-evaluation receipt
+equivalence (`OfficialEvaluation.lean`)
+
+Source: `HodgePilot.OfficialEvaluation.officialJunctionEvaluation_iff_edge`
+(the module's composite reduction — the twisted mirror of Flag AI's
+untwisted `dinfJunctionEvaluation_iff_trunc`).
+
+**Why an equivalence, not the receipt itself.** `OfficialEdgeEvaluation` is
+the acceptance campaign's parked residual: a named `Prop`, **stated, never
+proved, never assumed** in the development (consumed only as the explicit
+hypothesis of the narrowed acceptance conditionals).  It therefore has no
+witness, and the device — whose `SolutionExt` proves every flag with the
+permitted axioms and never `sorry` — admits no direct flag for it.  The
+convention's handling of an open receipt is Flag AI's: certify the **proved**
+equivalence relating it to the official goal, never the open `Prop` on its
+own.  This flag is that treatment applied to `OfficialEdgeEvaluation`.
+-/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **Challenge AL** (the official receipt is equivalent to its edge-level
+spelling). The `2πi`-twisted official junction-evaluation receipt
+`TateTwistLayer.OfficialJunctionEvaluation` — the normalization ruling's
+official computational goal of the acceptance campaign — is EQUIVALENT, not
+merely implied, to the edge-level receipt `OfficialEdgeEvaluation`: the same
+twisted evaluation with both sides in normal form (left the three-transpose
+junction value at the transported `σ≥1` `dlog` representative; right the
+augmentation-pushed `2πi`-scaled ℂ-side double Mayer–Vietoris edge).
+
+WHAT IS CLAIMED: exactly this equivalence of the two named `Prop`s.  **No
+junction value is computed, and NEITHER `Prop` is proved** —
+`OfficialEdgeEvaluation` is the parked residual (stated, never proved, never
+assumed).  WHAT IS NOT CLAIMED / NOT PROVED, copied verbatim in substance
+from `OfficialEvaluation.lean`'s own entitlement section:
+* `OfficialJunctionEvaluation` in any spelling; the historical untwisted
+  receipt `PredicateAcceptance.DinfJunctionEvaluation` in any spelling; any
+  junction value in the analytic carrier; that any junction map is an
+  isomorphism or quasi-isomorphism (exactly P2 of
+  `HodgePilot.HodgePredicate`);
+* the missing slit-open logarithm/primitive layer (`d log = dz/z` per branch,
+  branch difference `2πi`) — named as MISSING in the source, not supplied;
+  the classical `2πi` bookkeeping is docstring MOTIVATION, not a theorem,
+  premise, or axiom of this development, and the normalization fork remains
+  honestly unresolved;
+* nonvanishing of `bettiEdgeClass`, `bettiEdgeClassC`, or any `ℂ`-image — the
+  edge nonvanishing itself is the separate wall theorem (Flag AK), and is
+  NOT transported here;
+* any comparison between the constant-sheaf carrier and singular cohomology
+  ("Betti" is a gloss for sheaf cohomology of a constant sheaf); nothing here
+  makes the Hodge conjecture statable. -/
+theorem officialJunctionEvaluation_iff_edge :
+    TateTwistLayer.OfficialJunctionEvaluation ↔
+      OfficialEvaluation.OfficialEdgeEvaluation :=
+  sorry
+
 end ChallengeExt

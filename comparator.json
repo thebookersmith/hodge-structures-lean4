@@ -9,7 +9,8 @@
         "Challenge.sub_isCompl_orthogonal",
         "Challenge.osgood",
         "Challenge.exists_primitive_form",
-        "Challenge.cpoints_isManifold"
+        "Challenge.cpoints_isManifold",
+        "Challenge.exists_coboundary"
     ],
     "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
     "enable_nanoda": false
