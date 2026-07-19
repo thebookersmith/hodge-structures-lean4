@@ -141,6 +141,7 @@ import HodgePilot.TwistedPredicate
 import HodgePilot.OfficialEvaluation
 import HodgePilot.CechGoursat
 import HodgePilot.AnalyticWallB
+import HodgePilot.CertificateSoundness
 
 /-! Tier 4 (verification): confirm the pilot's central theorems and BOTH
 constructed Hodge structures depend on no axioms beyond Lean/Mathlib's
@@ -5550,3 +5551,39 @@ memo's stage-2 rung; no comparison of any kind. -/
 #print axioms HodgePilot.AnalyticWallB.bettiEdgeNonvanishing
 #print axioms HodgePilot.AnalyticWallB.toComplexCoeffs_bettiEdge_ne_zero
 #print axioms HodgePilot.AnalyticWallB.bettiEdgeNonvanishing_pin
+#print axioms HodgePilot.CertificateSoundness.IsSolution
+#print axioms HodgePilot.CertificateSoundness.Feasible
+#print axioms HodgePilot.CertificateSoundness.Infeasible
+#print axioms HodgePilot.CertificateSoundness.isSolution_iff
+#print axioms HodgePilot.CertificateSoundness.feasible_iff_exists
+#print axioms HodgePilot.CertificateSoundness.infeasible_iff
+#print axioms HodgePilot.CertificateSoundness.feasible_of_witness
+#print axioms HodgePilot.CertificateSoundness.IsSolution.feasible
+#print axioms HodgePilot.CertificateSoundness.DualWitness
+#print axioms HodgePilot.CertificateSoundness.DualWitness.dot_eq_zero_of_isSolution
+#print axioms HodgePilot.CertificateSoundness.DualWitness.not_isSolution
+#print axioms HodgePilot.CertificateSoundness.DualWitness.infeasible
+#print axioms HodgePilot.CertificateSoundness.DualWitness.not_feasible
+#print axioms HodgePilot.CertificateSoundness.infeasible_of_dualWitness
+#print axioms HodgePilot.CertificateSoundness.no_certificate_conflict
+#print axioms HodgePilot.CertificateSoundness.not_nonempty_dualWitness_of_feasible
+#print axioms HodgePilot.CertificateSoundness.DualWitness.smul
+#print axioms HodgePilot.CertificateSoundness.DualWitness.smul_y
+#print axioms HodgePilot.CertificateSoundness.exists_dualWitness_of_infeasible
+#print axioms HodgePilot.CertificateSoundness.feasible_iff_forall_dual
+#print axioms HodgePilot.CertificateSoundness.StepClosed
+#print axioms HodgePilot.CertificateSoundness.IsMinimalNonmember
+#print axioms HodgePilot.CertificateSoundness.isMinimalNonmember_iff
+#print axioms HodgePilot.CertificateSoundness.StepClosed.of_reflTransGen
+#print axioms HodgePilot.CertificateSoundness.StepClosed.of_transGen
+#print axioms HodgePilot.CertificateSoundness.mem_of_transGen_of_covers
+#print axioms HodgePilot.CertificateSoundness.isMinimalNonmember_of_covers
+#print axioms HodgePilot.CertificateSoundness.eq_or_mem_of_reflTransGen_of_covers
+#print axioms HodgePilot.CertificateSoundness.IsMinimalNonmember.notMem
+#print axioms HodgePilot.CertificateSoundness.IsMinimalNonmember.mem_of_transGen
+#print axioms HodgePilot.CertificateSoundness.IsMinimalNonmember.not_transGen
+#print axioms HodgePilot.CertificateSoundness.IsMinimalNonmember.independent
+#print axioms HodgePilot.CertificateSoundness.isAntichain_isMinimalNonmember
+#print axioms HodgePilot.CertificateSoundness.familyMem
+#print axioms HodgePilot.CertificateSoundness.familyMem_apply
+#print axioms HodgePilot.CertificateSoundness.isMinimalNonmember_of_certificates

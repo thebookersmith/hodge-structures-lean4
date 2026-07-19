@@ -1147,7 +1147,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >
-    Kernel-checked; 5166 declarations axiom-audited in CI (standard three
+    Kernel-checked; 5202 declarations axiom-audited in CI (standard three
     axioms only, no sorryAx); builds verified from clean clones on Windows
     and Linux CI. No external review yet; community review invited via the
     Lean Zulip threads (#AI authored projects, "Pure Hodge structures in
@@ -1803,6 +1803,12 @@ alignment:
       module: "HodgePilot/JunctionEvaluation.lean"
       status: "proved"
       note: "the re-spelling layer for the junction evaluation (this entry supplies the alignment note the main_results rows lacked): PROVED are the equivalence of the untwisted DinfJunctionEvaluation with its truncated-witness and Betti-carrier spellings, acceptance of bettiEdgeClass (and each integer multiple) from the receipt in any equivalent spelling, and the two bridge lemmas making the untwisted<->twisted fork HONEST; the twisted variant DinfJunctionEvaluationTwisted is a second NAMED UNPROVED Prop (the same evaluation with the analytic-side target scaled by 2pi i) - per the 2026-07-15 ruling its TateTwistLayer re-export OfficialJunctionEvaluation is the OFFICIAL goal; NOT PROVED, NOT CLAIMED: DinfJunctionEvaluation in any spelling, DinfJunctionEvaluationTwisted, any junction value in the analytic carrier; the classical (2pi i)^p prediction targets a RATIONAL (Q) Mayer-Vietoris generator, no integral lattice built; nothing here makes the Hodge conjecture statable"
+
+    - source: "abstract certificate soundness: dual-witness refutation of finite linear systems with completeness over a field, primal-witness feasibility, and the minimal-non-member principle for a step-closed predicate (classical referents: the annihilator direction of linear solvability and its converse, a Fredholm-alternative statement for finite systems; the standard minimal-counterexample argument for a property closed under a one-step reduction)"
+      lean: "HodgePilot.CertificateSoundness.infeasible_of_dualWitness, HodgePilot.CertificateSoundness.exists_dualWitness_of_infeasible, HodgePilot.CertificateSoundness.feasible_iff_forall_dual, HodgePilot.CertificateSoundness.isMinimalNonmember_of_covers, HodgePilot.CertificateSoundness.isMinimalNonmember_of_certificates"
+      module: "HodgePilot/CertificateSoundness.lean"
+      status: "proved"
+      note: "machine-checks the LOGIC of a certificate-based verification pipeline at full abstraction (arbitrary commutative ring or field, arbitrary finite index types, arbitrary relation): a dual witness (y annihilating M with y.b nonzero) refutes solvability of M x = b over any commutative ring; over a field the format is COMPLETE (every infeasible system admits a dual witness, in Nonempty form) and feasible_iff_forall_dual packages both directions; a primal witness certifies feasibility and the two certificate kinds can never coexist on one system (no_certificate_conflict); an element failing a step-closed predicate all of whose one-step reducts satisfy it is a minimal non-member, any two minimal non-members are mutually non-descendant (an antichain for the proper-descent relation), and the composite theorem derives minimal non-membership from a dual certificate plus per-reduct primal certificates over a family of systems; ceiling: the verification PRINCIPLES only - no external checker, implementation, or specific system is modeled or verified, and minimality is relative to the NAMED relation and predicate; NOT Farkas' lemma in the ordered-field/inequality sense, no optimization or LP duality; the abstract shape of the certificate logic the development's exclusion modules exercise on constructed carriers; no Hodge-theoretic content; nothing here makes the Hodge conjecture statable"
 
 acknowledgements: >
   Built on mathlib4 (pinned). The development was shaped by the Lean Zulip:
